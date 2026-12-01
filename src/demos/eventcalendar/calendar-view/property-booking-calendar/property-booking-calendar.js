@@ -124,6 +124,42 @@ export default {
       },
     ];
 
+    // A night is booked when a reservation spans the midnight following the given day
+    function getWeekSummary(args) {
+      var events = args.events || [];
+      var day = new Date(args.startDate);
+      var nights = 0;
+      var bookedNights = 0;
+      var checkIns = 0;
+
+      while (day <= args.endDate) {
+        var midnight = new Date(day.getFullYear(), day.getMonth(), day.getDate() + 1);
+        var isBooked = events.some(function (ev) {
+          return new Date(ev.start) < midnight && new Date(ev.end) > midnight;
+        });
+        nights++;
+        bookedNights += isBooked ? 1 : 0;
+        day = midnight;
+      }
+
+      events.forEach(function (ev) {
+        var start = new Date(ev.start);
+        if (start >= args.startDate && start < day) {
+          checkIns++;
+        }
+      });
+
+      var occupancy = nights ? Math.round((bookedNights / nights) * 100) : 0;
+
+      return {
+        bookedNights: bookedNights,
+        checkIns: checkIns,
+        level: occupancy >= 70 ? 'high' : occupancy >= 40 ? 'medium' : 'low',
+        nights: nights,
+        occupancy: occupancy,
+      };
+    }
+
     $(function () {
       $('#demo-booking-calendar')
         .mobiscroll()
@@ -158,6 +194,35 @@ export default {
               '</span></div>'
             );
           },
+          renderCalendarSidebarEndHeader: function () {
+            return '<div class="mds-booking-summary-header">Occupancy</div>';
+          },
+          renderCalendarSidebarEnd: function (args) {
+            var summary = getWeekSummary(args);
+
+            return (
+              '<div class="mds-booking-summary">' +
+              '<div class="mds-booking-summary-value">' +
+              summary.occupancy +
+              '%</div>' +
+              '<div class="mds-booking-summary-bar">' +
+              '<div class="mds-booking-summary-fill mds-booking-summary-' +
+              summary.level +
+              '" style="width:' +
+              summary.occupancy +
+              '%"></div></div>' +
+              '<div class="mds-booking-summary-detail">' +
+              summary.bookedNights +
+              '/' +
+              summary.nights +
+              ' nights</div>' +
+              '<div class="mds-booking-summary-detail">' +
+              summary.checkIns +
+              ' check-in' +
+              (summary.checkIns === 1 ? '' : 's') +
+              '</div></div>'
+            );
+          },
           onEventCreateFailed: handleOverlap,
           onEventUpdateFailed: handleOverlap,
         });
@@ -183,6 +248,51 @@ export default {
   margin-right: 8px;
   width: 24px;
   height: 24px;
+}
+
+.mds-booking-summary-header {
+  font-weight: 600;
+  text-align: center;
+}
+
+.mds-booking-summary {
+  text-align: center;
+}
+
+.mds-booking-summary-value {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.mds-booking-summary-bar {
+  height: 4px;
+  margin: 4px 0 6px 0;
+  border-radius: 2px;
+  background: rgba(128, 128, 128, 0.2);
+  overflow: hidden;
+}
+
+.mds-booking-summary-fill {
+  height: 100%;
+  border-radius: 2px;
+}
+
+.mds-booking-summary-high {
+  background: #34a853;
+}
+
+.mds-booking-summary-medium {
+  background: #f9a825;
+}
+
+.mds-booking-summary-low {
+  background: #e53935;
+}
+
+.mds-booking-summary-detail {
+  opacity: 0.7;
+  line-height: 1.5;
 }
 `,
 };
