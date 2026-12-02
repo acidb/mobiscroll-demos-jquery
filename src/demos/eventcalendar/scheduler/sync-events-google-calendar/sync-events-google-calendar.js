@@ -65,7 +65,10 @@ export default {
             events = resp;
             inst.setEvents(events);
           })
-          .catch(onError);
+          .catch(function (error) {
+            loadingEvents(false);
+            onError(error);
+          });
       }
 
       function onError(resp) {
@@ -120,7 +123,10 @@ export default {
                 events = resp;
                 inst.setEvents(events);
               })
-              .catch(onError);
+              .catch(function (error) {
+                loadingEvents(false);
+                onError(error);
+              });
           })
           .catch(onError);
       }
@@ -198,7 +204,10 @@ export default {
                     events = resp;
                     inst.setEvents(events);
                   })
-                  .catch(onError);
+                  .catch(function (error) {
+                    loadingEvents(false);
+                    onError(error);
+                  });
               }
             }, 200);
           },

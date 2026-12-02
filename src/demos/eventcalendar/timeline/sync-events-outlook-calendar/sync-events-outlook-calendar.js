@@ -61,6 +61,7 @@ export default {
               inst.setOptions({ resources: newResources, data: events });
             })
             .catch(function (error) {
+              loadingEvents(false);
               onError(error);
             });
         } else {
@@ -146,6 +147,7 @@ export default {
                 inst.setEvents(events);
               })
               .catch(function (error) {
+                loadingEvents(false);
                 onError(error);
               });
 
@@ -210,6 +212,7 @@ export default {
                     inst.setEvents(events);
                   })
                   .catch(function (error) {
+                    loadingEvents(false);
                     onError(error);
                   });
               }
