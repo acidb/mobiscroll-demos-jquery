@@ -6,12 +6,7 @@ To see this example live, check it out on our [demo page](https://demo.mobiscrol
 
 Dynamically switch views within one instance. Use a UI control to let users do the switching or do it programmatically.
 
-:::inline-fw-group
-prefix: The example features a month view with events as labels, a weekly schedule view, a daily schedule and a weekly agenda.
-suffix:
-
-Use the `setOptions` method to dynamically change the settings.
-:::end-inline-fw-group
+The example features a month view with events as labels, a weekly schedule view, a daily schedule and a weekly agenda. Use the `setOptions` method to dynamically change the settings.
 
 ## Implementation instructions
 
