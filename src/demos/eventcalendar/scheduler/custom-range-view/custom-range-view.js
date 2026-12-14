@@ -61,7 +61,9 @@ export default {
             if (date[0] && date[1]) {
               if (date[0].getTime() !== startDate.getTime()) {
                 // Navigate the calendar
-                myCalendar.navigate(date[0]);
+                setTimeout(function () {
+                  myCalendar.navigate(date[0]);
+                });
               }
               startDate = date[0];
               endDate = date[1];
