@@ -1,6 +1,5 @@
 import * as mobiscroll from '@mobiscroll/jquery';
 import $ from 'jquery';
-import { dyndatetime } from '../../../../dyndatetime';
 
 export default {
   // eslint-disable-next-line es5/no-shorthand-properties
@@ -14,19 +13,31 @@ export default {
       var draggedEventStart;
       var draggedEventEnd;
       var draggedEventResource;
-      var availableSlotOnHover;
-      var redResources = {};
-      var currentColors = [];
+      var availableSlotOnHover = null;
+      var missingShiftColors = [];
+      var crewsWithoutShift = {};
+      var generatedDays = {};
+      var firstDay;
+      var lastDay;
 
-      var morningColor = '#4a8c4d';
-      var afternoonColor = '#f87c6b';
-      var nightColor = '#8567AD';
+      var resources = [
+        { id: 'A', name: 'Crew A' },
+        { id: 'B', name: 'Crew B' },
+        { id: 'C', name: 'Crew C' },
+      ];
 
       var shifts = {
         morning: { startHour: 6, endHour: 14, title: 'Morning Shift', color: '#4a8c4d' },
         afternoon: { startHour: 14, endHour: 22, title: 'Afternoon Shift', color: '#f87c6b' },
         night: { startHour: 22, endHour: 6, nextDay: true, title: 'Night Shift', color: '#8567AD' },
       };
+
+      // Crews working the morning, afternoon and night shift, rotating every 3 days
+      var crewRotations = [
+        ['A', 'B', 'C'],
+        ['C', 'A', 'B'],
+        ['B', 'C', 'A'],
+      ];
 
       function getShiftByHour(hour) {
         if (hour >= 6 && hour < 14) {
@@ -71,6 +82,75 @@ export default {
         return getShiftByHour(startHours).color;
       }
 
+      // Returns the midnight of the day column a time belongs to, since the columns run from 06:00 to 06:00
+      function getShiftDay(date) {
+        var day = new Date(date);
+        if (day.getHours() < 6) {
+          day.setDate(day.getDate() - 1);
+        }
+        day.setHours(0, 0, 0, 0);
+        return day;
+      }
+
+      function getMidnight(date) {
+        var day = new Date(date);
+        day.setHours(0, 0, 0, 0);
+        return day;
+      }
+
+      function generateShifts(day) {
+        var dayNr = Math.floor(Date.UTC(day.getFullYear(), day.getMonth(), day.getDate()) / 864e5);
+        var crews = crewRotations[Math.floor(dayNr / 3) % 3];
+        return ['morning', 'afternoon', 'night'].map(function (key, i) {
+          var start = new Date(day);
+          start.setHours(shifts[key].startHour, 0, 0, 0);
+          return { resource: crews[i], title: shifts[key].title, start: start, end: calculateEnd(start), color: shifts[key].color };
+        });
+      }
+
+      // Generates the sample shifts for the visible days that were not visited before
+      function loadShifts(inst) {
+        var newShifts = [];
+        for (var day = new Date(firstDay); day < lastDay; day.setDate(day.getDate() + 1)) {
+          var key = day.toISOString();
+          if (!generatedDays[key]) {
+            generatedDays[key] = true;
+            newShifts = newShifts.concat(generateShifts(day));
+          }
+        }
+        if (newShifts.length) {
+          inst.addEvent(newShifts);
+        }
+      }
+
+      function updateColors(inst) {
+        inst.setOptions({ colors: availableSlotOnHover ? missingShiftColors.concat([availableSlotOnHover]) : missingShiftColors });
+      }
+
+      // Collects the crews without a shift on the visible days and highlights their columns in red
+      function updateMissingShifts(inst) {
+        var covered = {};
+        inst.getEvents(firstDay, lastDay).forEach(function (event) {
+          covered[event.resource + getShiftDay(event.start).toISOString()] = true;
+        });
+        crewsWithoutShift = {};
+        missingShiftColors = [];
+        for (var day = new Date(firstDay); day < lastDay; day.setDate(day.getDate() + 1)) {
+          for (var i = 0; i < resources.length; i++) {
+            var key = resources[i].id + day.toISOString();
+            if (!covered[key]) {
+              var colorStart = new Date(day);
+              colorStart.setHours(6, 0, 0, 0);
+              var colorEnd = new Date(colorStart);
+              colorEnd.setDate(colorEnd.getDate() + 1);
+              crewsWithoutShift[key] = true;
+              missingShiftColors.push({ start: colorStart, end: colorEnd, background: '#ffdbd280', resource: resources[i].id });
+            }
+          }
+        }
+        updateColors(inst);
+      }
+
       function getAvailableSlots(inst, resourceId, dayStart) {
         var dayEnd = new Date(dayStart);
         dayEnd.setDate(dayEnd.getDate() + 1);
@@ -94,172 +174,10 @@ export default {
         return slots;
       }
 
-      function clearColorsForResource(currentColors, resourceId, date) {
-        var base = new Date(date);
-        base.setHours(0, 0, 0, 0);
-        var baseTime = +base;
-        return currentColors.filter(function (c) {
-          if (c.resource === resourceId) {
-            var cDate = new Date(c.start);
-            cDate.setHours(0, 0, 0, 0);
-            if (+cDate === baseTime) {
-              var hour = new Date(c.start).getHours();
-              if (hour === 6 || hour === 14 || hour === 22) {
-                return false;
-              }
-            }
-          }
-          return true;
-        });
-      }
-
       $('#demo-24-hour-manufacturing-shift-rota-planning')
         .mobiscroll()
         .eventcalendar({
           cssClass: 'mds-24-hour-manufacturing-calendar',
-          data: [
-            { resource: 'A', title: 'Morning Shift', start: dyndatetime('y,m,d-6,6'), end: dyndatetime('y,m,d-6,14'), color: morningColor },
-            {
-              resource: 'B',
-              title: 'Afternoon Shift',
-              start: dyndatetime('y,m,d-6,14'),
-              end: dyndatetime('y,m,d-6,22'),
-              color: afternoonColor,
-            },
-            { resource: 'C', title: 'Night Shift', start: dyndatetime('y,m,d-6,22'), end: dyndatetime('y,m,d-5,6'), color: nightColor },
-            { resource: 'A', title: 'Morning Shift', start: dyndatetime('y,m,d-5,6'), end: dyndatetime('y,m,d-5,14'), color: morningColor },
-            {
-              resource: 'B',
-              title: 'Afternoon Shift',
-              start: dyndatetime('y,m,d-5,14'),
-              end: dyndatetime('y,m,d-5,22'),
-              color: afternoonColor,
-            },
-            { resource: 'C', title: 'Night Shift', start: dyndatetime('y,m,d-5,22'), end: dyndatetime('y,m,d-4,6'), color: nightColor },
-            //<hide-comment>
-            { resource: 'A', title: 'Morning Shift', start: dyndatetime('y,m,d-4,6'), end: dyndatetime('y,m,d-4,14'), color: morningColor },
-            {
-              resource: 'B',
-              title: 'Afternoon Shift',
-              start: dyndatetime('y,m,d-4,14'),
-              end: dyndatetime('y,m,d-4,22'),
-              color: afternoonColor,
-            },
-            { resource: 'C', title: 'Night Shift', start: dyndatetime('y,m,d-4,22'), end: dyndatetime('y,m,d-3,6'), color: nightColor },
-
-            { resource: 'C', title: 'Morning Shift', start: dyndatetime('y,m,d-3,6'), end: dyndatetime('y,m,d-3,14'), color: morningColor },
-            {
-              resource: 'A',
-              title: 'Afternoon Shift',
-              start: dyndatetime('y,m,d-3,14'),
-              end: dyndatetime('y,m,d-3,22'),
-              color: afternoonColor,
-            },
-            { resource: 'B', title: 'Night Shift', start: dyndatetime('y,m,d-3,22'), end: dyndatetime('y,m,d-2,6'), color: nightColor },
-            { resource: 'C', title: 'Morning Shift', start: dyndatetime('y,m,d-2,6'), end: dyndatetime('y,m,d-2,14'), color: morningColor },
-            {
-              resource: 'A',
-              title: 'Afternoon Shift',
-              start: dyndatetime('y,m,d-2,14'),
-              end: dyndatetime('y,m,d-2,22'),
-              color: afternoonColor,
-            },
-            { resource: 'B', title: 'Night Shift', start: dyndatetime('y,m,d-2,22'), end: dyndatetime('y,m,d-1,6'), color: nightColor },
-            { resource: 'C', title: 'Morning Shift', start: dyndatetime('y,m,d-1,6'), end: dyndatetime('y,m,d-1,14'), color: morningColor },
-            {
-              resource: 'A',
-              title: 'Afternoon Shift',
-              start: dyndatetime('y,m,d-1,14'),
-              end: dyndatetime('y,m,d-1,22'),
-              color: afternoonColor,
-            },
-            { resource: 'B', title: 'Night Shift', start: dyndatetime('y,m,d-1,22'), end: dyndatetime('y,m,d,6'), color: nightColor },
-
-            { resource: 'B', title: 'Morning Shift', start: dyndatetime('y,m,d,6'), end: dyndatetime('y,m,d,14'), color: morningColor },
-            {
-              resource: 'C',
-              title: 'Afternoon Shift',
-              start: dyndatetime('y,m,d,14'),
-              end: dyndatetime('y,m,d,22'),
-              color: afternoonColor,
-            },
-            { resource: 'A', title: 'Night Shift', start: dyndatetime('y,m,d,22'), end: dyndatetime('y,m,d+1,6'), color: nightColor },
-            { resource: 'B', title: 'Morning Shift', start: dyndatetime('y,m,d+1,6'), end: dyndatetime('y,m,d+1,14'), color: morningColor },
-            {
-              resource: 'C',
-              title: 'Afternoon Shift',
-              start: dyndatetime('y,m,d+1,14'),
-              end: dyndatetime('y,m,d+1,22'),
-              color: afternoonColor,
-            },
-            { resource: 'A', title: 'Night Shift', start: dyndatetime('y,m,d+1,22'), end: dyndatetime('y,m,d+2,6'), color: nightColor },
-            { resource: 'B', title: 'Morning Shift', start: dyndatetime('y,m,d+2,6'), end: dyndatetime('y,m,d+2,14'), color: morningColor },
-            {
-              resource: 'C',
-              title: 'Afternoon Shift',
-              start: dyndatetime('y,m,d+2,14'),
-              end: dyndatetime('y,m,d+2,22'),
-              color: afternoonColor,
-            },
-            { resource: 'A', title: 'Night Shift', start: dyndatetime('y,m,d+2,22'), end: dyndatetime('y,m,d+3,6'), color: nightColor },
-
-            { resource: 'A', title: 'Morning Shift', start: dyndatetime('y,m,d+3,6'), end: dyndatetime('y,m,d+3,14'), color: morningColor },
-            {
-              resource: 'B',
-              title: 'Afternoon Shift',
-              start: dyndatetime('y,m,d+3,14'),
-              end: dyndatetime('y,m,d+3,22'),
-              color: afternoonColor,
-            },
-            { resource: 'C', title: 'Night Shift', start: dyndatetime('y,m,d+3,22'), end: dyndatetime('y,m,d+4,6'), color: nightColor },
-            { resource: 'A', title: 'Morning Shift', start: dyndatetime('y,m,d+4,6'), end: dyndatetime('y,m,d+4,14'), color: morningColor },
-            {
-              resource: 'B',
-              title: 'Afternoon Shift',
-              start: dyndatetime('y,m,d+4,14'),
-              end: dyndatetime('y,m,d+4,22'),
-              color: afternoonColor,
-            },
-            { resource: 'C', title: 'Night Shift', start: dyndatetime('y,m,d+4,22'), end: dyndatetime('y,m,d+5,6'), color: nightColor },
-            { resource: 'A', title: 'Morning Shift', start: dyndatetime('y,m,d+5,6'), end: dyndatetime('y,m,d+5,14'), color: morningColor },
-            {
-              resource: 'B',
-              title: 'Afternoon Shift',
-              start: dyndatetime('y,m,d+5,14'),
-              end: dyndatetime('y,m,d+5,22'),
-              color: afternoonColor,
-            },
-            { resource: 'C', title: 'Night Shift', start: dyndatetime('y,m,d+5,22'), end: dyndatetime('y,m,d+6,6'), color: nightColor },
-
-            { resource: 'C', title: 'Morning Shift', start: dyndatetime('y,m,d+6,6'), end: dyndatetime('y,m,d+6,14'), color: morningColor },
-            {
-              resource: 'B',
-              title: 'Afternoon Shift',
-              start: dyndatetime('y,m,d+6,14'),
-              end: dyndatetime('y,m,d+6,22'),
-              color: afternoonColor,
-            },
-            { resource: 'A', title: 'Night Shift', start: dyndatetime('y,m,d+6,22'), end: dyndatetime('y,m,d+7,6'), color: nightColor },
-            { resource: 'C', title: 'Morning Shift', start: dyndatetime('y,m,d+7,6'), end: dyndatetime('y,m,d+7,14'), color: morningColor },
-            {
-              resource: 'B',
-              title: 'Afternoon Shift',
-              start: dyndatetime('y,m,d+7,14'),
-              end: dyndatetime('y,m,d+7,22'),
-              color: afternoonColor,
-            },
-            { resource: 'A', title: 'Night Shift', start: dyndatetime('y,m,d+7,22'), end: dyndatetime('y,m,d+8,6'), color: nightColor },
-            { resource: 'C', title: 'Morning Shift', start: dyndatetime('y,m,d+8,6'), end: dyndatetime('y,m,d+8,14'), color: morningColor },
-            {
-              resource: 'B',
-              title: 'Afternoon Shift',
-              start: dyndatetime('y,m,d+8,14'),
-              end: dyndatetime('y,m,d+8,22'),
-              color: afternoonColor,
-            },
-            { resource: 'A', title: 'Night Shift', start: dyndatetime('y,m,d+8,22'), end: dyndatetime('y,m,d+9,6'), color: nightColor },
-            //</hide-comment>
-          ],
           dragToMove: true,
           dragToCreate: false,
           clickToCreate: 'single',
@@ -281,40 +199,44 @@ export default {
               color: color,
             };
           },
+          onPageLoading: function (args, inst) {
+            setTimeout(function () {
+              firstDay = getMidnight(args.firstDay);
+              lastDay = getMidnight(args.lastDay);
+              loadShifts(inst);
+              updateMissingShifts(inst);
+            });
+          },
           onCellHoverIn: function (args, inst) {
-            var hoveredDate = new Date(args.date);
-            var shift = getShiftByHour(hoveredDate.getHours());
-            if (!shift) {
-              return;
-            }
-
-            var dayStart = new Date(args.date);
+            var shift = getShiftByHour(new Date(args.date).getHours());
+            var dayStart = getShiftDay(args.date);
             dayStart.setHours(6, 0, 0, 0);
             var availableSlots = getAvailableSlots(inst, args.resource.id, dayStart);
             var slotKey = Object.keys(availableSlots).find(function (key) {
               return availableSlots[key] && shifts[key].startHour === shift.startHour;
             });
+            var slot = null;
             if (slotKey) {
               var startTime = new Date(dayStart);
               startTime.setHours(shifts[slotKey].startHour, 0, 0, 0);
-              var endTime = new Date(+startTime + 8 * 60 * 60 * 1000 - 1);
-              availableSlotOnHover = {
+              slot = {
                 background: '#c1ffe180',
                 cssClass: 'available-slot mbsc-font-icon mbsc-icon-plus',
                 start: +startTime + 1,
-                end: endTime,
+                end: new Date(+startTime + 8 * 60 * 60 * 1000 - 1),
                 resource: args.resource.id,
               };
-              currentColors = [].concat(currentColors, [availableSlotOnHover]);
-              inst.setOptions({ colors: currentColors });
+            }
+            if (slot || availableSlotOnHover) {
+              availableSlotOnHover = slot;
+              updateColors(inst);
             }
           },
           onCellHoverOut: function (args, inst) {
-            currentColors = currentColors.filter(function (c) {
-              return availableSlotOnHover !== c;
-            });
-            inst.setOptions({ colors: currentColors });
-            availableSlotOnHover = null;
+            if (availableSlotOnHover) {
+              availableSlotOnHover = null;
+              updateColors(inst);
+            }
           },
           onEventCreate: function (args, inst) {
             var event = args.event;
@@ -336,47 +258,21 @@ export default {
               });
               return false;
             }
-            currentColors = clearColorsForResource(currentColors, event.resource, event.start);
-            var day = new Date(event.start);
-            day.setHours(0, 0, 0, 0);
-            redResources[event.resource + day.toISOString()] = false;
-            inst.setOptions({ colors: currentColors });
             availableSlotOnHover = null;
           },
-          onEventClick: function () {
-            mobiscroll.toast({
-              //<hidden>
-              // theme,//</hidden>
-              // context,
-              message: 'Already assigned',
-            });
+          onEventCreated: function (args, inst) {
+            updateMissingShifts(inst);
           },
-          onEventDelete: function (args, inst) {
-            var colorStart = new Date(args.event.start);
-            colorStart.setHours(6, 0, 0, 0);
-            var colorEnd = new Date(args.event.start);
-            var colorEndDate = colorEnd.getDate();
-            colorEnd.setDate(colorEndDate + 1);
-            colorEnd.setHours(6, 0, 0, 0);
-
-            if (currentColors.length) {
-              currentColors.push({ start: colorStart, end: colorEnd, background: '#ffdbd280', resource: args.event.resource });
-            } else {
-              currentColors = [{ start: colorStart, end: colorEnd, background: '#ffdbd280', resource: args.event.resource }];
-            }
-            var resource = args.event.resource;
-            var day = new Date(args.event.start);
-            day.setHours(0, 0, 0, 0);
-            redResources[resource + day.toISOString()] = true;
-            inst.setOptions({
-              colors: currentColors,
-            });
+          onEventDelete: function (args) {
             mobiscroll.toast({
               //<hidden>
               // theme,//</hidden>
               // context,
               message: args.event.title + ' deleted',
             });
+          },
+          onEventDeleted: function (args, inst) {
+            updateMissingShifts(inst);
           },
           onEventDragStart: function (args) {
             draggedEventStart = args.event.start;
@@ -441,30 +337,17 @@ export default {
               }
             }
 
-            currentColors = clearColorsForResource(currentColors, event.resource, event.start);
-            var day = new Date(event.start);
-            day.setHours(0, 0, 0, 0);
-            redResources[event.resource + day.toISOString()] = false;
-            if (!conflicts.length && event.resource !== draggedEventResource) {
-              var colorEnd = new Date(dayStart);
-              colorEnd.setDate(colorEnd.getDate() + 1);
-              colorEnd.setHours(6, 0, 0, 0);
-              currentColors.push({ start: dayStart, resource: args.oldEvent.resource, background: '#ffdbd280', end: colorEnd });
-              redResources[args.oldEvent.resource + day.toISOString()] = true;
-            }
-            inst.setOptions({ colors: currentColors });
             draggedEventStart = null;
             draggedEventEnd = null;
             draggedEventResource = null;
           },
+          onEventUpdated: function (args, inst) {
+            updateMissingShifts(inst);
+          },
           groupBy: 'date',
-          resources: [
-            { id: 'A', name: 'Crew A' },
-            { id: 'B', name: 'Crew B' },
-            { id: 'C', name: 'Crew C' },
-          ],
+          resources: resources,
           renderResource: function (res, day) {
-            var style = redResources[res.id + day.toISOString()]
+            var style = crewsWithoutShift[res.id + day.toISOString()]
               ? ' style="color: #53000080; background: #ffdbd280; margin: -0.5em; padding: 0.5em"'
               : '';
             return '<div' + style + '>' + res.name + '</div>';

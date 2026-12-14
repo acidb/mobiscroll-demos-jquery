@@ -158,6 +158,8 @@ function loadPage(page, title, path) {
     page.init();
   }
 
+  currentPage = page;
+
   enhance(app);
 }
 
