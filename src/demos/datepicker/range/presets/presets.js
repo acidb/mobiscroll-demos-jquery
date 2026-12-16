@@ -10,13 +10,6 @@ export default {
     });
 
     $(function () {
-      var now = new Date();
-      var curr = new Date();
-      var yesterday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1);
-      var startWeek = new Date(curr.setDate(curr.getDate() - curr.getDay()));
-      var endWeek = new Date(curr.setDate(curr.getDate() - curr.getDay() + 6));
-      var startMonth = new Date(curr.getFullYear(), curr.getMonth() - 1, 1);
-      var endMonth = new Date(curr.getFullYear(), curr.getMonth(), 0);
       var inst = $('#demo')
         .mobiscroll()
         .datepicker({
@@ -28,6 +21,7 @@ export default {
         .mobiscroll('getInst');
 
       $('.md-today').on('click', function () {
+        var now = new Date();
         mobiscroll.toast({
           //<hidden>
           // theme,//</hidden>
@@ -38,6 +32,8 @@ export default {
       });
 
       $('.md-yesterday').on('click', function () {
+        var now = new Date();
+        var yesterday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1);
         mobiscroll.toast({
           //<hidden>
           // theme,//</hidden>
@@ -48,6 +44,9 @@ export default {
       });
 
       $('.md-week').on('click', function () {
+        var now = new Date();
+        var startWeek = new Date(now.getFullYear(), now.getMonth(), now.getDate() - now.getDay());
+        var endWeek = new Date(now.getFullYear(), now.getMonth(), now.getDate() - now.getDay() + 6);
         mobiscroll.toast({
           //<hidden>
           // theme,//</hidden>
@@ -58,6 +57,9 @@ export default {
       });
 
       $('.md-month').on('click', function () {
+        var now = new Date();
+        var startMonth = new Date(now.getFullYear(), now.getMonth() - 1, 1);
+        var endMonth = new Date(now.getFullYear(), now.getMonth(), 0);
         mobiscroll.toast({
           //<hidden>
           // theme,//</hidden>
