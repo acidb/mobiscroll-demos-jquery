@@ -57,7 +57,7 @@ export default {
         .mobiscroll('getInst');
 
       $('#demo-agenda-empty').on('click', function (e) {
-        if (e.target.id === 'demo-agenda-empty-add') {
+        if (e.target.closest('#demo-agenda-empty-add')) {
           mobiscroll.toast({
             //<hidden>
             // theme,//</hidden>
