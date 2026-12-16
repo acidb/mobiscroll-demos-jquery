@@ -23,6 +23,7 @@ export default {
     $(function () {
       var timeOffColor = '#ffbaba4d';
       var loadedStart;
+      var offsets = {};
 
       var myResources = [
         {
@@ -108,12 +109,7 @@ export default {
             // Update only when the displayed week changes, new options would trigger another page load
             if (start !== loadedStart) {
               loadedStart = start;
-              var availability = getAvailability(myResources, start, end);
-
-              inst.setOptions({
-                colors: availability.colors,
-                invalid: availability.invalid,
-              });
+              inst.setOptions({ invalid: getTimeOff(myResources, start, end) });
             }
           },
           onEventCreated: function () {
@@ -178,11 +174,17 @@ export default {
               '</div>'
             );
           },
+          // The cell background shows the working, flex and time off hours of the resource.
+          // Painting them here is much faster than passing them in the colors option.
           renderCell: function (args) {
+            var localTime = getLocalTime(getUtcTime(args.date), args.resource.timezone);
+
             return (
-              '<div class="mds-meeting-planner-time-slot mbsc-flex mbsc-justify-content-center">' +
-              getLocalTime(getUtcTime(args.date), args.resource.timezone).format('h A') +
-              '</div>'
+              '<div class="mds-meeting-planner-time-slot mbsc-flex mbsc-justify-content-center" style="background:' +
+              getHourColor(localTime.hour()) +
+              '"><div class="mds-meeting-planner-hour">' +
+              localTime.format('h A') +
+              '</div></div>'
             );
           },
         })
@@ -219,8 +221,14 @@ export default {
 
       // The time in the resource's time zone, with the offset applied in UTC mode.
       // A local date cannot hold the hour that the browser's own daylight saving change skips.
+      // The offsets are cached, the time zone conversion is slow and the cells are rendered often.
       function getLocalTime(time, timezone) {
-        return dayjs.utc(time).add(dayjs(time).tz(timezone).utcOffset(), 'minute');
+        var key = timezone + time;
+
+        if (offsets[key] === undefined) {
+          offsets[key] = dayjs(time).tz(timezone).utcOffset();
+        }
+        return dayjs.utc(time).add(offsets[key], 'minute');
       }
 
       function getHourColor(hour) {
@@ -233,34 +241,27 @@ export default {
         return '#f7f7bb4d'; // Working hours
       }
 
-      // The working, flex and time off hours of the displayed range, as colors and invalids.
-      // Both are created from the same ranges, so the time off colors always match the closed hours.
-      function getAvailability(resources, start, end) {
-        var colors = [];
+      // The time off hours of the displayed range, as invalids.
+      // They use the same hour colors as the cells, so the time off cells always match the closed hours.
+      function getTimeOff(resources, start, end) {
         var invalid = [];
 
         resources.forEach(function (resource) {
-          var rangeStart = start;
-          var rangeColor = null;
+          var rangeStart = null;
 
           // Check every displayed hour in the resource's own time zone
           for (var time = start; time <= end; time += 3600000) {
-            var color = time < end ? getHourColor(getLocalTime(time, resource.timezone).hour()) : null;
+            var isOff = time < end && getHourColor(getLocalTime(time, resource.timezone).hour()) === timeOffColor;
 
-            if (color !== rangeColor) {
-              if (rangeColor) {
-                colors.push({ start: new Date(rangeStart), end: new Date(time), background: rangeColor, resource: resource.id });
-
-                if (rangeColor === timeOffColor) {
-                  invalid.push({ start: new Date(rangeStart), end: new Date(time), resource: resource.id });
-                }
-              }
+            if (isOff && rangeStart === null) {
               rangeStart = time;
-              rangeColor = color;
+            } else if (!isOff && rangeStart !== null) {
+              invalid.push({ start: new Date(rangeStart), end: new Date(time), resource: resource.id });
+              rangeStart = null;
             }
           }
         });
-        return { colors: colors, invalid: invalid };
+        return invalid;
       }
     });
   },
@@ -353,10 +354,13 @@ export default {
 
 .mds-meeting-planner-time-slot {
   font-size: 12px;
-  opacity: 0.7;
   line-height: 50px;
   height: 100%;
   pointer-events: none;
+}
+
+.mds-meeting-planner-hour {
+  opacity: 0.7;
 }
   `,
 };
