@@ -36,9 +36,11 @@ export default {
         .mobiscroll('getInst');
 
       $('#demo-custom-day-header').on('click', '.mds-custom-day-header-btn', function () {
+        // Build a local date: new Date('YYYY-MM-DD') would be midnight UTC, the previous day west of UTC
+        var parts = $(this).attr('data-date').split('-');
         var newEvent = {
           title: 'Event',
-          start: new Date($(this).data('date')),
+          start: new Date(+parts[0], parts[1] - 1, +parts[2]),
           allDay: true,
         };
 
