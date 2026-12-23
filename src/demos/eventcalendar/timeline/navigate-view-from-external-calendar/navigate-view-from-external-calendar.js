@@ -37,7 +37,7 @@ export default {
         })
         .mobiscroll('getInst');
 
-      $.getJSON('https://trial.mobiscroll.com/filter-resource-events/?callback=?', function (events) {
+      $.getJSON('https://node.mobiscroll.com/trial/filter-resource-events/', function (events) {
         dayInst.setEvents(events);
       });
     });

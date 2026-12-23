@@ -54,13 +54,9 @@ export default {
         })
         .mobiscroll('getInst');
 
-      $.getJSON(
-        'https://trial.mobiscroll.com/timeline-events/?callback=?',
-        function (events) {
-          calendar.setEvents(events);
-        },
-        'jsonp',
-      );
+      $.getJSON('https://node.mobiscroll.com/trial/timeline-events/', function (events) {
+        calendar.setEvents(events);
+      });
     });
   },
   // eslint-disable-next-line es5/no-template-literals

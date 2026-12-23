@@ -21,18 +21,15 @@ export default {
             var year = event.firstDay.getFullYear();
             var month = event.firstDay.getMonth();
 
-            $.getJSON(
-              'https://trial.mobiscroll.com/monthlyevents/?year=' + year + '&month=' + month + '&vers=5' + '&callback=?',
-              function (events) {
-                inst.setEvents(events);
-                mobiscroll.toast({
-                  //<hidden>
-                  // theme,//</hidden>
-                  // context,
-                  message: 'New events loaded',
-                });
-              },
-            );
+            $.getJSON('https://node.mobiscroll.com/trial/monthlyevents/?year=' + year + '&month=' + month + '&vers=5', function (events) {
+              inst.setEvents(events);
+              mobiscroll.toast({
+                //<hidden>
+                // theme,//</hidden>
+                // context,
+                message: 'New events loaded',
+              });
+            });
           },
         });
     });

@@ -29,7 +29,7 @@ export default {
         })
         .mobiscroll('getInst');
 
-      $.getJSON('https://trial.mobiscroll.com/content/countries.json', function (resp) {
+      $.getJSON('https://node.mobiscroll.com/trial/content/countries.json', function (resp) {
         var countries = [];
         for (var i = 0; i < resp.length; ++i) {
           var country = resp[i];

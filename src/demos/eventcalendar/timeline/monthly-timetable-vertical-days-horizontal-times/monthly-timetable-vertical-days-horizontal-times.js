@@ -24,7 +24,7 @@ export default {
         })
         .mobiscroll('getInst');
 
-      $.getJSON('https://trial.mobiscroll.com/timeline-vertical-events/?callback=?', function (events) {
+      $.getJSON('https://node.mobiscroll.com/trial/timeline-vertical-events/', function (events) {
         calendar.setEvents(events);
       });
     });

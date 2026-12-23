@@ -22,7 +22,7 @@ export default {
         })
         .mobiscroll('getInst');
 
-      $.getJSON('https://trial.mobiscroll.com/events-new/?vers=5&callback=?', function (events) {
+      $.getJSON('https://node.mobiscroll.com/trial/events-new/?vers=5', function (events) {
         agenda.setEvents(events);
       });
     });

@@ -39,13 +39,9 @@ export default {
         })
         .mobiscroll('getInst');
 
-      $.getJSON(
-        'https://trial.mobiscroll.com/events/?vers=5&callback=?',
-        function (events) {
-          calendar.setEvents(events);
-        },
-        'jsonp',
-      );
+      $.getJSON('https://node.mobiscroll.com/trial/events/?vers=5', function (events) {
+        calendar.setEvents(events);
+      });
 
       function getFirstDayOfWeek(d, prev) {
         var day = d.getDay();

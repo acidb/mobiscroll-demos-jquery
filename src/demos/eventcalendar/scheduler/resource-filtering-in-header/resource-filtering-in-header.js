@@ -78,22 +78,18 @@ export default {
         })
         .mobiscroll('getInst');
 
-      $.getJSON(
-        'https://trial.mobiscroll.com/custom-events/?callback=?',
-        function (events) {
-          myEvents = events.map(function (e) {
-            e.color = myResources.find(function (r) {
-              return r.id === e.participant;
-            }).color;
-            return e;
-          });
-          var filteredEvents = myEvents.filter(function (e) {
-            return selectedResources[e.participant];
-          });
-          calendar.setEvents(filteredEvents);
-        },
-        'jsonp',
-      );
+      $.getJSON('https://node.mobiscroll.com/trial/custom-events/', function (events) {
+        myEvents = events.map(function (e) {
+          e.color = myResources.find(function (r) {
+            return r.id === e.participant;
+          }).color;
+          return e;
+        });
+        var filteredEvents = myEvents.filter(function (e) {
+          return selectedResources[e.participant];
+        });
+        calendar.setEvents(filteredEvents);
+      });
 
       $('.mds-header-filter-input').on('change', function (ev) {
         var value = +ev.target.value;

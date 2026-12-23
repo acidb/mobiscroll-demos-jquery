@@ -59,7 +59,7 @@ export default {
         inst.setOptions({ themeVariant: $(this).val() });
       });
 
-      $.getJSON('https://trial.mobiscroll.com/timeline-events/?callback=?', function (events) {
+      $.getJSON('https://node.mobiscroll.com/trial/timeline-events/', function (events) {
         inst.setEvents(events);
       });
     });

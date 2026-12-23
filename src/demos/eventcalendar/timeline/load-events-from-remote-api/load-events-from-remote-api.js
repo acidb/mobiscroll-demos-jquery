@@ -52,7 +52,7 @@ export default {
         })
         .mobiscroll('getInst');
 
-      $.getJSON('https://trial.mobiscroll.com/timeline-events/?callback=?', function (events) {
+      $.getJSON('https://node.mobiscroll.com/trial/timeline-events/', function (events) {
         inst.setEvents(events);
       });
     });

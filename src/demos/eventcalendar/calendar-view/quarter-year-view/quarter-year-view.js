@@ -35,13 +35,9 @@ export default {
         })
         .mobiscroll('getInst');
 
-      $.getJSON(
-        'https://trial.mobiscroll.com/events/?vers=5&callback=?',
-        function (events) {
-          calendar.setEvents(events);
-        },
-        'jsonp',
-      );
+      $.getJSON('https://node.mobiscroll.com/trial/events/?vers=5', function (events) {
+        calendar.setEvents(events);
+      });
 
       $('.md-quarter-year-change').change(function (ev) {
         switch (ev.target.value) {

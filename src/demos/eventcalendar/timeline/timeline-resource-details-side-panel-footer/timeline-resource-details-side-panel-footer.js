@@ -226,14 +226,10 @@ export default {
         sortResources(sortColumn, selectedDay);
       });
 
-      $.getJSON(
-        'https://trial.mobiscroll.com/multiday-events/?callback=?',
-        function (events) {
-          calendar.setEvents(events);
-          refreshData(calendar);
-        },
-        'jsonp',
-      );
+      $.getJSON('https://node.mobiscroll.com/trial/multiday-events/', function (events) {
+        calendar.setEvents(events);
+        refreshData(calendar);
+      });
     });
   },
   // eslint-disable-next-line es5/no-template-literals

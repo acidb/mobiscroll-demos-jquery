@@ -50,15 +50,14 @@ export default {
             var end = mobiscroll.formatDate('YYYY-MM-DDTHH:mm:ss', args.viewEnd);
 
             $.getJSON(
-              'https://trial.mobiscroll.com/load-data-scroll/?start=' +
+              'https://node.mobiscroll.com/trial/load-data-scroll/?start=' +
                 start +
                 '&end=' +
                 end +
                 '&rstart=' +
                 args.resourceStart +
                 '&rend=' +
-                args.resourceEnd +
-                '&callback=?',
+                args.resourceEnd,
               function (data) {
                 inst.setEvents(data.events);
 
@@ -70,7 +69,6 @@ export default {
                   duration: 1000,
                 });
               },
-              'jsonp',
             );
           },
         });

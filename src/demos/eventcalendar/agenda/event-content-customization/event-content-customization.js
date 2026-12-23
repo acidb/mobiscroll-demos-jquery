@@ -56,7 +56,7 @@ export default {
         })
         .mobiscroll('getInst');
 
-      $.getJSON('https://trial.mobiscroll.com/custom-events/?callback=?', function (events) {
+      $.getJSON('https://node.mobiscroll.com/trial/custom-events/', function (events) {
         inst.setEvents(events);
       });
     });

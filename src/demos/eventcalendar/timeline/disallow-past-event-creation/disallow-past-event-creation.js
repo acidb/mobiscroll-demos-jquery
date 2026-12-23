@@ -83,21 +83,17 @@ export default {
         })
         .mobiscroll('getInst');
 
-      $.getJSON(
-        'https://trial.mobiscroll.com/multiday-events/?callback=?',
-        function (events) {
-          for (var i = 0; i < events.length; ++i) {
-            var event = events[i];
-            // Convert dates to date objects
-            event.start = event.start ? new Date(event.start) : event.start;
-            event.end = event.end ? new Date(event.end) : event.end;
-            // Mark past events as fixed by setting the event.editable property to false
-            event.editable = event.start && today < event.start;
-          }
-          inst.setEvents(events);
-        },
-        'jsonp',
-      );
+      $.getJSON('https://node.mobiscroll.com/trial/multiday-events/', function (events) {
+        for (var i = 0; i < events.length; ++i) {
+          var event = events[i];
+          // Convert dates to date objects
+          event.start = event.start ? new Date(event.start) : event.start;
+          event.end = event.end ? new Date(event.end) : event.end;
+          // Mark past events as fixed by setting the event.editable property to false
+          event.editable = event.start && today < event.start;
+        }
+        inst.setEvents(events);
+      });
     });
   },
   // eslint-disable-next-line es5/no-template-literals

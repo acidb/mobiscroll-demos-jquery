@@ -65,7 +65,7 @@ export default {
             }
 
             $.getJSON(
-              'https://trial.mobiscroll.com/load-data-scroll/?start=' +
+              'https://node.mobiscroll.com/trial/load-data-scroll/?start=' +
                 start +
                 '&end=' +
                 end +
@@ -74,8 +74,7 @@ export default {
                 '&rend=' +
                 args.resourceEnd +
                 '&load=' +
-                (!isEndLoaded ? args.resourceEnd : 0) +
-                '&callback=?',
+                (!isEndLoaded ? args.resourceEnd : 0),
               function (newData) {
                 if (newData.resources) {
                   resources = resources.concat(newData.resources);
@@ -87,7 +86,6 @@ export default {
                   inst.setEvents(newData.events);
                 }
               },
-              'jsonp',
             );
           },
         });

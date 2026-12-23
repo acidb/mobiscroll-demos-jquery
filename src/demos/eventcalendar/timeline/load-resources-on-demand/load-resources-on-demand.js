@@ -150,7 +150,7 @@ export default {
         if (!resource.loaded) {
           var newEvents = myEvents.slice();
 
-          $.getJSON('https://trial.mobiscroll.com/load-resources/?res=' + args.resource + '&callback=?', function (data) {
+          $.getJSON('https://node.mobiscroll.com/trial/load-resources/?res=' + args.resource, function (data) {
             newEvents = $.merge(newEvents, data.events);
 
             myEvents = newEvents;

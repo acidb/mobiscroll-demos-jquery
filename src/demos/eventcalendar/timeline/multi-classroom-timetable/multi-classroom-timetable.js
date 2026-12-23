@@ -85,7 +85,7 @@ export default {
         })
         .mobiscroll('getInst');
 
-      $.getJSON('https://trial.mobiscroll.com/timetable-events/?callback=?', function (events) {
+      $.getJSON('https://node.mobiscroll.com/trial/timetable-events/', function (events) {
         calendar.setEvents(events);
       });
     });

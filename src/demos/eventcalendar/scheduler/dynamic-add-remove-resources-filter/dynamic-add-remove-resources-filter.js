@@ -65,13 +65,9 @@ export default {
         });
       });
 
-      $.getJSON(
-        'https://trial.mobiscroll.com/resource-events-shared/?callback=?',
-        function (events) {
-          calendar.setEvents(events);
-        },
-        'jsonp',
-      );
+      $.getJSON('https://node.mobiscroll.com/trial/resource-events-shared/', function (events) {
+        calendar.setEvents(events);
+      });
     });
   },
   // eslint-disable-next-line es5/no-template-literals

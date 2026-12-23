@@ -183,13 +183,9 @@ export default {
         }
       }
 
-      $.getJSON(
-        'https://trial.mobiscroll.com/multi-events/?callback=?',
-        function (events) {
-          inst.setEvents(events);
-        },
-        'jsonp',
-      );
+      $.getJSON('https://node.mobiscroll.com/trial/multi-events/', function (events) {
+        inst.setEvents(events);
+      });
     });
   },
   // eslint-disable-next-line es5/no-template-literals

@@ -54,13 +54,9 @@ export default {
             var start = mobiscroll.formatDate('YYYY-MM-DD', args.viewStart);
             var end = mobiscroll.formatDate('YYYY-MM-DD', args.viewEnd);
 
-            $.getJSON(
-              'https://trial.mobiscroll.com/searchevents-timeline/?start=' + start + '&end=' + end + '&callback=?',
-              function (data) {
-                calendar.setEvents(data);
-              },
-              'jsonp',
-            );
+            $.getJSON('https://node.mobiscroll.com/trial/searchevents-timeline/?start=' + start + '&end=' + end, function (data) {
+              calendar.setEvents(data);
+            });
           },
         })
         .mobiscroll('getInst');
@@ -72,14 +68,10 @@ export default {
         clearTimeout(timer);
         timer = setTimeout(function () {
           if (searchText.length > 0) {
-            $.getJSON(
-              'https://trial.mobiscroll.com/searchevents-timeline/?text=' + searchText + '&callback=?',
-              function (data) {
-                list.setEvents(data);
-                $searchList.show();
-              },
-              'jsonp',
-            );
+            $.getJSON('https://node.mobiscroll.com/trial/searchevents-timeline/?text=' + searchText, function (data) {
+              list.setEvents(data);
+              $searchList.show();
+            });
           } else {
             $searchList.hide();
           }

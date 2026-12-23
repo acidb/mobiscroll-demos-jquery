@@ -63,13 +63,9 @@ export default {
         })
         .mobiscroll('getInst');
 
-      $.getJSON(
-        'https://trial.mobiscroll.com/daily-weekly-events/?callback=?',
-        function (events) {
-          inst.setEvents(events);
-        },
-        'jsonp',
-      );
+      $.getJSON('https://node.mobiscroll.com/trial/daily-weekly-events/', function (events) {
+        inst.setEvents(events);
+      });
 
       $('#print-button').on('click', function () {
         inst.print();

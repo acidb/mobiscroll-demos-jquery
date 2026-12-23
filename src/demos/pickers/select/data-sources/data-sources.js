@@ -66,13 +66,9 @@ export default {
         })
         .mobiscroll('getInst');
 
-      $.getJSON(
-        'https://trial.mobiscroll.com/content/languages.json',
-        function (resp) {
-          inst.setOptions({ data: resp });
-        },
-        'jsonp',
-      );
+      $.getJSON('https://node.mobiscroll.com/trial/content/languages.json', function (resp) {
+        inst.setOptions({ data: resp });
+      });
     });
   },
   // eslint-disable-next-line es5/no-template-literals

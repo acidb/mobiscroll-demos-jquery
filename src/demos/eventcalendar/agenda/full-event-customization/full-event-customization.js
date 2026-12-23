@@ -48,7 +48,7 @@ export default {
         })
         .mobiscroll('getInst');
 
-      $.getJSON('https://trial.mobiscroll.com/agenda-events/?callback=?', function (events) {
+      $.getJSON('https://node.mobiscroll.com/trial/agenda-events/', function (events) {
         inst.setEvents(events);
       });
     });

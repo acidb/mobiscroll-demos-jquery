@@ -23,32 +23,28 @@ export default {
             var month = event.firstDay.getMonth();
             var day = event.firstDay.getDate();
 
-            $.getJSON(
-              'https://trial.mobiscroll.com/weeklyevents/?year=' + year + '&month=' + month + '&day=' + day + '&callback=?',
-              function (data) {
-                var events = [];
+            $.getJSON('https://node.mobiscroll.com/trial/weeklyevents/?year=' + year + '&month=' + month + '&day=' + day, function (data) {
+              var events = [];
 
-                for (var i = 0; i < data.length; i++) {
-                  events.push({
-                    start: data[i].start,
-                    end: data[i].end || '',
-                    allDay: data[i].allDay,
-                    title: data[i].title,
-                    color: data[i].color,
-                  });
-                }
-
-                inst.setEvents(events);
-
-                mobiscroll.toast({
-                  //<hidden>
-                  // theme,//</hidden>
-                  // context,
-                  message: 'New events loaded',
+              for (var i = 0; i < data.length; i++) {
+                events.push({
+                  start: data[i].start,
+                  end: data[i].end || '',
+                  allDay: data[i].allDay,
+                  title: data[i].title,
+                  color: data[i].color,
                 });
-              },
-              'jsonp',
-            );
+              }
+
+              inst.setEvents(events);
+
+              mobiscroll.toast({
+                //<hidden>
+                // theme,//</hidden>
+                // context,
+                message: 'New events loaded',
+              });
+            });
           },
         });
     });

@@ -60,7 +60,7 @@ export default {
         })
         .mobiscroll('getInst');
 
-      $.getJSON('https://trial.mobiscroll.com/filter-resource-events/?callback=?', function (events) {
+      $.getJSON('https://node.mobiscroll.com/trial/filter-resource-events/', function (events) {
         myEvents = events;
         var filteredEvents = myEvents.filter(function (e) {
           return selectedResources[e.resource];

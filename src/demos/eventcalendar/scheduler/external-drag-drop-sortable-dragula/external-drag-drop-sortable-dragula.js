@@ -134,7 +134,7 @@ export default {
         },
       });
 
-      $.getJSON('https://trial.mobiscroll.com/drag-drop-events/?callback=?', function (events) {
+      $.getJSON('https://node.mobiscroll.com/trial/drag-drop-events/', function (events) {
         myCalendar.setEvents(events);
       });
     });

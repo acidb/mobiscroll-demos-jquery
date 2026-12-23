@@ -24,20 +24,16 @@ export default {
             var year = event.month.getFullYear();
             var month = event.month.getMonth();
 
-            $.getJSON(
-              'https://trial.mobiscroll.com/monthlyevents/?year=' + year + '&month=' + month + '&vers=5' + '&callback=?',
-              function (data) {
-                inst.setEvents(data);
+            $.getJSON('https://node.mobiscroll.com/trial/monthlyevents/?year=' + year + '&month=' + month + '&vers=5', function (data) {
+              inst.setEvents(data);
 
-                mobiscroll.toast({
-                  //<hidden>
-                  // theme,//</hidden>
-                  // context,
-                  message: 'New events loaded',
-                });
-              },
-              'jsonp',
-            );
+              mobiscroll.toast({
+                //<hidden>
+                // theme,//</hidden>
+                // context,
+                message: 'New events loaded',
+              });
+            });
           },
         });
     });

@@ -62,7 +62,7 @@ export default {
         calendar.navigate(currentDate);
       });
 
-      $.getJSON('https://trial.mobiscroll.com/events/?vers=5&callback=?', function (events) {
+      $.getJSON('https://node.mobiscroll.com/trial/events/?vers=5', function (events) {
         calendar.setEvents(events);
       });
     });

@@ -99,13 +99,9 @@ export default {
         return Math.round(Math.abs((end.setHours(0) - start.setHours(0)) / (24 * 60 * 60 * 1000))) + 1;
       }
 
-      $.getJSON(
-        'https://trial.mobiscroll.com/events/?vers=5&callback=?',
-        function (events) {
-          myCalendar.setEvents(events);
-        },
-        'jsonp',
-      );
+      $.getJSON('https://node.mobiscroll.com/trial/events/?vers=5', function (events) {
+        myCalendar.setEvents(events);
+      });
     });
   },
   // eslint-disable-next-line es5/no-template-literals

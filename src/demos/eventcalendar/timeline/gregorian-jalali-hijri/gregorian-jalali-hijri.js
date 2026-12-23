@@ -79,7 +79,7 @@ export default {
         })
         .mobiscroll('getInst');
 
-      $.getJSON('https://trial.mobiscroll.com/timeline-events/', function (events) {
+      $.getJSON('https://node.mobiscroll.com/trial/timeline-events/', function (events) {
         gregorian.setEvents(events);
         jalali.setEvents(events);
         hijri.setEvents(events);
