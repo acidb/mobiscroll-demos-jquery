@@ -21,57 +21,60 @@ export default {
     });
 
     $(function () {
-      var formatDate = mobiscroll.formatDate;
+      var timeOffColor = '#ffbaba4d';
+      var loadedStart;
+      var offsets = {};
 
       var myResources = [
         {
           id: 1,
           name: 'Keila Delores',
           timezone: 'utc',
+          city: 'UTC',
           img: 'https://img.mobiscroll.com/demos/f1.png',
-          utcOffset: '(UTC)',
           organizer: true,
         },
         {
           id: 2,
           name: 'Gene Cortez',
           timezone: 'America/Chicago',
+          city: 'Chicago',
           img: 'https://img.mobiscroll.com/demos/m1.png',
-          utcOffset: 'UTC - 5',
         },
         {
           id: 3,
           name: 'Paula Bush',
           timezone: 'America/New_York',
+          city: 'New York',
           img: 'https://img.mobiscroll.com/demos/f2.png',
-          utcOffset: 'UTC - 4',
         },
         {
           id: 4,
           name: 'Pete Nichols',
           timezone: 'Europe/London',
+          city: 'London',
           img: 'https://img.mobiscroll.com/demos/m2.png',
-          utcOffset: 'UTC + 1',
         },
         {
           id: 5,
           name: 'Jean Pearson',
           timezone: 'Europe/Berlin',
+          city: 'Berlin',
           img: 'https://img.mobiscroll.com/demos/m3.png',
-          utcOffset: 'UTC + 2',
         },
         {
           id: 6,
           name: 'Thelma Cain',
           timezone: 'Europe/Bucharest',
+          city: 'Bucharest',
           img: 'https://img.mobiscroll.com/demos/f3.png',
-          utcOffset: 'UTC + 3',
         },
       ];
 
       var calendar = $('#demo-timezone-meeting-planner')
         .mobiscroll()
         .eventcalendar({
+          cssClass: 'mds-meeting-planner',
           timezonePlugin: mobiscroll.dayjsTimezone,
           dataTimezone: 'utc',
           displayTimezone: 'utc',
@@ -91,14 +94,23 @@ export default {
               start: dyndatetime('y,m,d,13'),
               end: dyndatetime('y,m,d,15'),
               title: 'General orientation',
-              color: '#1ad404',
+              color: '#76c96a',
               resource: [1, 2, 3, 4, 5, 6],
             },
           ],
           resources: myResources,
-          invalid: getInvalids(),
           extendDefaultEvent: function () {
-            return { resource: [1, 2, 3, 4, 5, 6] };
+            return { color: '#76c96a', resource: [1, 2, 3, 4, 5, 6] };
+          },
+          onPageLoaded: function (args, inst) {
+            var start = getUtcTime(args.firstDay);
+            var end = getUtcTime(args.lastDay);
+
+            // Update only when the displayed week changes, new options would trigger another page load
+            if (start !== loadedStart) {
+              loadedStart = start;
+              inst.setOptions({ invalid: getTimeOff(myResources, start, end) });
+            }
           },
           onEventCreated: function () {
             mobiscroll.toast({
@@ -118,27 +130,18 @@ export default {
           onEventUpdateFailed: function (args) {
             createUpdateEvent(args.event);
           },
-          renderTimelineEvent: function (data) {
-            var start = data.startDate.clone();
-            var end = data.endDate.clone();
-
-            start.setTimezone(data.currentResource.timezone);
-            end.setTimezone(data.currentResource.timezone);
+          renderTimelineEventContent: function (data) {
+            var timezone = data.currentResource.timezone;
 
             return (
-              '<div class="mds-meeting-planner-cont" style="background:' +
-              data.color +
-              '">' +
-              '<div class="mds-meeting-planner-wrapper">' +
               '<div class="mds-meeting-planner-title">' +
               data.title +
               '</div>' +
               '<div class="mds-meeting-planner-time">' +
-              formatDate('hh:mm A', start) +
+              getLocalTime(getUtcTime(data.startDate), timezone).format('hh:mm A') +
               ' - ' +
-              formatDate('hh:mm A', end) +
-              '</div>' +
-              '</div></div>'
+              getLocalTime(getUtcTime(data.endDate), timezone).format('hh:mm A') +
+              '</div>'
             );
           },
           renderHeader: function () {
@@ -163,7 +166,7 @@ export default {
               '<div>' +
               (resource.organizer ? '<span>Organizer </span>' : '') +
               '<span class="mds-meeting-participant-offset">' +
-              resource.utcOffset +
+              resource.city +
               '</span></div>' +
               '<img class="mds-meeting-participant-avatar" src="' +
               resource.img +
@@ -171,15 +174,17 @@ export default {
               '</div>'
             );
           },
+          // The cell background shows the working, flex and time off hours of the resource.
+          // Painting them here is much faster than passing them in the colors option.
           renderCell: function (args) {
-            var hProps = getHourProps(args.date.getHours(), args.resource.timezone);
+            var localTime = getLocalTime(getUtcTime(args.date), args.resource.timezone);
+
             return (
               '<div class="mds-meeting-planner-time-slot mbsc-flex mbsc-justify-content-center" style="background:' +
-              hProps.color +
-              '">' +
-              hProps.title +
-              (hProps.isAM ? ' AM' : ' PM') +
-              '</div>'
+              getHourColor(localTime.hour()) +
+              '"><div class="mds-meeting-planner-hour">' +
+              localTime.format('h A') +
+              '</div></div>'
             );
           },
         })
@@ -209,76 +214,53 @@ export default {
         });
       }
 
-      function getUtcOffset(timezone) {
-        switch (timezone) {
-          case 'America/Los_Angeles':
-            return -7;
-          case 'America/Chicago':
-            return -5;
-          case 'America/New_York':
-            return -4;
-          case 'Europe/London':
-            return 1;
-          case 'Europe/Berlin':
-            return 2;
-          case 'Europe/Bucharest':
-            return 3;
-          case 'Asia/Shanghai':
-            return 8;
-          case 'Asia/Tokyo':
-            return 9;
-          default:
-            return 0;
-        }
+      // The calendar dates hold the wall-clock time of the display time zone, which is UTC
+      function getUtcTime(date) {
+        return Date.UTC(date.getFullYear(), date.getMonth(), date.getDate(), date.getHours(), date.getMinutes());
       }
 
-      function getHourProps(h, timezone) {
-        var offset = getUtcOffset(timezone);
-        var hour = h + offset;
-        var isAM = hour % 24 < 12;
-        var title = ((hour % 12) + 12) % 12 || 12;
-        var hForProps = title + ((title === 12 && !isAM) || (title !== 12 && isAM) ? 0 : 12);
-        var color = '#f7f7bb4d';
-        var invalid = false;
+      // The time in the resource's time zone, with the offset applied in UTC mode.
+      // A local date cannot hold the hour that the browser's own daylight saving change skips.
+      // The offsets are cached, the time zone conversion is slow and the cells are rendered often.
+      function getLocalTime(time, timezone) {
+        var key = timezone + time;
 
-        if (hForProps < 6 || hForProps >= 22) {
-          color = '#ffbaba4d';
-          invalid = true;
-        } else if (hForProps < 8 || (hForProps >= 18 && hForProps < 22)) {
-          color = '#a5ceff4d';
+        if (offsets[key] === undefined) {
+          offsets[key] = dayjs(time).tz(timezone).utcOffset();
         }
-
-        return {
-          hour: hour,
-          isAM: isAM,
-          title: title,
-          color: color,
-          invalid: invalid,
-        };
+        return dayjs.utc(time).add(offsets[key], 'minute');
       }
 
-      function getInvalids() {
+      function getHourColor(hour) {
+        if (hour < 6 || hour >= 22) {
+          return timeOffColor;
+        }
+        if (hour < 8 || hour >= 18) {
+          return '#a5ceff4d'; // Flex hours
+        }
+        return '#f7f7bb4d'; // Working hours
+      }
+
+      // The time off hours of the displayed range, as invalids.
+      // They use the same hour colors as the cells, so the time off cells always match the closed hours.
+      function getTimeOff(resources, start, end) {
         var invalid = [];
 
-        for (var j = 0; j < myResources.length; ++j) {
-          var resource = myResources[j];
+        resources.forEach(function (resource) {
+          var rangeStart = null;
 
-          for (var i = 0; i < 24; ++i) {
-            if (getHourProps(i, resource.timezone).invalid) {
-              var startTime = (i < 10 ? '0' : '') + i + ':00:00';
-              var endTime = (i < 9 ? '0' : '') + (i + 1) + ':00:00';
+          // Check every displayed hour in the resource's own time zone
+          for (var time = start; time <= end; time += 3600000) {
+            var isOff = time < end && getHourColor(getLocalTime(time, resource.timezone).hour()) === timeOffColor;
 
-              invalid.push({
-                start: startTime,
-                end: endTime,
-                resource: resource.id,
-                recurring: {
-                  repeat: 'daily',
-                },
-              });
+            if (isOff && rangeStart === null) {
+              rangeStart = time;
+            } else if (!isOff && rangeStart !== null) {
+              invalid.push({ start: new Date(rangeStart), end: new Date(time), resource: resource.id });
+              rangeStart = null;
             }
           }
-        }
+        });
         return invalid;
       }
     });
@@ -289,37 +271,25 @@ export default {
   `,
   // eslint-disable-next-line es5/no-template-literals
   css: `
-.mds-meeting-planner-cont {
-    font-size: 12px;
-    font-weight: 600;
-    height: 100%;
-    background: #1ad404;
-    position: relative;
-    box-sizing: border-box;
-    box-shadow: 0 0 5px rgba(0, 0, 0, .3);
-    border-radius: 6px;
-    overflow: hidden;
+/* The event content shows the times in the resource's time zone, so the original times are hidden */
+.mds-meeting-planner .mbsc-schedule-event-range {
+    display: none;
 }
 
-.mds-meeting-planner-wrapper {
-    background: rgba(255, 255, 255, .5);
-    height: 100%;
-    box-sizing: border-box;
-    padding: 0 6px;
-    transition: background .15s ease-in-out;
+/* The iOS and Windows themes tint the event background with transparency, a solid base keeps the hour labels from showing through */
+.mds-meeting-planner .mbsc-ios.mbsc-schedule-event-background,
+.mds-meeting-planner .mbsc-windows.mbsc-schedule-event-background {
+    background: var(--mbsc-eventcalendar-bg-color);
 }
 
-.mbsc-schedule-event-hover .mds-meeting-planner-wrapper {
-    background: rgba(255, 255, 255, .3);
-}
-
-.mds-meeting-planner-title {
-    padding-top: 3px;
-    color: initial;
+.mds-meeting-planner .mbsc-schedule-event-bar {
+    z-index: 1;
 }
 
 .mds-meeting-planner-time {
-    color: #666;
+    font-weight: normal;
+    font-size: 10px;
+    opacity: .7;
 }
 
 .mds-meeting-planner-title,
@@ -377,16 +347,20 @@ export default {
 }
 
 .mds-meeting-participant-offset {
+    font-weight: normal;
     font-size: 12px;
     opacity: 0.6;
 }
 
 .mds-meeting-planner-time-slot {
   font-size: 12px;
-  opacity: 0.7;
   line-height: 50px;
   height: 100%;
   pointer-events: none;
+}
+
+.mds-meeting-planner-hour {
+  opacity: 0.7;
 }
   `,
 };

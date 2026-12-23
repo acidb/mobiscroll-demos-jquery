@@ -44,7 +44,7 @@ export default {
             );
           },
           onEventClick: function (args) {
-            if (args.domEvent.target.classList.contains('mds-agenda-event-btn')) {
+            if (args.domEvent.target.closest('.mds-agenda-event-btn')) {
               mobiscroll.toast({
                 //<hidden>
                 // theme,//</hidden>

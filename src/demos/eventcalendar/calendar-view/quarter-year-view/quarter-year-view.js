@@ -14,9 +14,12 @@ export default {
         .mobiscroll()
         .eventcalendar({
           view: {
-            calendar: { type: 'month', size: 3 },
+            calendar: { type: 'month', size: 3, labels: true },
           },
           height: 'auto',
+          dragToCreate: true,
+          dragToMove: true,
+          dragToResize: true,
           renderHeader: function () {
             return (
               '<div mbsc-calendar-nav></div>' +
@@ -45,7 +48,7 @@ export default {
           case 'quarter':
             calendar.setOptions({
               view: {
-                calendar: { type: 'month', size: 3 },
+                calendar: { type: 'month', size: 3, labels: true },
               },
               height: 'auto',
             });
@@ -53,7 +56,7 @@ export default {
           case 'year':
             calendar.setOptions({
               view: {
-                calendar: { type: 'year' },
+                calendar: { type: 'year', labels: true },
               },
               height: '100%',
             });

@@ -38,7 +38,7 @@ export default {
             },
           },
           onEventCreateFailed: function (args) {
-            if (args.invalid.type == 'lunch') {
+            if (args.invalid && args.invalid.type == 'lunch') {
               mobiscroll.toast({
                 //<hidden>
                 // theme,//</hidden>
@@ -48,7 +48,7 @@ export default {
             }
           },
           onEventUpdateFailed: function (args) {
-            if (args.invalid.type == 'lunch') {
+            if (args.invalid && args.invalid.type == 'lunch') {
               mobiscroll.toast({
                 //<hidden>
                 // theme,//</hidden>

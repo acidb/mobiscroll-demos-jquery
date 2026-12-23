@@ -39,7 +39,7 @@ export default {
             );
           },
           onEventClick: function (args) {
-            if (args.domEvent.target.classList.contains('md-custom-event-btn')) {
+            if (args.domEvent.target.closest('.md-custom-event-btn')) {
               args.domEvent.stopPropagation();
               mobiscroll.toast({
                 //<hidden>

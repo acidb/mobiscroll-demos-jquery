@@ -137,7 +137,7 @@ export default {
   },
   // eslint-disable-next-line es5/no-template-literals
   markup: `
-<div class="mbsc-from-group">
+<div class="mbsc-form-group">
     <div class="mbsc-form-group-title">Toast</div>
     <div class="mbsc-button-group-block">
         <button mbsc-button id="bottom-toast">Bottom toast</button>
@@ -150,7 +150,7 @@ export default {
         <button mbsc-button id="info-toast">Info toast</button>
     </div>
 </div>
-<div class="mbsc-from-group">
+<div class="mbsc-form-group">
     <div class="mbsc-form-group-title">Snackbar</div>
     <div class="mbsc-button-group-block">
         <button mbsc-button id="bottom-snackbar">Bottom snackbar</button>

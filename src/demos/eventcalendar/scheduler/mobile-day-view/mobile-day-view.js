@@ -16,7 +16,8 @@ export default {
           // context,
           // drag,
           view: {
-            scheduler: { type: 'day' },
+            calendar: { type: 'week' },
+            scheduler: { type: 'day', swipe: true },
           },
           onEventClick: function (args) {
             mobiscroll.toast({

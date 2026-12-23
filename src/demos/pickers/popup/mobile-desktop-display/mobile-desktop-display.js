@@ -18,6 +18,22 @@ export default {
         })
         .mobiscroll('getInst');
 
+      var leftPopup = $('#demo-popup-left')
+        .mobiscroll()
+        .popup({
+          display: 'left',
+          buttons: ['ok', 'cancel'],
+        })
+        .mobiscroll('getInst');
+
+      var rightPopup = $('#demo-popup-right')
+        .mobiscroll()
+        .popup({
+          display: 'right',
+          buttons: ['ok', 'cancel'],
+        })
+        .mobiscroll('getInst');
+
       var topPopup = $('#demo-popup-top')
         .mobiscroll()
         .popup({
@@ -48,6 +64,14 @@ export default {
         bottomPopup.open();
       });
 
+      $('#demo-popup-left-btn').on('click', function () {
+        leftPopup.open();
+      });
+
+      $('#demo-popup-right-btn').on('click', function () {
+        rightPopup.open();
+      });
+
       $('#demo-popup-top-btn').on('click', function () {
         topPopup.open();
       });
@@ -70,6 +94,8 @@ export default {
     <button mbsc-button id="demo-popup-top-btn">Try top display mode</button>
     <button mbsc-button id="demo-popup-center-btn">Try center display mode</button>
     <button mbsc-button id="demo-popup-bottom-btn">Try bottom display mode</button>
+    <button mbsc-button id="demo-popup-left-btn">Try left display mode</button>
+    <button mbsc-button id="demo-popup-right-btn">Try right display mode</button>
   </div>
 </div>
 <div style="display: none;"> 
@@ -95,6 +121,20 @@ export default {
     </div>
   </div>
   <div id="demo-popup-anchored">
+    <div class="mbsc-align-center mbsc-padding">
+      <img src="https://img.mobiscroll.com/demos/logo-noshadow.jpg">
+      <h4>Welcome to our website!</h4>
+      <p>Have fun navigating through the demos.</p>
+    </div>
+  </div>
+  <div id="demo-popup-left">
+    <div class="mbsc-align-center mbsc-padding">
+      <img src="https://img.mobiscroll.com/demos/logo-noshadow.jpg">
+      <h4>Welcome to our website!</h4>
+      <p>Have fun navigating through the demos.</p>
+    </div>
+  </div>
+  <div id="demo-popup-right">
     <div class="mbsc-align-center mbsc-padding">
       <img src="https://img.mobiscroll.com/demos/logo-noshadow.jpg">
       <h4>Welcome to our website!</h4>
