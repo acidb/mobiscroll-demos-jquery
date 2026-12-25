@@ -345,7 +345,7 @@ export default {
             return (
               '<div mbsc-calendar-nav class="mds-cell-template-nav"></div>' +
               '<div class="mds-cell-template-view-controls mbsc-flex-1-0">' +
-              '<button mbsc-button data-color="secondary" data-start-icon="close" class="mds-cell-template-back">Back to calendar</button>' +
+              '<button mbsc-button data-color="secondary" data-start-icon="close" class="mbsc-button-block mds-cell-template-back">Back to calendar</button>' +
               '<div class="mds-cell-template-view-switch">' +
               '<label>Calendar<input mbsc-segmented type="radio" name="mds-cell-tpl-view" value="month" class="mds-cell-template-view" checked></label>' +
               '<label>Week view<input mbsc-segmented type="radio" name="mds-cell-tpl-view" value="week" class="mds-cell-template-view"></label>' +
@@ -449,9 +449,8 @@ export default {
 }
 
 .mds-cell-template-back.mbsc-button {
-  width: 100%;
   height: 32px;
-  margin: 0 6px;
+  margin: 0;
   padding: 0 12px;
   display: none;
 }

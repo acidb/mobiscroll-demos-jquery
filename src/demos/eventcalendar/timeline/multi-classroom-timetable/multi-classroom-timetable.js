@@ -18,6 +18,7 @@ export default {
           view: {
             timeline: {
               type: 'week',
+              columnWidth: 'xlarge',
               startDay: 1,
               endDay: 5,
               startTime: '08:00',
@@ -102,11 +103,6 @@ export default {
 
 .md-timetable .mbsc-timeline-row-gutter {
     height: 8px;
-}
-
-.md-timetable .mbsc-timeline-column,
-.md-timetable .mbsc-timeline-header-column {
-    width: 130px;
 }
 
 .md-timetable .mbsc-schedule-event-range {

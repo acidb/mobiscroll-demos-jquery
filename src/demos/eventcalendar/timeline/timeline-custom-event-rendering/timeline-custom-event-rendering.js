@@ -18,6 +18,7 @@ export default {
           view: {
             timeline: {
               type: 'day',
+              columnWidth: 'medium',
             },
           },
           renderTimelineEvent: function (data) {
@@ -272,11 +273,6 @@ export default {
 
 .md-timeline-template-title {
   color: #666;
-}
-
-.md-timeline-template .mbsc-timeline-column,
-.md-timeline-template .mbsc-timeline-header-column {
-  min-width: 100px;
 }
 
 .md-timeline-template .mbsc-timeline-resource,

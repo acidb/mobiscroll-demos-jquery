@@ -983,8 +983,7 @@ export default {
   `,
   // eslint-disable-next-line es5/no-template-literals
   css: `
-.mds-aggregates .mbsc-timeline-column,
-.mds-aggregates .mbsc-timeline-header-column {
+.mds-aggregates .mbsc-timeline-column-xl {
   width: 14.5em;
 }
 

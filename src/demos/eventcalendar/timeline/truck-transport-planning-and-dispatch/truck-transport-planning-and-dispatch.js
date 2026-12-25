@@ -1504,6 +1504,7 @@ export default {
           dragToMove: true,
           externalDrop: true,
           eventOverlap: false,
+          showControls: false,
           cssClass: 'mds-dispatch-calendar',
           refDate: today,
           zoomLevel: zoomLevel,
@@ -1988,9 +1989,6 @@ export default {
 `,
   // eslint-disable-next-line es5/no-template-literals
   css: `
-.mds-dispatch-calendar .mbsc-calendar-header {
-  display: none;
-}
 .mds-dispatch-calendar .mbsc-timeline-resource-header {
   height: 100%;
   padding: 8px;

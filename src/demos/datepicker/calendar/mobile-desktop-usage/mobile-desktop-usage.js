@@ -72,7 +72,7 @@ export default {
                 <input id="demo-mobile-picker-button" class="md-mobile-picker-input" />
             </div>
             <div class="mbsc-col-4 mbsc-col-no-padding">
-                <button mbsc-button data-variant="outline" data-color="primary" id="show-mobile-date-picker" class="md-mobile-picker-button">Show picker</button>
+                <button mbsc-button data-variant="outline" data-color="primary" id="show-mobile-date-picker" class="mbsc-button-block md-mobile-picker-button">Show picker</button>
             </div>
         </div>
     </div>
@@ -117,7 +117,6 @@ input.md-mobile-picker-input {
     line-height: 36px;
     float: right;
     margin: 6px 0;
-    width: 100%;
 }
 
 .mbsc-col-no-padding {

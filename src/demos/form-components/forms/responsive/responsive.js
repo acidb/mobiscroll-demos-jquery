@@ -59,10 +59,4 @@ export default {
     </div>
 </div>
   `,
-  // eslint-disable-next-line es5/no-template-literals
-  css: `
-.mbsc-ios .mbsc-form-grid .mbsc-textfield-wrapper {
-    margin: 0.75em 1em;
-}
-  `,
 };
