@@ -17,7 +17,7 @@ Set up a container as draggable with the `mbsc-draggable` attribute. Pass a skel
 
 Use the `onResourceCreate` for triggering a custom logic on drop like showing a toast.
 
-**Dragging resources off the timeline)**
+**Dragging resources off the timeline**
 
 Additionally resource can be removed by dragging them out from the timeline and dropping them
 onto an external drop container. To activate this, you will need to:
