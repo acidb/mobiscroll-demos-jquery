@@ -2972,7 +2972,7 @@ export default {
                   message: '"' + eventTitle + '" will move from ' + fromLabel + ' to ' + toLabel + '. Do you want to continue?',
                   okText: 'Move',
                   cancelText: 'Cancel',
-                  callback: function (result) {
+                  onClose: function (result) {
                     if (result) {
                       applyUpdate();
                       mobiscroll.toast({

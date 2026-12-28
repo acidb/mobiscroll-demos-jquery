@@ -66,7 +66,7 @@ export default {
               '.png" />' +
               '<div class="md-image-text-name">' +
               item.display +
-              '</div>'
+              '</div></div>'
             );
           },
         })

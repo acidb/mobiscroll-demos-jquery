@@ -87,7 +87,7 @@ export default {
         dateObj.addEvent({
           start: new Date(2020, 4, 19, 10, 45),
           end: new Date(2020, 4, 19, 11, 45),
-          text: 'New Event',
+          title: 'New Event',
         });
         dateObj.navigate(new Date(2020, 4, 19));
       });
@@ -96,7 +96,7 @@ export default {
         dateISO.addEvent({
           start: '2020-05-20T12:30:00',
           end: '2020-05-20T13:00:00',
-          text: 'New Event',
+          title: 'New Event',
         });
         dateISO.navigate('2020-05-20');
       });
@@ -106,7 +106,7 @@ export default {
         dateMoment.addEvent({
           start: moment([2020, 4, 21, 11]),
           end: moment([2020, 4, 21, 14]),
-          text: 'New Event',
+          title: 'New Event',
         });
         dateMoment.navigate(moment([2020, 4, 21]));
       });

@@ -12,7 +12,7 @@ export default {
     $(function () {
       var cities = [
         {
-          value: 'at;',
+          value: 'atl',
           text: 'Atlanta',
         },
         {

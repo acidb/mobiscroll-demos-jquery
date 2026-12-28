@@ -1,5 +1,6 @@
 import * as mobiscroll from '@mobiscroll/jquery';
 import $ from 'jquery';
+import { dyndatetime } from '../../../../dyndatetime';
 
 export default {
   // eslint-disable-next-line es5/no-shorthand-properties
@@ -15,8 +16,8 @@ export default {
         .datepicker({
           controls: ['calendar'],
           display: 'inline',
-          min: '1920-01-01',
-          max: '2050-01-01',
+          min: dyndatetime('y,m,d-2'),
+          max: dyndatetime('y,m,d+14'),
         });
 
       $('#demo-datetime')
@@ -24,8 +25,8 @@ export default {
         .datepicker({
           controls: ['calendar', 'time'],
           display: 'inline',
-          min: '2000-01-01T12:00',
-          max: '2050-01-01T12:00',
+          min: dyndatetime('y,m,d-2,12'),
+          max: dyndatetime('y,m,d+14,12'),
         });
     });
   },

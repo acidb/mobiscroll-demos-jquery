@@ -10,7 +10,7 @@ export default {
     });
 
     $(function () {
-      var now = new Date(new Date().setMinutes(59));
+      var now = new Date();
       var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
       var yesterday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1);
 
@@ -57,7 +57,7 @@ export default {
             var start = oldEvent && oldEvent.start ? oldEvent.start : null;
 
             // Handle recurring events
-            if (start && start < today) {
+            if (start && start < now) {
               inst.updateEvent(oldEvent);
               mobiscroll.toast({
                 //<hidden>
@@ -75,7 +75,7 @@ export default {
             var occurrenceStart = oldEventOccurrence && oldEventOccurrence.start ? oldEventOccurrence.start : null;
 
             // Handle recurring events
-            if ((start && start < today) || (occurrenceStart && occurrenceStart < today)) {
+            if ((start && start < now) || (occurrenceStart && occurrenceStart < now)) {
               inst.updateEvent(oldEvent);
               return false;
             }
@@ -90,7 +90,7 @@ export default {
           event.start = event.start ? new Date(event.start) : event.start;
           event.end = event.end ? new Date(event.end) : event.end;
           // Mark past events as fixed by setting the event.editable property to false
-          event.editable = event.start && today < event.start;
+          event.editable = event.start && now < event.start;
         }
         inst.setEvents(events);
       });

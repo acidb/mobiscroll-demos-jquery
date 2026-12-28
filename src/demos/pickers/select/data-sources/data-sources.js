@@ -59,12 +59,7 @@ export default {
           ],
         });
 
-      var inst = $('#demo-data-sources-remote')
-        .mobiscroll()
-        .select({
-          inputElement: document.getElementById('demo-data-sources-html-input'),
-        })
-        .mobiscroll('getInst');
+      var inst = $('#demo-data-sources-remote').mobiscroll().select().mobiscroll('getInst');
 
       $.getJSON('https://node.mobiscroll.com/trial/content/languages.json', function (resp) {
         inst.setOptions({ data: resp });
@@ -101,7 +96,7 @@ export default {
         <div class="mbsc-col-sm-12 mbsc-col-md-4">
             <label>
                 Remote data
-                <input mbsc-input id="demo-data-sources-remote" data-dropdown="true" data-input-style="box" data-label-style="stacked" placeholder="Please select..."></select>
+                <input mbsc-input id="demo-data-sources-remote" data-dropdown="true" data-input-style="box" data-label-style="stacked" placeholder="Please select..." />
             </label>
         </div>
     </div>

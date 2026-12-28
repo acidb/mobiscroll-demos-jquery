@@ -1,5 +1,6 @@
 import * as mobiscroll from '@mobiscroll/jquery';
 import $ from 'jquery';
+import { dyndatetime } from '../../../../dyndatetime';
 
 export default {
   // eslint-disable-next-line es5/no-shorthand-properties
@@ -22,10 +23,10 @@ export default {
             {
               recurring: {
                 repeat: 'daily', // Possible values: 'daily', 'weekly', 'monthly', 'yearly'
-                from: '2021-06-01', // The start date of the occurrences
-                until: '2021-07-20', // The end date of the occurrences
+                from: dyndatetime('y,m-1,1'), // The start date of the occurrences
+                until: dyndatetime('y,m+1,20'), // The end date of the occurrences
               },
-              recurringException: ['2021-07-05', new Date(2021, 6, 6)], // Can contain string or date object
+              recurringException: [dyndatetime('y,m,d-1'), new Date(dyndatetime('y,m,d+1'))], // Can contain string or date object
               recurringExceptionRule: {
                 repeat: 'monthly',
                 day: 1,
@@ -58,7 +59,7 @@ export default {
                 day: 1,
                 month: 1,
               },
-              title: "New Year's Eve",
+              title: "New Year's Day",
               resource: 2,
             },
           ],

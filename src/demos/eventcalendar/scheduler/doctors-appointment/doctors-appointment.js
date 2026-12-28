@@ -12,9 +12,8 @@ export default {
 
     $(function () {
       var $externalCont = $('#md-docs-appointment-cont');
-      var now = new Date();
-      var today = new Date(now.setMinutes(59));
-      var yesterday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1);
+      var today = new Date();
+      var yesterday = new Date(today.getFullYear(), today.getMonth(), today.getDate() - 1);
 
       var myData = [
         {

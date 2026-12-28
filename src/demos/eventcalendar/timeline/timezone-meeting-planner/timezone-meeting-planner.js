@@ -197,7 +197,7 @@ export default {
           message: "It looks like someone from the team won't be able to join the meeting.",
           okText: 'Yes',
           cancelText: 'No',
-          callback: function (res) {
+          onClose: function (res) {
             if (res) {
               if (isNew) {
                 calendar.addEvent(event);

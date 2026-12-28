@@ -60,39 +60,37 @@ export default {
         $('.md-quarter-year-view-change[value=' + type + ']').mobiscroll('getInst').checked = true;
       }
 
-      setTimeout(function () {
-        $('.md-quarter-year-view-change').on('change', function (ev) {
-          var year = selectedDate.getFullYear();
-          var type;
-          var date;
+      $('.md-quarter-year-view-change').on('change', function (ev) {
+        var year = selectedDate.getFullYear();
+        var type;
+        var date;
 
-          switch (ev.target.value) {
-            case 'q1':
-              type = 'month';
-              date = new Date(year, 0, 1);
-              break;
-            case 'q2':
-              type = 'month';
-              date = new Date(year, 3, 1);
-              break;
-            case 'q3':
-              type = 'month';
-              date = new Date(year, 6, 1);
-              break;
-            case 'q4':
-              type = 'month';
-              date = new Date(year, 9, 1);
-              break;
-            case 'year':
-              type = 'year';
-              date = new Date(year, selectedDate.getMonth(), 1);
-              break;
-          }
-          myCalendar.setOptions({ calendarType: type });
-          myCalendar.navigate(date);
-        });
-        setType();
-      }, 1000);
+        switch (ev.target.value) {
+          case 'q1':
+            type = 'month';
+            date = new Date(year, 0, 1);
+            break;
+          case 'q2':
+            type = 'month';
+            date = new Date(year, 3, 1);
+            break;
+          case 'q3':
+            type = 'month';
+            date = new Date(year, 6, 1);
+            break;
+          case 'q4':
+            type = 'month';
+            date = new Date(year, 9, 1);
+            break;
+          case 'year':
+            type = 'year';
+            date = new Date(year, selectedDate.getMonth(), 1);
+            break;
+        }
+        myCalendar.setOptions({ calendarType: type });
+        myCalendar.navigate(date);
+      });
+      setType();
     });
   },
   // eslint-disable-next-line es5/no-template-literals

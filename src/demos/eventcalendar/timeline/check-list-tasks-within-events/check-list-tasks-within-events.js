@@ -59,7 +59,7 @@ export default {
               var ev = args.event;
               mobiscroll.prompt({
                 title: 'Add new task to ' + ev.title,
-                callback: function (value) {
+                onClose: function (value) {
                   if (value) {
                     var updatedTasks = ev.tasks.slice();
                     updatedTasks.push(value);

@@ -79,6 +79,8 @@ export default {
         filter: true,
       });
 
+      var allAirports = [];
+
       var inst = $('#demo-remote-data')
         .mobiscroll()
         .select({
@@ -88,6 +90,10 @@ export default {
           onFilter: function (ev) {
             remoteFiltering(ev.filterText);
             return false;
+          },
+          onClose: function () {
+            // Show the whole list again after a search
+            inst.setOptions({ data: allAirports });
           },
         })
         .mobiscroll('getInst');
@@ -100,6 +106,10 @@ export default {
           for (var i = 0; i < data.length; i++) {
             item = data[i];
             airports.push({ text: item.name, value: item.code });
+          }
+
+          if (!filterText) {
+            allAirports = airports;
           }
 
           inst.setOptions({ data: airports });
@@ -125,7 +135,7 @@ export default {
             <div class="mbsc-col-sm-12 mbsc-col-md-6">
                 <label>
                     Remote data
-                    <input mbsc-input id="demo-remote-data" data-dropdown="true" data-input-style="box" data-label-style="stacked" placeholder="Please select..."></select>
+                    <input mbsc-input id="demo-remote-data" data-dropdown="true" data-input-style="box" data-label-style="stacked" placeholder="Please select..." />
                 </label>
             </div>
         </div>

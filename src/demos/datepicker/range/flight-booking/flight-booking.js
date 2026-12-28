@@ -80,6 +80,7 @@ export default {
         $('#demo-flight-booking-type-return').mobiscroll('getInst').setOptions({ disabled: oneWay });
 
         if (oneWay) {
+          $('#demo-flight-booking-type-return').val('');
           booking.setOptions({
             select: 'date',
           });
