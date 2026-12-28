@@ -314,6 +314,7 @@ export default {
         .mobiscroll()
         .popup({
           display: 'bottom',
+          closeOnOverlayClick: false,
           contentPadding: false,
           fullScreen: true,
           scrollLock: false,

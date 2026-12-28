@@ -93,7 +93,7 @@ export default {
 <div class="mbsc-form-group">
     <div class="mbsc-form-group-title">Disabled</div>
     <label>
-        Idividual
+        Individual
         <input mbsc-segmented type="radio" name="org" disabled checked>
     </label>
     <label>

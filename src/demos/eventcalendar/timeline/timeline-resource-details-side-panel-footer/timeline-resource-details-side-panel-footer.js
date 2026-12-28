@@ -175,6 +175,7 @@ export default {
             return (
               '<div class="mds-resource-sort-header mds-resource-sort-' +
               getSortArrow('busyHours', timestamp) +
+              (data.isActive ? ' mds-resource-sort-today' : '') +
               '" data-sort="busyHours" data-day="' +
               timestamp +
               '">' +
@@ -311,6 +312,11 @@ export default {
   line-height: 25px;
   padding: 0 5px;
   font-size: 14px;
+}
+
+.mds-resource-sort-today {
+  color: var(--mbsc-eventcalendar-accent);
+  font-weight: 600;
 }
 
 .mds-resource-sort-header::after {

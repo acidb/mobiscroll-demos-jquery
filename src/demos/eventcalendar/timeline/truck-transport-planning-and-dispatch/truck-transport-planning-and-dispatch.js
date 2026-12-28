@@ -2112,11 +2112,14 @@ export default {
 .mbsc-ios-dark .mds-dispatch-custom-header,
 .mbsc-material-dark .mds-dispatch-custom-header,
 .mbsc-ios-dark .mds-dispatch-wrapper,
-.mbsc-material-dark .mds-dispatch-wrapper {
+.mbsc-material-dark .mds-dispatch-wrapper,
+.mbsc-ios-dark .mds-dispatch-job-day-header,
+.mbsc-material-dark .mds-dispatch-job-day-header {
   background-color: #000;
 }
 .mbsc-windows-dark .mds-dispatch-custom-header,
-.mbsc-windows-dark .mds-dispatch-wrapper {
+.mbsc-windows-dark .mds-dispatch-wrapper,
+.mbsc-windows-dark .mds-dispatch-job-day-header {
   background-color: #1f1f1f;
 }
 .mds-dispatch-range-popup .mbsc-datepicker-inline {
@@ -2158,12 +2161,16 @@ export default {
   background-color: #fff;
 }
 .mds-dispatch-job-day-header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
   font-family: -apple-system, Segoe UI, Roboto, sans-serif;
   font-size: 11px;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.5px;
   color: #6b7280;
+  background-color: #fff;
   padding: 10px 2px 4px;
 }
 .mds-dispatch-job-day-header:first-child {

@@ -200,12 +200,6 @@ export default {
               color: 'orange',
               arrow: 'bidirectional',
             },
-            {
-              from: 12,
-              to: 14,
-              color: 'pink',
-              arrow: 'to',
-            },
           ],
         });
     });

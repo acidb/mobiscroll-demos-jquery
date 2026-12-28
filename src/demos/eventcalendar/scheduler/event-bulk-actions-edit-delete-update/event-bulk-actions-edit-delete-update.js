@@ -24,9 +24,19 @@ export default {
         return eventTitles;
       }
 
+      function isSelected(event) {
+        // The days of a repeating event have the same id
+        return calendar.getSelectedEvents().some(function (e) {
+          return e.id === event.id && +new Date(e.start) === +new Date(event.start);
+        });
+      }
+
       function deleteSelectedEvents() {
-        var selectedEvents = calendar.getSelectedEvents();
-        var events = selectedEvents.length == 0 && selectedEvent ? [selectedEvent] : selectedEvents;
+        var events = selectedEvent ? [selectedEvent] : calendar.getSelectedEvents();
+
+        if (events.length === 0) {
+          return;
+        }
 
         confirmOpen = true;
 
@@ -37,7 +47,7 @@ export default {
           title: 'Are you sure you want to delete the following events?',
           message: getSelectedEventTitles(events).join(', '),
           okText: 'Delete',
-          callback: function (result) {
+          onClose: function (result) {
             if (result) {
               var eventsToDelete = [];
               var eventsToUpdate = [];
@@ -70,32 +80,35 @@ export default {
       }
 
       function updateSelectedEvents() {
-        var selectedEvents = calendar.getSelectedEvents();
-        var events = selectedEvents.length == 0 && selectedEvent ? [selectedEvent] : selectedEvents;
-        var eventsToUpdate = [];
+        var events = selectedEvent ? [selectedEvent] : calendar.getSelectedEvents();
         var newEvents = [];
+        var updatedEvents = [];
 
-        for (var i = 0; i < events.length; ++i) {
-          var event = events[i];
+        if (events.length === 0) {
+          return;
+        }
+
+        events.forEach(function (event) {
+          var newEvent;
+          var updatedEvent;
           if (event.recurring) {
-            var origEvent = event.original;
-            var exc = origEvent.recurringException || [];
-            var newEvent = event;
-
-            newEvent.recurring = undefined;
+            newEvent = Object.assign({}, event);
             newEvent.color = 'orange';
             newEvent.id += '_' + formatDate('YYYY-MM-DD', event.start);
+            newEvent.recurring = undefined;
             newEvents.push(newEvent);
-
-            exc.push(event.start);
-            origEvent.recurringException = exc;
-            eventsToUpdate.push(origEvent);
+            updatedEvent = event.original;
+            updatedEvent.recurringException = updatedEvent.recurringException || [];
+            updatedEvent.recurringException.push(event.start);
+            updatedEvents.push(updatedEvent);
           } else {
-            event.color = 'orange';
-            eventsToUpdate.push(event);
+            updatedEvent = Object.assign({}, event);
+            updatedEvent.color = 'orange';
+            updatedEvents.push(updatedEvent);
           }
-        }
-        calendar.updateEvent(eventsToUpdate);
+        });
+
+        calendar.updateEvent(updatedEvents);
         calendar.addEvent(newEvents);
         selectEvents([]);
 
@@ -103,7 +116,7 @@ export default {
           //<hidden>
           // theme,//</hidden>
           // context,
-          message: "All selected event's color changed to orange",
+          message: "All selected events' color changed to orange",
         });
       }
 
@@ -113,7 +126,7 @@ export default {
         var item;
 
         for (var i = 0; i < titles.length; ++i) {
-          item = $('<li/>').html(titles[i]);
+          item = $('<li/>').text(titles[i]);
           list.append(item);
         }
 
@@ -142,16 +155,17 @@ export default {
           onEventDelete: function () {
             if (!confirmOpen) {
               deleteSelectedEvents();
-              return false;
             }
+            return false;
           },
           onPageLoading: function (args) {
             firstDay = args.firstDay;
             lastDay = args.lastDay;
           },
           onEventRightClick: function (args) {
-            selectedEvent = args.event;
             args.domEvent.preventDefault();
+            // The menu acts on the selected events, or on this event if it is not one of them
+            selectedEvent = isSelected(args.event) ? undefined : args.event;
             menu.setOptions({
               anchor: args.domEvent.target,
             });
@@ -183,6 +197,7 @@ export default {
           onClose: function () {
             // Clear selection
             menu.setVal();
+            selectedEvent = undefined;
           },
         })
         .mobiscroll('getInst');

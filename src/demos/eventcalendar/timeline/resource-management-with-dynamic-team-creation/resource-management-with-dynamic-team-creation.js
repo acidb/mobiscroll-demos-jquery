@@ -498,7 +498,7 @@ export default {
           externalResourceDrag: true,
           resources: installers,
           view: {
-            timeline: { type: 'day', resourceReorder: true, startTime: '07:00', endTime: '18:00', listing: true },
+            timeline: { type: 'day', resourceReorder: true, startTime: '07:00', endTime: '18:00' },
           },
           renderResourceHeader: function () {
             return (

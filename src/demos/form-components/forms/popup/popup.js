@@ -15,7 +15,9 @@ export default {
         .popup({
           buttons: ['set', 'cancel'],
           display: 'anchored',
+          closeOnOverlayClick: false,
           contentPadding: false,
+          fullScreen: true,
           responsive: {
             medium: {
               display: 'anchored',

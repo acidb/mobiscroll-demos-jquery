@@ -51,7 +51,7 @@ export default {
         </div>
     </div>
     <div class="mbsc-row">
-        <div class="mbsc-col-12 mbsc-col-md-16 mbsc-col-lg-3">
+        <div class="mbsc-col-12 mbsc-col-md-12 mbsc-col-lg-3">
             <div class="mbsc-button-group-block">
                 <button mbsc-button data-color="success">Create account</button>
             </div>

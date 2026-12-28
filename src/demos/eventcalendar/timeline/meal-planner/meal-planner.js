@@ -237,6 +237,7 @@ export default {
         .mobiscroll()
         .popup({
           display: 'bottom',
+          closeOnOverlayClick: false,
           contentPadding: false,
           fullScreen: true,
           onClose: function () {
@@ -253,7 +254,6 @@ export default {
               width: 400,
               fullScreen: false,
               touchUi: false,
-              showOverlay: false,
             },
           },
         })

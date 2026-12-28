@@ -193,7 +193,6 @@ export default {
 .mbsc-rtl .mds-schedule-cell-icons {
   left: 6px;
   right: auto;
-  pointer-events: cursor;
 }
 
 .mds-schedule-cell-icon {

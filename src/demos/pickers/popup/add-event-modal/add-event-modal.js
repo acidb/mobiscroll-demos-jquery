@@ -67,6 +67,7 @@ export default {
         .popup({
           // context,
           width: 400,
+          closeOnOverlayClick: false,
           contentPadding: false,
           headerText: 'Add new event',
           display: 'center',
@@ -80,8 +81,8 @@ export default {
                 var newEvent = {
                   title: $eventTitle.val(),
                   description: $eventDescription.val(),
-                  allDay: $eventAllDay.val(),
-                  status: $eventStatus.val(),
+                  allDay: $eventAllDay.is(':checked'),
+                  status: $eventStatus.is(':checked') ? 'busy' : 'free',
                   start: eventTimes[0],
                   end: eventTimes[1] || eventTimes[0],
                 };
@@ -96,7 +97,6 @@ export default {
               cssClass: 'mbsc-popup-button-primary',
             },
           ],
-          showOverlay: false,
         })
         .mobiscroll('getInst');
 
@@ -127,6 +127,7 @@ export default {
         .mobiscroll('getInst');
 
       $('#demo-popup-add-btn').on('click', function () {
+        range.setOptions({ controls: ['calendar', 'time'] });
         range.setVal([new Date(), new Date()]);
         $eventTitle.mobiscroll('getInst').value = 'New Event';
         $eventDescription.mobiscroll('getInst').value = '';

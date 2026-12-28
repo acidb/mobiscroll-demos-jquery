@@ -196,30 +196,6 @@ export default {
   `,
   // eslint-disable-next-line es5/no-template-literals
   css: `
-.md-event-listing-cont {
-    position: relative;
-    padding-left: 50px;
-}
-
-.md-event-listing-avatar {
-    position: absolute;
-    max-height: 50px;
-    max-width: 50px;
-    top: 21px;
-    -webkit-transform: translate(-50%, -50%);
-    transform: translate(-50%, -50%);
-    left: 20px;
-}
-
-.md-event-listing-name {
-    font-size: 16px;
-}
-
-.md-event-listing-title {
-    font-size: 12px;
-    margin-top: 5px;
-}
-
 .md-event-listing .mbsc-segmented {
     max-width: 350px;
     margin: 0 auto;
