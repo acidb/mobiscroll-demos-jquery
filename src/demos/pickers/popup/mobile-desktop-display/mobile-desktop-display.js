@@ -90,7 +90,7 @@ export default {
 <div class="mbsc-form-group">
   <div class="mbsc-form-group-title">Try different display modes</div>
   <div class="mbsc-form-group mbsc-button-group-block">
-    <button mbsc-button id="demo-popup-anchored-btn">Try anhored display mode</button>
+    <button mbsc-button id="demo-popup-anchored-btn">Try anchored display mode</button>
     <button mbsc-button id="demo-popup-top-btn">Try top display mode</button>
     <button mbsc-button id="demo-popup-center-btn">Try center display mode</button>
     <button mbsc-button id="demo-popup-bottom-btn">Try bottom display mode</button>
