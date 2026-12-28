@@ -21,7 +21,7 @@ export default {
             return (
               '<div mbsc-calendar-nav class="custom-view-nav"></div><div class="custom-view">' +
               '<label><input data-icon="material-date-range" mbsc-segmented type="radio" name="view" value="week" class="view-change" checked></label>' +
-              '<label><input data-icon="material-event-note" mbsc-segmented typce="radio" name="view" value="month" class="view-change"></label></div>' +
+              '<label><input data-icon="material-event-note" mbsc-segmented type="radio" name="view" value="month" class="view-change"></label></div>' +
               '<div mbsc-calendar-prev></div>' +
               '<div mbsc-calendar-next></div>'
             );
