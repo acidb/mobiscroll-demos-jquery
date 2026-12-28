@@ -167,7 +167,7 @@ export default {
             return '<div class="mds-sidebar-cell">$' + resource.revenue + '</div>';
           },
           renderResourceFooter: function () {
-            return '<div class="mds-resource-details-footer mds-resource-details-occuppancy">Occuppancy</div>';
+            return '<div class="mds-resource-details-footer mds-resource-details-occupancy">Occupancy</div>';
           },
           renderTimelineDay: function (data) {
             var day = data.date;
@@ -184,7 +184,7 @@ export default {
           },
           renderDayFooter: function (data) {
             var events = data.events;
-            var occuppancy = 0;
+            var occupancy = 0;
             if (events) {
               var resourceIds = [];
               var nr = 0;
@@ -195,9 +195,9 @@ export default {
                   resourceIds.push(event.resource);
                 }
               }
-              occuppancy = ((nr * 100) / myResources.length).toFixed(0);
+              occupancy = ((nr * 100) / myResources.length).toFixed(0);
             }
-            return '<div class="mds-resource-details-footer mds-resource-details-footer-day">' + occuppancy + '%</div>';
+            return '<div class="mds-resource-details-footer mds-resource-details-footer-day">' + occupancy + '%</div>';
           },
           renderSidebarFooter: function () {
             return '<div class="mds-resource-details-footer mds-resource-details-total">$' + totalRevenue + '</div>';
@@ -352,7 +352,7 @@ export default {
   padding: 0 5px;
 }
 
-.mds-resource-details-occuppancy {
+.mds-resource-details-occupancy {
   font-size: 15px;
   text-align: end;
   text-align: right;
