@@ -403,6 +403,8 @@ export default {
       });
 
       $eventColor.on('click', function () {
+        selectedColor = eventColor;
+        highlightColor(eventColor || '');
         eventColorPicker.open();
       });
 
