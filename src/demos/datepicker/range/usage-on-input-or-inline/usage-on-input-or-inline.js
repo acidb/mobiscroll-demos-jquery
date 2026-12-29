@@ -15,7 +15,6 @@ export default {
         .datepicker({
           controls: ['calendar'],
           select: 'range',
-          display: 'anchored',
         });
 
       $('#demo-one-input')
@@ -23,7 +22,6 @@ export default {
         .datepicker({
           controls: ['calendar'],
           select: 'range',
-          display: 'anchored',
         });
 
       $('#demo-start-end')
@@ -31,7 +29,6 @@ export default {
         .datepicker({
           controls: ['calendar'],
           select: 'range',
-          display: 'anchored',
           startInput: '#demo-init-start',
           endInput: '#demo-init-end',
         });

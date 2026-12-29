@@ -14,14 +14,12 @@ export default {
         .mobiscroll()
         .datepicker({
           controls: ['calendar'],
-          display: 'anchored',
         });
 
       $('#demo-one-input')
         .mobiscroll()
         .datepicker({
           controls: ['calendar'],
-          display: 'anchored',
         });
 
       var inlinePicker = $('#demo-init-inline')

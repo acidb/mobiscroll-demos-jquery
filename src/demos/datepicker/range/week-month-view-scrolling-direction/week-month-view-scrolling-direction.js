@@ -17,7 +17,7 @@ export default {
           select: 'range',
           display: 'inline',
           calendarType: 'month',
-          pages: 2,
+          responsive: { xsmall: { pages: 1 }, small: { pages: 2 } },
           showWeekNumbers: true,
           showOuterDays: true,
         });

@@ -1716,10 +1716,9 @@ export default {
 
       setEventData(externalEvents);
 
-      var pendingRangeStart = today;
-      var pendingRangeDays = 7;
       var currentRangeStart = today;
       var currentRangeDays = 7;
+      var currentRangePreset = '7';
 
       function formatDuration(ms) {
         var totalMin = Math.round(ms / 60000);
@@ -1736,26 +1735,31 @@ export default {
         return Math.abs(minutes) + ' min early';
       }
 
+      function getRangeEnd(start, days) {
+        return new Date(start.getFullYear(), start.getMonth(), start.getDate() + days - 1);
+      }
+
       function formatRangeLabel(start, days) {
-        var end = new Date(start.getTime() + (days - 1) * 24 * 60 * 60 * 1000);
+        var end = getRangeEnd(start, days);
         return mobiscroll.formatDate('MMM D', start) + ' – ' + mobiscroll.formatDate('MMM D, YYYY', end);
       }
 
       function applyPendingRange() {
-        var dates = rangeCalendar.getVal();
-        if (dates && dates[0] && dates[1]) {
-          var rawStart = dates[0];
-          var rawEnd = dates[1];
-          currentRangeStart = typeof rawStart === 'string' ? new Date(rawStart + 'T00:00:00') : new Date(rawStart);
-          var rangeEnd = typeof rawEnd === 'string' ? new Date(rawEnd + 'T00:00:00') : new Date(rawEnd);
+        var dates = rangeCalendar.getVal() || [];
+        var start = dates[0] || dates[1];
+        var end = dates[1] || dates[0];
+
+        // The board always shows a range, an empty one changes nothing
+        if (start) {
+          var rangeEnd = new Date(end.getFullYear(), end.getMonth(), end.getDate());
+
+          currentRangeStart = new Date(start.getFullYear(), start.getMonth(), start.getDate());
           currentRangeDays = Math.round((rangeEnd.getTime() - currentRangeStart.getTime()) / (24 * 60 * 60 * 1000)) + 1;
-        } else {
-          currentRangeStart = pendingRangeStart;
-          currentRangeDays = pendingRangeDays;
+          currentRangePreset = rangeSelectInst.getVal();
+          applyDaysRange(currentRangeDays, currentRangeStart);
+          $('#mds-dispatch-range-label').text(formatRangeLabel(currentRangeStart, currentRangeDays));
+          refreshJobList();
         }
-        applyDaysRange(currentRangeDays, currentRangeStart);
-        $('#mds-dispatch-range-label').text(formatRangeLabel(currentRangeStart, currentRangeDays));
-        refreshJobList();
       }
 
       function disableRangeInputs(disable) {
@@ -1786,7 +1790,7 @@ export default {
               ],
             },
             custom: {
-              breakpoint: 575,
+              breakpoint: 576,
               buttons: [],
               display: 'anchored',
               anchor: document.getElementById('mds-dispatch-range-trigger'),
@@ -1813,12 +1817,7 @@ export default {
               disableRangeInputs(false);
             } else {
               disableRangeInputs(true);
-              pendingRangeDays = +val;
-              pendingRangeStart = today;
-              if (rangeCalendar) {
-                var end = new Date(today.getTime() + (pendingRangeDays - 1) * 24 * 60 * 60 * 1000);
-                rangeCalendar.setVal([today, end]);
-              }
+              rangeCalendar.setVal([today, getRangeEnd(today, +val)]);
             }
           },
         })
@@ -1834,30 +1833,24 @@ export default {
           pages: 'auto',
           startInput: '#mds-dispatch-range-start',
           endInput: '#mds-dispatch-range-end',
-          returnFormat: 'iso8601',
           showOnClick: false,
           showOnFocus: false,
           onInit: function (event, inst) {
-            var end = new Date(today.getTime() + 6 * 24 * 60 * 60 * 1000);
-            inst.setVal([today, end]);
+            inst.setVal([today, getRangeEnd(today, 7)]);
           },
-          onChange: function (event, inst) {
-            var dates = inst.getVal();
-            if (dates && dates[0]) {
-              disableRangeInputs(false);
-              rangeSelectInst.setVal('custom', true);
-              if (dates[1]) {
-                var start = new Date(dates[0]);
-                var end = new Date(dates[1]);
-                pendingRangeStart = start;
-                pendingRangeDays = Math.round((end.getTime() - start.getTime()) / (24 * 60 * 60 * 1000)) + 1;
-              }
-            }
+          onChange: function () {
+            disableRangeInputs(false);
+            rangeSelectInst.setVal('custom', true);
           },
         })
         .mobiscroll('getInst');
 
       $('#mds-dispatch-range-trigger').on('click', function () {
+        // Go back to the applied range, a cancelled one is forgotten
+        rangeCalendar.setVal([currentRangeStart, getRangeEnd(currentRangeStart, currentRangeDays)]);
+        rangeCalendar.setActiveDate('start');
+        rangeSelectInst.setVal(currentRangePreset);
+        disableRangeInputs(currentRangePreset !== 'custom');
         rangePopup.open();
       });
 
@@ -1880,7 +1873,6 @@ export default {
         rangePopup.close();
       });
 
-      disableRangeInputs(true);
       $('#mds-dispatch-range-label').text(formatRangeLabel(today, 7));
       refreshJobList();
 
@@ -2141,10 +2133,10 @@ export default {
 .mds-dispatch-calendar.mbsc-eventcalendar .mbsc-calendar-wrapper {
   border: none;
 }
+.mbsc-popup-bottom .mds-dispatch-range-desktop-btns {
+  display: none;
+}
 @media (max-width: 575px) {
-  .mds-dispatch-range-desktop-btns {
-    display: none;
-  }
   .mds-dispatch-range-popup .mbsc-textfield-wrapper-box {
     margin-left: 0;
   }

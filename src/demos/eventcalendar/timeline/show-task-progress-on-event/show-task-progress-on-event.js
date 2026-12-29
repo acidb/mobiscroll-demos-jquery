@@ -195,8 +195,9 @@ export default {
               keyCode: 'enter',
               handler: function () {
                 event.title = eventTitle;
-                event.start = eventStart;
-                event.end = eventEnd;
+                // If a date is missing, use the other one, or the event's own dates
+                event.start = eventStart || eventEnd || event.start;
+                event.end = eventEnd || eventStart || event.end;
                 event.progress = eventProgress;
                 myEvents.push(event);
                 calendar.updateEvent(event);
@@ -231,8 +232,9 @@ export default {
                   return event.id === eventId;
                 });
                 eventToUpdate.title = eventTitle;
-                eventToUpdate.start = eventStart;
-                eventToUpdate.end = eventEnd;
+                // If a date is missing, use the other one, or the event's own dates
+                eventToUpdate.start = eventStart || eventEnd || eventToUpdate.start;
+                eventToUpdate.end = eventEnd || eventStart || eventToUpdate.end;
                 eventToUpdate.progress = eventProgress;
                 calendar.updateEvent(eventToUpdate);
                 addEditPopup.close();
@@ -303,7 +305,7 @@ export default {
           touchUi: true,
           responsive: { medium: { touchUi: false } },
           onChange: function (args) {
-            var dates = args.value;
+            var dates = args.value || [];
             eventStart = dates[0];
             eventEnd = dates[1];
           },

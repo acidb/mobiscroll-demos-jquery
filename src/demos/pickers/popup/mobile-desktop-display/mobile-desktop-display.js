@@ -14,7 +14,7 @@ export default {
         .mobiscroll()
         .popup({
           display: 'bottom',
-          buttons: ['ok', 'cancel'],
+          buttons: ['cancel', 'ok'],
         })
         .mobiscroll('getInst');
 
@@ -22,7 +22,7 @@ export default {
         .mobiscroll()
         .popup({
           display: 'left',
-          buttons: ['ok', 'cancel'],
+          buttons: ['cancel', 'ok'],
         })
         .mobiscroll('getInst');
 
@@ -30,7 +30,7 @@ export default {
         .mobiscroll()
         .popup({
           display: 'right',
-          buttons: ['ok', 'cancel'],
+          buttons: ['cancel', 'ok'],
         })
         .mobiscroll('getInst');
 
@@ -38,7 +38,7 @@ export default {
         .mobiscroll()
         .popup({
           display: 'top',
-          buttons: ['ok', 'cancel'],
+          buttons: ['cancel', 'ok'],
         })
         .mobiscroll('getInst');
 
@@ -46,8 +46,7 @@ export default {
         .mobiscroll()
         .popup({
           display: 'center',
-          buttons: ['ok', 'cancel'],
-          touchUi: false,
+          buttons: ['cancel', 'ok'],
         })
         .mobiscroll('getInst');
 
@@ -56,7 +55,7 @@ export default {
         .popup({
           display: 'anchored',
           anchor: $('#demo-popup-anchored-btn')[0],
-          buttons: ['ok', 'cancel'],
+          buttons: ['cancel', 'ok'],
         })
         .mobiscroll('getInst');
 

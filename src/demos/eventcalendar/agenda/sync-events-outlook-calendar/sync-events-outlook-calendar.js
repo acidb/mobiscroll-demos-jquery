@@ -67,7 +67,7 @@ export default {
           //<hidden>
           // theme,//</hidden>
           // context,
-          message: resp.error ? resp.error : resp.result.error.message,
+          message: resp.message,
         });
       }
 

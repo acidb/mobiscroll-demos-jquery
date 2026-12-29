@@ -45,7 +45,7 @@ export default {
           showRangeLabels: true,
         });
 
-      var inlineInst = $('#demo-mobile-picker-inline')
+      $('#demo-mobile-picker-inline')
         .mobiscroll()
         .datepicker({
           // context,
@@ -53,10 +53,7 @@ export default {
           select: 'range',
           showRangeLabels: true,
           display: 'inline',
-        })
-        .mobiscroll('getInst');
-
-      inlineInst.setVal([now, week], true);
+        });
 
       $('#show-mobile-date-picker').click(function () {
         instance.open();

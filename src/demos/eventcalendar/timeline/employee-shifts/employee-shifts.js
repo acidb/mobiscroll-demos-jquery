@@ -30,9 +30,10 @@ export default {
       }
 
       function saveEvent(event) {
-        var dates = eventStartEndPicker.getVal();
-        var start = dates[0];
-        var end = dates[1] ? dates[1] : dates[0];
+        var dates = eventStartEndPicker.getVal() || [];
+        // If a date is missing, use the other one, or the event's own dates
+        var start = dates[0] || dates[1] || new Date(event.start);
+        var end = dates[1] || dates[0] || new Date(event.end);
 
         var shiftStart = new Date(event.start);
         var shiftEnd = new Date(event.end);

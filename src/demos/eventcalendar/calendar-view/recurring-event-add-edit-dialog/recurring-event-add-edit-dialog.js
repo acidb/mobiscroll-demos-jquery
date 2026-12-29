@@ -41,7 +41,7 @@ export default {
             text += ' on day ' + recurrenceDay;
             break;
           case 'yearly':
-            text = recurrenceInterval > 1 ? 'Every ' + recurrenceInterval + ' years' : 'Annualy';
+            text = recurrenceInterval > 1 ? 'Every ' + recurrenceInterval + ' years' : 'Annually';
             text += ' on ' + MONTH_NAMES[recurrenceMonth - 1].text + ' ' + recurrenceDay;
             break;
         }
@@ -262,15 +262,15 @@ export default {
       function deleteRecurringEvent() {
         switch (recurrenceEditMode) {
           case 'following':
-            var d = new Date(eventStart);
-            originalRecurringEvent.recurring.until = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+            // The end date is included, so end the series right before the deleted event
+            originalRecurringEvent.recurring.until = new Date(+new Date(eventOccurrence.start) - 1);
             calendar.updateEvent(originalRecurringEvent);
             break;
           case 'all':
             calendar.removeEvent(originalRecurringEvent);
             break;
           default:
-            eventRecurringException.push(eventStart);
+            eventRecurringException.push(eventOccurrence.start);
             originalRecurringEvent.recurringException = eventRecurringException;
             calendar.updateEvent(originalRecurringEvent);
         }
@@ -278,6 +278,8 @@ export default {
 
       // Fills the popup with the event's data
       function fillPopup(event) {
+        editedEvent = event;
+
         // Load event properties
         eventId = event.id;
         eventTitle = event.title || '';
@@ -374,7 +376,6 @@ export default {
         // Show delete button inside edit popup
         $eventDeleteButton.parent().show();
 
-        editedEvent = event;
         originalRecurringEvent = event.recurring ? event.original : null;
         eventOccurrence = event;
 
@@ -580,9 +581,10 @@ export default {
           touchUi: true,
           responsive: { medium: { touchUi: false } },
           onChange: function (args) {
-            var dates = args.value;
-            eventStart = dates[0];
-            eventEnd = dates[1];
+            var dates = args.value || [];
+            // If a date is missing, use the other one, or the event's own dates
+            eventStart = dates[0] || dates[1] || editedEvent.start;
+            eventEnd = dates[1] || dates[0] || editedEvent.end;
             eventRecurrenceSelect.setOptions({ data: getRecurrenceTypes(eventStart) });
           },
         })

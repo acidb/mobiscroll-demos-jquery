@@ -347,6 +347,10 @@ export default {
               text: 'Add',
               keyCode: 'enter',
               handler: function () {
+                var date = range.getVal() || [];
+                // If a date is missing, use the other one, or the event's own dates
+                tempEvent.start = date[0] || date[1] || tempEvent.start;
+                tempEvent.end = date[1] || date[0] || tempEvent.end;
                 calendar.updateEvent(tempEvent);
 
                 // Navigate the calendar to the correct view
@@ -391,15 +395,16 @@ export default {
               text: 'Save',
               keyCode: 'enter',
               handler: function () {
-                var date = range.getVal();
+                var date = range.getVal() || [];
                 var updatedEvent = {
                   id: ev.id,
                   title: $title.val(),
                   location: $location.val(),
                   cost: +$bill.val() || 0,
                   notes: $notes.val(),
-                  start: date[0],
-                  end: date[1],
+                  // If a date is missing, use the other one, or the event's own dates
+                  start: date[0] || date[1] || ev.start,
+                  end: date[1] || date[0] || ev.end,
                   color: ev.color,
                   resource: ev.resource,
                 };
@@ -422,7 +427,7 @@ export default {
         $title.mobiscroll('getInst').value = ev.title || '';
         $location.mobiscroll('getInst').value = ev.location || '';
         $bill.mobiscroll('getInst').value = ev.cost || 0;
-        $notes.mobiscroll('getInst').value = ev.description || '';
+        $notes.mobiscroll('getInst').value = ev.notes || '';
         range.setVal([ev.start, ev.end]);
         setCheckboxes(ev.resource);
 
@@ -507,7 +512,7 @@ export default {
 
       $notes.on('change', function (ev) {
         // Update current event's description
-        tempEvent.description = ev.target.value;
+        tempEvent.notes = ev.target.value;
       });
 
       $('#demo-work-order-popup').on('change', '.work-order-checkbox', function (ev) {
@@ -538,13 +543,6 @@ export default {
           stepMinute: 30,
           minTime: '06:00',
           maxTime: '22:00',
-          onChange: function (args) {
-            var date = args.value;
-
-            // Update event's start date
-            tempEvent.start = date[0];
-            tempEvent.end = date[1];
-          },
         })
         .mobiscroll('getInst');
 

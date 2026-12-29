@@ -19,11 +19,9 @@ export default {
         .datepicker({
           controls: ['calendar'],
           select: 'range',
-          display: 'anchored',
           min: min,
           max: max,
-          pages: 2,
-          buttons: ['set', 'cancel'],
+          responsive: { xsmall: { pages: 1 }, medium: { pages: 2 } },
         });
 
       $('#demo-flight-booking-outbound')
@@ -31,12 +29,11 @@ export default {
         .datepicker({
           controls: ['calendar'],
           select: 'range',
-          display: 'anchored',
           startInput: '#demo-flight-booking-outbound',
           endInput: '#demo-flight-booking-return',
           min: min,
           max: max,
-          pages: 2,
+          responsive: { xsmall: { pages: 1 }, medium: { pages: 2 } },
         });
 
       $('#demo-flight-booking-inv-outbound')
@@ -44,12 +41,11 @@ export default {
         .datepicker({
           controls: ['calendar'],
           select: 'range',
-          display: 'anchored',
           startInput: '#demo-flight-booking-inv-outbound',
           endInput: '#demo-flight-booking-inv-return',
           min: min,
           max: max,
-          pages: 2,
+          responsive: { xsmall: { pages: 1 }, medium: { pages: 2 } },
           invalid: [
             {
               recurring: {
@@ -66,12 +62,11 @@ export default {
         .datepicker({
           controls: ['calendar'],
           select: 'range',
-          display: 'anchored',
           startInput: '#demo-flight-booking-type-outbound',
           endInput: '#demo-flight-booking-type-return',
           min: min,
           max: max,
-          pages: 2,
+          responsive: { xsmall: { pages: 1 }, medium: { pages: 2 } },
         })
         .mobiscroll('getInst');
 
@@ -96,10 +91,9 @@ export default {
         .datepicker({
           controls: ['calendar'],
           select: 'range',
-          display: 'anchored',
           min: min,
           max: max,
-          pages: 2,
+          responsive: { xsmall: { pages: 1 }, medium: { pages: 2 } },
           buttons: [
             'cancel',
             {

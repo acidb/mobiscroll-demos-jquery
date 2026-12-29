@@ -60,14 +60,15 @@ export default {
         toggleTravelTime(eventAllDay);
       }
 
-      function getEventData() {
+      function getEventData(event) {
         return {
           id: eventId,
           title: eventTitle,
           description: eventDescription,
           allDay: eventAllDay,
-          start: eventStart,
-          end: eventEnd,
+          // If a date is missing, use the other one, or the event's own dates
+          start: eventStart || eventEnd || event.start,
+          end: eventEnd || eventStart || event.end,
           bufferBefore: eventBuffer,
           color: eventColor,
           free: eventStatus,
@@ -91,7 +92,7 @@ export default {
               text: 'Add',
               keyCode: 'enter',
               handler: function () {
-                var newEvent = getEventData();
+                var newEvent = getEventData(event);
                 calendar.updateEvent(newEvent);
                 calendar.navigateToEvent(newEvent);
                 success = true;
@@ -128,7 +129,7 @@ export default {
               text: 'Save',
               keyCode: 'enter',
               handler: function () {
-                var updatedEvent = getEventData();
+                var updatedEvent = getEventData(event);
                 calendar.updateEvent(updatedEvent);
                 calendar.navigateToEvent(updatedEvent);
                 addEditPopup.close();
@@ -305,7 +306,7 @@ export default {
           touchUi: true,
           responsive: { medium: { touchUi: false } },
           onChange: function (args) {
-            var dates = args.value;
+            var dates = args.value || [];
             eventStart = dates[0];
             eventEnd = dates[1];
           },

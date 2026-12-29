@@ -16,7 +16,7 @@ export default {
           controls: ['calendar'],
           select: 'range',
           calendarType: 'month',
-          pages: 2,
+          responsive: { xsmall: { pages: 1 }, small: { pages: 2 } },
           display: 'inline',
         });
 
@@ -34,7 +34,7 @@ export default {
           controls: ['calendar'],
           select: 'preset-range',
           display: 'inline',
-          pages: 2,
+          responsive: { xsmall: { pages: 1 }, small: { pages: 2 } },
           firstSelectDay: 2,
           selectSize: 10,
         });

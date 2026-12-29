@@ -13,6 +13,9 @@ export default {
     $(function () {
       var min = dyndatetime('y,m,d');
       var max = dyndatetime('y,m+6,d');
+      var lastSingle;
+      var lastDatetime;
+      var lastMultiple;
 
       $('#demo-booking-single')
         .mobiscroll()
@@ -23,11 +26,15 @@ export default {
           max: max,
           pages: 'auto',
           onPageLoading: function (event, inst) {
+            lastSingle = event.firstDay;
             getPrices(event.firstDay, function callback(bookings) {
-              inst.setOptions({
-                labels: bookings.labels,
-                invalid: bookings.invalid,
-              });
+              // Skip a late answer for an earlier page
+              if (event.firstDay === lastSingle) {
+                inst.setOptions({
+                  labels: bookings.labels,
+                  invalid: bookings.invalid,
+                });
+              }
             });
           },
         });
@@ -43,11 +50,15 @@ export default {
           maxTime: '19:59',
           stepMinute: 60,
           onPageLoading: function (event, inst) {
+            lastDatetime = event.firstDay;
             getDatetimes(event.firstDay, function callback(bookings) {
-              inst.setOptions({
-                labels: bookings.labels,
-                invalid: bookings.invalid,
-              });
+              // Skip a late answer for an earlier page
+              if (event.firstDay === lastDatetime) {
+                inst.setOptions({
+                  labels: bookings.labels,
+                  invalid: bookings.invalid,
+                });
+              }
             });
           },
         });
@@ -62,14 +73,18 @@ export default {
           pages: 'auto',
           selectMultiple: true,
           onInit: function (event, inst) {
-            inst.setVal([dyndatetime('y,m,11'), dyndatetime('y,m,16'), dyndatetime('y,m,17')], true);
+            inst.setVal([dyndatetime('y,m+1,11'), dyndatetime('y,m+1,16'), dyndatetime('y,m+1,17')], true);
           },
           onPageLoading: function (event, inst) {
+            lastMultiple = event.firstDay;
             getBookings(event.firstDay, function callback(bookings) {
-              inst.setOptions({
-                labels: bookings.labels,
-                invalid: bookings.invalid,
-              });
+              // Skip a late answer for an earlier page
+              if (event.firstDay === lastMultiple) {
+                inst.setOptions({
+                  labels: bookings.labels,
+                  invalid: bookings.invalid,
+                });
+              }
             });
           },
         });

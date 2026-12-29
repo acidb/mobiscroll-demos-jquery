@@ -73,7 +73,8 @@ export default {
 }
 
 .quarter-year-header-picker {
-    flex: 1 0 auto;
+    flex: 1 1 auto;
+    min-width: 0;
 }
   `,
 };

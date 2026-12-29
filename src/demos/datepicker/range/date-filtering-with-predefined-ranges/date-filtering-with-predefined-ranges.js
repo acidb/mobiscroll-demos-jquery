@@ -14,6 +14,8 @@ export default {
       var formatDate = mobiscroll.formatDate;
       var startDate = dyndatetime('y,m,d');
       var endDate = dyndatetime('y,m,d + 6');
+      var appliedPreset = 'custom';
+      var appliedRange = [startDate, endDate];
       var $dateInput = $('#date-filtering');
       var $startInput = $('#date-filtering-start');
       var $endInput = $('#date-filtering-end');
@@ -88,7 +90,6 @@ export default {
           pages: 'auto',
           startInput: '#date-filtering-start',
           endInput: '#date-filtering-end',
-          returnFormat: 'iso8601',
           showOnClick: false,
           showOnFocus: false,
           onInit: function (event, inst) {
@@ -112,18 +113,13 @@ export default {
               buttons: [
                 {
                   text: 'Apply',
-                  handler: function () {
-                    var date = calendar.getVal();
-
-                    setInputValue(date[0], date[1] || date[0], calendar.s.dateFormat);
-                    popup.close();
-                  },
+                  handler: applyRange,
                 },
                 'cancel',
               ],
             },
             custom: {
-              breakpoint: 559,
+              breakpoint: 576,
               buttons: [],
               display: 'anchored',
               anchor: $dateInput[0],
@@ -138,19 +134,31 @@ export default {
         .mobiscroll('getInst');
 
       function setInputValue(start, end, dateFormat) {
-        $dateInput.val(formatDate(dateFormat, new Date(start)) + ' - ' + formatDate(dateFormat, new Date(end)));
+        // An empty range means no filter
+        $dateInput.val(start ? formatDate(dateFormat, new Date(start)) + ' - ' + formatDate(dateFormat, new Date(end)) : '');
+      }
+
+      function applyRange() {
+        var date = calendar.getVal() || [];
+        var start = date[0] || date[1];
+        var end = date[1] || date[0];
+
+        setInputValue(start, end, calendar.s.dateFormat);
+        appliedPreset = select.getVal();
+        appliedRange = start ? [start, end] : null;
+        popup.close();
       }
 
       $dateInput.on('click', function () {
+        // Go back to the applied range, a cancelled one is forgotten
+        select.setVal(appliedPreset);
+        calendar.setVal(appliedRange);
+        calendar.setActiveDate('start');
+        disableInputs(appliedPreset !== 'custom');
         popup.open();
       });
 
-      $('.apply-button').on('click', function () {
-        var date = calendar.getVal();
-
-        setInputValue(date[0], date[1] || date[0], calendar.s.dateFormat);
-        popup.close();
-      });
+      $('.apply-button').on('click', applyRange);
 
       $('.cancel-button').on('click', function () {
         popup.close();
@@ -238,10 +246,11 @@ export default {
     margin-bottom: 0;
 }
 
+.mbsc-popup-bottom .demo-date-filtering-desktop-buttons {
+    display: none;
+}
+
 @media (max-width: 575px) {
-    .demo-date-filtering-desktop-buttons {
-        display: none;
-    }
     .demo-date-filtering-popup .mbsc-textfield-wrapper-box {
         margin-left: 0;
     }

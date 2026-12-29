@@ -16,9 +16,6 @@ export default {
       var $secondContainer = $('#demo-copy-cut-paste-second-cont');
       var $dummy = $('#my-focus');
       var selectedEvents = [];
-      var deletedEvents = [];
-      var cutEvents = [];
-      var pastedEvents = [];
       var today = new Date();
       var toDate;
       var originDate;
@@ -26,7 +23,7 @@ export default {
       var secondToDate = today;
       var activeInst;
       var originInst;
-      var cutInst;
+      var lastChange;
       var menuOpen;
       var action;
       var menuData = [
@@ -81,7 +78,10 @@ export default {
           }
         },
         onEventRightClick: function (args, inst) {
-          if (inst.getSelectedEvents().length <= 1) {
+          var isSelected = inst.getSelectedEvents().some(function (event) {
+            return event.id === args.event.id;
+          });
+          if (!isSelected) {
             inst.setSelectedEvents([args.event]);
           }
           args.domEvent.preventDefault();
@@ -95,25 +95,8 @@ export default {
           activeInst = inst;
           menuOpen = true;
         },
-        onEventDeleted: function (args, inst) {
-          deletedEvents = args.events;
-          originInst = inst;
-          action = 'delete';
-          mobiscroll.snackbar({
-            //<hidden>
-            // theme,//</hidden>
-            // context,
-            button: {
-              action: function () {
-                inst.addEvent(deletedEvents);
-                deletedEvents = [];
-              },
-              text: 'Undo',
-            },
-            duration: 3000,
-            message: 'Event' + (deletedEvents.length === 1 ? '' : 's') + ' deleted',
-          });
-          $dummy.focus();
+        onEventDelete: function (args, inst) {
+          handleDeleted(getExisting(args.events, inst), inst);
         },
       };
       var firstInst = $('#demo-copy-cut-paste-first')
@@ -200,6 +183,7 @@ export default {
           // context,
           touchUi: false,
           display: 'anchored',
+          focusTrap: false,
           buttons: [],
           data: menuData,
           inputElement: document.getElementById('copy-cut-paste-menu-input'),
@@ -218,11 +202,63 @@ export default {
         return d2.getMonth() - d1.getMonth() + 12 * (d2.getFullYear() - d1.getFullYear());
       }
 
+      // Undo the last delete or paste
+      function undoEvents() {
+        if (lastChange) {
+          var nr = lastChange.pasted.length;
+          lastChange.source.addEvent(lastChange.taken);
+          lastChange.target.removeEvent(lastChange.pasted);
+          lastChange = null;
+          if (nr > 0) {
+            mobiscroll.toast({
+              //<hidden>
+              // theme,//</hidden>
+              // context,
+              message: 'Event' + (nr === 1 ? '' : 's') + ' reverted',
+            });
+          }
+        }
+      }
+
+      function offerUndo(message) {
+        mobiscroll.snackbar({
+          //<hidden>
+          // theme,//</hidden>
+          // context,
+          button: {
+            action: undoEvents,
+            text: 'Undo',
+          },
+          duration: 3000,
+          message: message,
+        });
+      }
+
+      function handleDeleted(events, inst) {
+        lastChange = { source: inst, taken: events, target: inst, pasted: [] };
+        offerUndo('Event' + (events.length === 1 ? '' : 's') + ' deleted');
+        $dummy.focus();
+      }
+
+      // The events that are still in the calendar
+      function getExisting(events, inst) {
+        return events.filter(function (event) {
+          return inst.getEvents(event.start).some(function (ev) {
+            return ev.id === event.id;
+          });
+        });
+      }
+
       function pasteEvents() {
-        var evLength = selectedEvents.length;
+        var isCut = action === 'cut';
+        // A cut event can only be pasted while it is still in its calendar
+        var events = isCut ? getExisting(selectedEvents, originInst) : selectedEvents;
+        var evLength = events.length;
         if (evLength > 0) {
+          var message = 'Event' + (evLength === 1 ? '' : 's') + ' pasted';
+          var pastedEvents = [];
           for (var i = 0; i < evLength; ++i) {
-            var event = $.extend({}, selectedEvents[i]);
+            var event = $.extend({}, events[i]);
             var startDate = new Date(event.start);
             var endDate = new Date(event.end);
             var diff = Math.abs(endDate - startDate);
@@ -234,114 +270,63 @@ export default {
             activeInst.addEvent(event);
             pastedEvents.push(event);
           }
-          if (action === 'cut') {
-            cutEvents = selectedEvents;
-            cutInst = activeInst;
-            originInst.removeEvent(selectedEvents);
-            mobiscroll.snackbar({
-              //<hidden>
-              // theme,//</hidden>
-              // context,
-              button: {
-                action: function () {
-                  originInst.addEvent(cutEvents);
-                  cutInst.removeEvent(pastedEvents);
-                  mobiscroll.toast({
-                    //<hidden>
-                    // theme,//</hidden>
-                    // context,
-                    message: 'Event' + (cutEvents.length === 1 ? '' : 's') + ' reverted',
-                  });
-                },
-                text: 'Undo',
-              },
-              duration: 3000,
-              message: 'Event' + (selectedEvents.length === 1 ? '' : 's') + ' pasted',
-            });
+          lastChange = { source: originInst, taken: isCut ? events : [], target: activeInst, pasted: pastedEvents };
+          if (isCut) {
+            originInst.removeEvent(events);
+            selectedEvents = [];
+            offerUndo(message);
           } else {
             mobiscroll.toast({
               //<hidden>
               // theme,//</hidden>
               // context,
-              message: 'Event' + (evLength === 1 ? '' : 's') + ' pasted',
+              message: message,
             });
           }
           $dummy.focus();
-          if (action !== 'copy') {
-            selectedEvents = [];
-          }
         }
       }
 
       function detectAction(key) {
+        var selected = getExisting(activeInst.getSelectedEvents(), activeInst);
         switch (key) {
           case 'delete': // Delete
-            action = 'delete';
-            originInst = activeInst;
-            var selEvs = activeInst.getSelectedEvents();
-            if (selEvs.length > 0) {
-              activeInst.removeEvent(selEvs);
-              deletedEvents = selEvs;
-              mobiscroll.snackbar({
-                //<hidden>
-                // theme,//</hidden>
-                // context,
-                button: {
-                  action: function () {
-                    activeInst.addEvent(selEvs);
-                    deletedEvents = [];
-                  },
-                  text: 'Undo',
-                },
-                duration: 3000,
-                message: 'Event' + (selEvs.length === 1 ? '' : 's') + ' deleted',
-              });
-              $dummy.focus();
+            if (selected.length > 0) {
+              activeInst.removeEvent(selected);
+              handleDeleted(selected, activeInst);
             }
             break;
           case 'c': // Copy
-            if (activeInst.getSelectedEvents().length > 0) {
+            if (selected.length > 0) {
               action = 'copy';
-              selectedEvents = activeInst.getSelectedEvents();
-              if (selectedEvents.length > 0) {
-                originInst = activeInst;
-                originDate = toDate;
-                mobiscroll.toast({
-                  //<hidden>
-                  // theme,//</hidden>
-                  // context,
-                  message: 'Event' + (selectedEvents.length === 1 ? '' : 's') + ' copied',
-                });
-              }
+              selectedEvents = selected;
+              originInst = activeInst;
+              originDate = toDate;
+              mobiscroll.toast({
+                //<hidden>
+                // theme,//</hidden>
+                // context,
+                message: 'Event' + (selected.length === 1 ? '' : 's') + ' copied',
+              });
             }
             break;
           case 'x': // Cut
-            if (activeInst.getSelectedEvents().length > 0) {
+            if (selected.length > 0) {
               action = 'cut';
-              selectedEvents = activeInst.getSelectedEvents();
-              if (selectedEvents.length > 0) {
-                originInst = activeInst;
-                deletedEvents = [];
-                originDate = toDate;
-                mobiscroll.toast({
-                  //<hidden>
-                  // theme,//</hidden>
-                  // context,
-                  message: 'Event' + (selectedEvents.length === 1 ? '' : 's') + ' cut',
-                });
-              }
+              lastChange = null;
+              selectedEvents = selected;
+              originInst = activeInst;
+              originDate = toDate;
+              mobiscroll.toast({
+                //<hidden>
+                // theme,//</hidden>
+                // context,
+                message: 'Event' + (selected.length === 1 ? '' : 's') + ' cut',
+              });
             }
             break;
           case 'z': // Undo
-            if (action === 'delete') {
-              originInst.addEvent(deletedEvents);
-              deletedEvents = [];
-            } else if (action === 'cut') {
-              originInst.addEvent(cutEvents);
-              cutInst.removeEvent(pastedEvents);
-              cutEvents = [];
-              pastedEvents = [];
-            }
+            undoEvents();
             break;
           case 'v': // Paste
             pasteEvents();
