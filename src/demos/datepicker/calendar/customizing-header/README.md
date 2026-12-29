@@ -15,24 +15,27 @@ Use the `renderCalendarHeader` option for passing a custom header layout. There 
 
 ## Implementation instructions
 
-- Use `controls: ['calendar']` and `display: 'inline'`; the compact multi-row examples add `calendarType: 'week'` and `calendarSize: 2`.
+- Use `controls: ['calendar']` and `display: 'inline'`; the compact multi-row examples (the first, the fourth, and the fifth) add `calendarType: 'week'` and `calendarSize: 2`.
 - **Default header**: no extra option needed — it renders the nav label on the left and the prev/next arrows on the right.
-- **Custom arrangement**: pass `renderCalendarHeader` (Angular: `calendarHeaderTemplate`, Vue: `#header` slot) returning custom markup that composes the predefined header sub-components — `mbsc-calendar-nav` (Vue: `MbscCalendarNav`, React: `CalendarNav`), `mbsc-calendar-prev`/`mbsc-calendar-next` (Vue: `MbscCalendarPrev`/`MbscCalendarNext`, React: `CalendarPrev`/`CalendarNext`) — in any order/position.
-- **Today button**: include `mbsc-calendar-today` (Vue: `MbscCalendarToday`, React: `CalendarToday`) alongside the prev/next controls inside the same custom header markup.
-- `calendarType` can be switched at runtime between `'week'` and `'month'`. React/Vue/Angular update it as a controlled value (`useState`, `v-model`, `[(ngModel)]`) bound to the datepicker's `calendarType` prop; JS/jQuery call `.setOptions({ calendarType: 'week' | 'month' })` on the instance.
-- **Selected-date preview**: set `headerText` to a template string containing `{value}` (e.g. `'You selected {value}'`) — it's substituted with the current selection and rendered in the header automatically, no custom renderer needed.
-- To hide the header entirely, give the datepicker a `cssClass` (e.g. `'my-calendar'`) and add `.my-calendar .mbsc-calendar-header { display: none; }`; returning empty markup from `renderCalendarHeader` is not enough, it leaves an empty band as tall as the header. Pair with a compact layout when month/year navigation isn't needed.
+- **Custom arrangement**: pass `renderCalendarHeader`, a function returning custom markup as an HTML string that composes the predefined header components — elements with the attribute `mbsc-calendar-nav` (the month and year label), `mbsc-calendar-prev`, and `mbsc-calendar-next` — in any order/position. The demo uses `<div mbsc-calendar-prev></div><div mbsc-calendar-nav></div><div mbsc-calendar-next></div>`.
+- **Today button**: include `<div mbsc-calendar-today></div>` alongside the prev/next controls inside the same custom header markup. The demo puts `mbsc-calendar-nav` first, and then a `div` with `mbsc-calendar-prev`, `mbsc-calendar-today`, and `mbsc-calendar-next`.
+- The header is a flex row. In the demo, the centered part gets a CSS class with `display: flex; flex: 1 0 auto; justify-content: center`: the label in the custom arrangement, and the segmented control in the view switch. The `div` with the Today button has the same with `justify-content: flex-end`, which puts it on the right.
+- **View switch**: `calendarType` can be switched at runtime between `'week'` and `'month'`. `calendarSize` stays `2`, so the calendar shows two weeks or two months.
+- In the custom header, put two radio inputs with the `mbsc-segmented` attribute between the label and the previous/next buttons, each in a `label` element, with the same `name` and the values `week` (`checked`) and `month`. After the datepicker is created, add a `change` handler to them that calls `inst.setOptions({ calendarType: event.target.value })`. Get `inst` with `.mobiscroll('getInst')`.
+- The two buttons have an icon instead of a text, in the `data-icon` attribute: `material-date-range` for the week and `material-event-note` for the month.
+- **Selected-date preview**: set `headerText` to a template string containing `{value}` (e.g. `'You selected {value}'`) — it's substituted with the current selection and rendered above the calendar header automatically, no custom renderer needed.
+- **Also possible, not in this demo: no header.** To hide the header entirely, give the datepicker a `cssClass` (e.g. `'my-calendar'`) and add `.my-calendar .mbsc-calendar-header { display: none; }`; an empty custom header is not enough, it leaves an empty band as tall as the header. Pair with a compact layout when month/year navigation isn't needed.
 
 ## What this demo shows
 
-- The Datepicker calendar header can use the default layout, a custom arrangement, or be hidden completely.
+- The Datepicker calendar header can use the default layout or a custom arrangement. The demo shows five inline calendars below each other, each with another header.
 - **Default header**: Displays the current month and year with previous and next navigation controls.
 - **Month and year navigation**: Clicking the month and year label opens a picker for navigating directly to a specific month or year.
-- **Previous and next controls**: Pages the calendar by one month in month view and one week in week view.
-- **Custom header arrangement**: Centers `CalendarNav` and places `CalendarPrev` and `CalendarNext` on opposite sides using predefined calendar components.
-- **Today button**: Adds a `CalendarToday` control between the navigation buttons in their default positions.
-- **Week and month views**: Adds a segmented control with week and month icons for switching the calendar dynamically between the two views.
-- **Selected date preview**: Displays the currently selected date in the header.
+- **Previous and next controls**: Pages the calendar by as much as it shows: one month in the second and the third calendar, two weeks in the others. The fourth calendar moves by two months after a switch to the month view.
+- **Custom header arrangement**: Centers the month and year label and places the previous and next buttons on opposite sides using predefined calendar components.
+- **Today button**: Adds a `Today` button between the navigation buttons in their default positions.
+- **Week and month views**: Adds a segmented control with week and month icons for switching the calendar dynamically between the two views, two weeks or two months.
+- **Selected date preview**: Displays the currently selected date above the header, for example `You selected 12/31/2026`. Before a date is selected, it is the current date.
 
 ## Best for
 

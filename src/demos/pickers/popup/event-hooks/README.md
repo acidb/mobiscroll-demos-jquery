@@ -17,24 +17,26 @@ While users interact with the UI events like `onInit`, `onOpen`, `onPosition` ..
 
 ## Implementation instructions
 
-- The popup exposes five lifecycle events used in this demo: `onInit` (fires once when the popup instance is created), `onOpen` (fires when the popup starts opening), `onPosition` (fires whenever the popup is positioned/repositioned relative to its `anchor`, including during open and on scroll/resize), `onClose` (fires when the popup starts closing), and `onDestroy` (fires when the popup instance is destroyed).
-- All five handlers receive `(event, inst)` in JS/jQuery — `event` carries hook-specific data and `inst` is the popup instance.
-- `display: 'anchored'` combined with `anchor: <element>` anchors the popup below the triggering button so `onPosition` has something to report; `showOverlay: false` and `focusOnOpen: false` are demo-page display tweaks, not required for the events themselves.
-- `buttons: [{ text: 'Ok', handler: 'set' }, 'cancel']` shows a custom-labeled button using the predefined `'set'` action alongside the predefined `'cancel'` button.
-- Event wiring differs per framework: JS/jQuery pass `onInit`/`onOpen`/`onPosition`/`onClose`/`onDestroy` as function options inside `.popup({ ... })`; React binds them as `onInit`/`onOpen`/`onPosition`/`onClose`/`onDestroy` props on `<Popup>`, each taking a callback with no required arguments; Vue binds them as `@init`/`@open`/`@position`/`@close`/`@destroy` on `<MbscPopup>`; Angular binds them as `(onInit)`/`(onOpen)`/`(onPosition)`/`(onClose)`/`(onDestroy)` output bindings on `<mbsc-popup>`, each calling a component method.
-- In React/Vue, opening is declarative: a boolean state (`isPopupOpen`/`isOpen`) drives the `isOpen`/`:isOpen` prop, and the `onClose`/`@close` handler is responsible for resetting that state to `false` — the popup does not close itself just because the lifecycle event fired.
-- In JS/jQuery and Angular, opening/closing is imperative: JS captures the popup instance directly from the return value of `mobiscroll.popup(...)`; jQuery instead calls `.mobiscroll('getInst')` once to obtain it; either way, `.open()` is then called on it (e.g. from the trigger button's click handler); Angular keeps a `@ViewChild` reference to the `<mbsc-popup>` and calls `popup.open()`/`popup.close()` directly.
-- The demo's event log panel appends one line per fired event, naming the event and linking to its API documentation entry — this logging is demo-page instrumentation, not a popup feature.
+- The popup has five lifecycle events, and this demo has a handler for each.
+- `onInit` fires once, when the popup is created. `onOpen` fires when it starts opening, and `onClose` when it starts closing. `onDestroy` fires when the popup is removed.
+- `onPosition` fires each time the popup is positioned: when it opens, when the window is resized, and, while it is anchored, also when the page scrolls.
+- Put the content (the logo, the heading, and the text) into a hidden `<div>`, and create the popup from it: `$('#my-popup').mobiscroll().popup({ ... })`. Get the instance with `.mobiscroll('getInst')`.
+- Pass the handlers as options: `onInit`, `onOpen`, `onPosition`, `onClose`, and `onDestroy`. Each one is a function that receives `(event, inst)`: the data of the event, and the instance of the popup. The demo writes both the name and the data to the console, with `console.log('onClose', args)` for example.
+- The data of `onClose` has a `source`, which says what closed the popup: `'ok'`, `'cancel'`, `'overlay'` (a click outside), or `'esc'`, for example.
+- `display: 'anchored'` together with `anchor` positions the popup next to the button.
+- `anchor` is the DOM element of the button, not a jQuery object: `anchor: $('#my-button')[0]`.
+- Call `popup.open()` on the instance in the click handler of the button. The popup closes by itself. `popup.close()` closes it from the code.
+- `buttons: ['ok', 'cancel']` shows the two predefined buttons.
 
 ## What this demo shows
 
-- This demo shows a popup which can be opened and closed with buttons.
-- **Opening and closing** Buttons programmatically open and close the popup.
-- **Modal layout** The popup appears as a centered modal with a custom layout and content.
-- **Custom content** The popup contains a custom image or logo, a heading, and descriptive text.
-- **Close action** A `Close` and `oOk` button dismisses the popup.
-- **Visual separation** A modal overlay and shadow separate the popup from the underlying content.
-- **Event log** An Event log panel is shown on the left and lists the lifecycle events fired during interactions such as event creation, hover, drag, and similar actions.
+- This demo shows a popup that opens from a button, with a handler for each of its five lifecycle events.
+- **Opening and closing** The `Open popup` button opens the popup. Its `Ok` and `Cancel` buttons, a click outside, and the Esc key close it.
+- **Anchored layout** The popup appears next to the button, below it if there is enough space, with an arrow that points at the button.
+- **Custom content** The popup contains a logo, the heading `Welcome to our website!`, and a line of text.
+- **Button actions** A gray `Cancel` and a blue `Ok` button at the bottom dismiss the popup.
+- **Visual separation** A shadow separates the popup from the underlying content. On touch devices, a modal overlay darkens the page too.
+- **Event log** Each event is written to the console of the browser with its name and its data. Nothing is displayed on the page.
 
 ## Best for
 

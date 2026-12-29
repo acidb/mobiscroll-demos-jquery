@@ -15,32 +15,35 @@ Set the inlineStyle option to match the embedded picker to the outline or box in
 
 ## Implementation instructions
 
-- **On an input, generated Mobiscroll input**: use `controls: ['calendar']` with `display: 'anchored'` (the default) on a labeled input (`label`, `inputStyle`, `labelStyle`, `placeholder`) — the picker opens on focus/click and writes the formatted value back into the input.
-- **On an input, custom external input**: React/Vue bind the picker to a plain `<input>` (or any custom input component) via the `inputComponent` option, optionally with `inputProps` for attributes like `placeholder`. Angular applies the picker as a directive directly on an existing input element (e.g. `<input mbsc-datepicker>`, including third-party inputs like `ion-input`) instead of using the standalone component. JS/jQuery don't need this variant — their generated Mobiscroll input already covers both input cases.
-- **Multiple dates on a generated input**: `controls: ['calendar']` with `selectMultiple: true` on a tag-enabled input (`tags: true` / `data-tags="true"`) — confirmed dates render as removable chips inside the generated Mobiscroll input.
-- **Inline, no input**: use `controls: ['calendar']` with `display: 'inline'` on a plain container instead of an input.
-- **Inline style**: `inlineStyle` (`'standard'`, `'outline'` or `'box'`, new in 6.4.0) sets the look of an inline picker to match the inputs: `'outline'` adds a border, rounded corners and margins, `'box'` the rounded corners and margins without the border (in the Windows theme the two look the same). The demo switches it with a segmented control, together with `inputStyle` on the generated Mobiscroll input (`'underline'` for Standard). JS/jQuery apply the change with `setOptions` on the inline picker and on the input's form control instance (`mobiscroll.getInst(element, true)`).
+- Three separate date pickers, all with `controls: ['calendar']`. They differ in how they are attached to the page.
+- **On an existing input**: initialize the picker on any `<input>` element: `$('#my-input').mobiscroll().datepicker({ controls: ['calendar'], display: 'anchored' })`.
+- **On a Mobiscroll input**: add the `mbsc-input` attribute to the `<input>`, inside a `<label>` with the label text (`Calendar`). Set `data-label-style="stacked"`, `data-input-style="outline"`, and `placeholder` on it, and initialize the picker on it in the same way.
+- The picker opens when the input is clicked, and on touch devices also when it gets the focus. The formatted value is written into the input.
+- `display: 'anchored'` is set on the pickers with an input, so they open next to it on touch devices too.
+- **Inline, no input**: initialize the picker on an empty `<div>` instead of an input, with `controls: ['calendar']` and `display: 'inline'`.
+- **Inline style**: `inlineStyle` (`'standard'`, `'outline'` or `'box'`, new in 6.4.0) sets the look of an inline picker to match the inputs: `'outline'` adds a border, rounded corners and margins, `'box'` the rounded corners and margins without the border (in the Windows theme the two look the same). The demo starts with `'outline'` and switches it with a segmented control, together with the `inputStyle` of the Mobiscroll input (`'underline'` for Standard).
+- Build the switch from radio inputs with the `mbsc-segmented` attribute in an element with `mbsc-segmented-group`. In their `change` handler, call `inlinePicker.setOptions({ inlineStyle: value })`, where `value` is `event.target.value`. Get `inlinePicker` with `.mobiscroll('getInst')`.
+- On the input, the style belongs to the Mobiscroll input and not to the picker: call `mobiscroll.getInst($('#my-input')[0], true).setOptions({ inputStyle: 'box' })`. The `true` returns the instance of the input. Without it you get the picker that is initialized on the same element.
+- **Also possible, not in this demo: several dates.** With `selectMultiple: true`, users can select more than one date. Set `data-tags="true"` on the Mobiscroll input to show them as removable chips.
 
 ## What this demo shows
 
-- Three monthly date picker examples for selecting a single date or multiple dates using input-based pickers or an inline display.
-- **Date picker with inputs** The first and second examples open the picker when the user focuses or clicks the input.
-- **Input behavior** The input-based pickers open below the input with a darkened backdrop. Clicking outside the picker closes it.
+- Three monthly date picker examples for selecting a single date, on two kinds of inputs and in an inline display.
+- **Date picker with inputs** The first example is on a standard input (`External input`), the second one on a Mobiscroll input (`Calendar`).
+- **Input behavior** Clicking an input opens its picker, with a mouse in a popup next to the input. On touch devices focusing the input opens it too, also next to the input, over a darkened backdrop. Clicking outside the picker closes it.
 - **Inline date picker** The third example embeds the date picker directly in the page without an input by using inline display mode.
 - **Header navigation** The month and year label in the top left opens a month and year picker. The blue previous and next arrow buttons on the right navigate between months.
 - **Month view** A fixed weekday header displays abbreviated day names from Sunday through Saturday, with the dates arranged in a grid below it.
 - **Month navigation** The month can be changed by clicking and dragging the calendar left or right.
-- **Day cell states** Hovering a day highlights the day number with a gray background. Selecting a day highlights the day number with a blue background. The current date is highlighted by default and remains blue when the user selects another date.
-- **Adjacent months** Dates from the previous and next months appear with a muted style. Selecting one navigates the calendar to the corresponding month. 
-- **Footer actions** In the input-based examples, the gray Cancel button discards the change, while the blue Set button confirms the selected date.
-- **Input value** After the user confirms a single date with Set, the input displays it in month, day, and year format.
-- **Multiple date selection** The second example supports selecting multiple dates. Selected days have a blue background, and confirming with Set displays them as removable date chips in the input. Clicking a chip's remove button removes that date from the selection.
-- **Inline style** A Standard, Outline and Box segmented control switches the look of the inline picker: Outline gives it a border, rounded corners and margins that match the outline inputs, Box the rounded corners and margins without the border, and Standard the theme's default look. In the demo apps, it also switches the style of the generated Mobiscroll input (Standard uses the underline input style).
+- **Day cell states** Hovering a day highlights the day number with a gray background. Selecting a day highlights the day number with a blue background. The current date is preselected in the inline picker and in the pickers that have a `Set` button. Its number remains blue when the user selects another date.
+- **Adjacent months** Dates from the previous and next months appear with a muted style. Selecting one navigates the calendar to the corresponding month. In a popup without buttons, it closes the picker instead.
+- **Footer actions** On touch devices, the input-based pickers have a gray `Cancel` button, which discards the change, and a blue `Set` button, which confirms the selected date. With a mouse there are no buttons: a selection goes into the input at once, and selecting a date closes the picker.
+- **Input value** In the input-based examples, the selected date appears in the input in a month, day, and year format.
+- **Inline style** A `Standard`, `Outline`, and `Box` segmented control switches the look of the inline picker: `Outline` gives it a border, rounded corners and margins that match the outline inputs, `Box` the rounded corners and margins without the border, and `Standard` the theme's default look. It also switches the style of the Mobiscroll input (`Standard` uses the underline input style). It starts with `Outline`.
 
 ## Best for
 
 - **Single-date form fields** Choosing one date for an appointment, reservation, delivery, or deadline from an input-based picker.
-- **Multiple nonconsecutive dates** Selecting several dates for attendance, availability, recurring visits, or planned workdays and reviewing them as removable chips in an input.
-- **Compact forms** Keeping the date picker hidden until the user focuses or clicks a date field.
+- **Compact forms** Keeping the date picker hidden until the user clicks a date field.
 - **Always-visible date selection** Embedding a monthly picker directly in a page when users need immediate access to calendar navigation and date selection.
 - **Forms with outline or box inputs** Embedding an always-visible picker that matches the style of the inputs around it.
