@@ -15,7 +15,7 @@ The popup has six built-in display modes that can be controlled through the `dis
 
 A `left` or `right` panel shows on top of the page content and takes its width from its content or the `width` option.
 
-The defaults change on a theme-to-theme basis. it defaults to `bottom` for the iOS theme and to `center` for all other themes.
+Without `display`, the popup opens in the center.
 
 - **Want to see how to set up responsiveness?** [Check out this example →](https://demo.mobiscroll.com/jquery/popup/responsive#)
 
@@ -32,9 +32,9 @@ The defaults change on a theme-to-theme basis. it defaults to `bottom` for the i
 - `display: 'anchored'` requires an `anchor` (a DOM element) to position against. Without it, the popup has nothing to attach to. The other modes need none.
 - `anchor` is the DOM element of the button, not a jQuery object: `anchor: $('#my-button')[0]`.
 - Each popup has its own instance. The click handler of its button calls `open()` on that instance. It closes by itself.
-- `buttons: ['ok', 'cancel']` shows the two predefined buttons at the bottom of every popup in this demo.
+- `buttons: ['cancel', 'ok']` shows the two predefined buttons at the bottom of every popup in this demo. Without `buttons`, a popup has none. A side panel can fill the whole screen of a small phone. Then nothing is left outside to tap, and it needs a button that closes it.
 - `touchUi` chooses between the touch-optimized (`true`) and the pointer-optimized (`false`) look, independent of `display`. With `touchUi: true`, the anchored popup darkens the page too, and the top and bottom popups are closer to the edge. The default, `'auto'`, follows the device.
-- The demo sets `touchUi: false` on the center popup only, and leaves the default on the others.
+- The demo doesn't set `touchUi`, so the default applies.
 
 ## What this demo shows
 

@@ -6,7 +6,7 @@ To see this example live, check it out on our [demo page](https://demo.mobiscrol
 
 The date picker ships with different event hooks for deep customization. Events are triggered through the lifecycle of the component where you can tie in custom functionality and code.
 
-While users interact with the UI events like `onChange`, `onSet`, `onInit` ... will be triggered.
+While users interact with the UI events like `onChange`, `onOpen`, `onInit` ... will be triggered.
 
 - **For a complete list of events go to the documentation** See available lifecycle events →
 
@@ -19,12 +19,11 @@ While users interact with the UI events like `onChange`, `onSet`, `onInit` ... w
 - Use an input-based datepicker with `controls: ['date']`, which shows the date on wheels.
 - No `display` is set: with a mouse the picker opens in a popup next to the input, on touch devices at the bottom of the screen (in the iOS theme).
 - Initialize the picker on an `<input>` inside a `<label>` with the text `Date`. The input has the attributes `mbsc-input`, `data-label-style="stacked"`, `data-input-style="box"`, and a `placeholder`.
-- Wire the lifecycle hooks as options: `onCancel`, `onChange`, `onClose`, `onDestroy`, `onInit`, `onOpen`, `onPageChange`, `onPageLoaded`, `onPageLoading`, and `onTempChange`. Each one is a function that receives `(event, inst)`: the data of the event, and the instance of the picker.
+- Wire the lifecycle hooks as options: `onCancel`, `onChange`, `onClose`, `onDestroy`, `onInit`, `onOpen`, and `onTempChange`. Each one is a function that receives `(event, inst)`: the data of the event, and the instance of the picker.
 - `onInit` fires when the picker is created, and `onDestroy` when it is removed. `onOpen` fires when it opens, and `onClose` when it closes. `onCancel` fires too when it is closed with the `Cancel` button or by a click outside.
 - Note the distinction between `onChange` (the value changes) and `onTempChange` (the selection in the picker changes). With a `Set` button, the default on touch devices, `onTempChange` fires at each selection, and `onChange` only when `Set` confirms it. With a mouse there is no `Set` button, so both fire at each selection.
 - On touch devices `onTempChange` also fires when the picker is created. `onChange` doesn't fire then.
-- `onPageChange`, `onPageLoaded`, and `onPageLoading` belong to the pages of a calendar. They don't fire with the wheels alone, only when `controls` contains `'calendar'`.
-- `onCellClick`, `onCellHoverIn`, `onCellHoverOut`, and `onLabelClick` are not in the list of this demo, since there is no month grid with cells to hover and click.
+- `onPageChange`, `onPageLoaded`, `onPageLoading`, `onCellClick`, `onCellHoverIn`, `onCellHoverOut`, and `onLabelClick` are not in the list of this demo. They belong to the pages and the days of a calendar: they don't fire with the wheels alone, only when `controls` contains `'calendar'`.
 - **Also possible, not in this demo: calling the methods from code.** `inst.open()` fires `onOpen`, and `inst.close()` fires `onClose`. `inst.setVal(value)` doesn't fire `onChange`. A new date fires `onTempChange` instead. Get `inst` with `.mobiscroll('getInst')`.
 - The selected value appears in the input in the picker's default date format, `MM/DD/YYYY`.
 

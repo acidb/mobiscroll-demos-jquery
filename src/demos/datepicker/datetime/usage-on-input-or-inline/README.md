@@ -8,7 +8,7 @@ The date picker can be used on a Mobiscroll input or any other input part of an 
 
 There are two ways to use the date picker:
 
-- Initialize it on a single input, either Mobiscroll or non-Mobisroll input.
+- Initialize it on a single input, either Mobiscroll or non-Mobiscroll input.
 - Embed the picker without an input. This can be the page itself or a more complex popup
 
 Set the inlineStyle option to match the embedded picker to the outline or box inputs of a form, and try the three styles with the Standard, Outline and Box switch in the demo.
@@ -16,10 +16,10 @@ Set the inlineStyle option to match the embedded picker to the outline or box in
 ## Implementation instructions
 
 - Three separate date pickers, all with `controls: ['date']` — this demo only varies how the picker attaches to the page, not which controls it renders.
-- **On an existing input**: initialize the picker on any `<input>` element: `$('#my-input').mobiscroll().datepicker({ controls: ['date'], display: 'anchored' })`.
+- **On an existing input**: initialize the picker on any `<input>` element: `$('#my-input').mobiscroll().datepicker({ controls: ['date'] })`.
 - **On a Mobiscroll input**: add the `mbsc-input` attribute to the `<input>`, inside a `<label>` with the label text (`Date`). Set `data-label-style="stacked"`, `data-input-style="outline"`, and `placeholder` on it, and initialize the picker on it in the same way.
 - The picker opens when the input is clicked, and on touch devices also when it gets the focus. The formatted value is written into the input.
-- `display: 'anchored'` is set on the pickers with an input, so they open next to it on touch devices too.
+- `display` is not set on the pickers with an input. With a mouse they open next to the input (`'anchored'`). On touch devices the theme decides: `'bottom'` in the iOS theme, `'center'` in the others. Set `display: 'anchored'` to open them next to the input there too.
 - **Inline, no input**: initialize the picker on an empty `<div>` instead of an input, with `controls: ['date']` and `display: 'inline'`.
 - **Inline style**: `inlineStyle` (`'standard'`, `'outline'` or `'box'`, new in 6.4.0) sets the look of an inline picker to match the inputs: `'outline'` adds a border, rounded corners and margins, `'box'` the rounded corners and margins without the border (in the Windows theme the two look the same). The demo starts with `'outline'` and switches it with a segmented control, together with the `inputStyle` of the Mobiscroll input (`'underline'` for Standard).
 - Build the switch from radio inputs with the `mbsc-segmented` attribute in an element with `mbsc-segmented-group`. In their `change` handler, call `inlinePicker.setOptions({ inlineStyle: value })`, where `value` is `event.target.value`. Get `inlinePicker` with `.mobiscroll('getInst')`.
@@ -29,7 +29,7 @@ Set the inlineStyle option to match the embedded picker to the outline or box in
 
 - Three wheel-style date picker examples for selecting a single date, on two kinds of inputs and in an inline display.
 - **Date picker with inputs** The first example is on a standard input (`External input`), the second one on a Mobiscroll input (`Date`).
-- **Input behavior** Clicking an input opens its picker, with a mouse in a popup next to the input. On touch devices focusing the input opens it too, also next to the input, over a darkened backdrop. Clicking outside the picker closes it.
+- **Input behavior** Clicking an input opens its picker, with a mouse in a popup next to the input. On touch devices focusing the input opens it too, at the bottom of the screen over a darkened backdrop (in the iOS theme). Clicking outside the picker closes it.
 - **Inline date picker** The third example embeds the date picker directly in the page without an input by using inline display mode.
 - **Date selection** Separate scrollable wheels let users select the month, day, and year. The selected values appear in a central selection area, with the neighboring values above and below them.
 - **Scrolling behavior** Users can scroll or click and drag separate columns vertically through neighboring values to move between dates, including dates in other months or years.

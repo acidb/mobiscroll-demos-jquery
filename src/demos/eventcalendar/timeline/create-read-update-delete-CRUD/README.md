@@ -10,7 +10,7 @@ Drag to create and click to create is enabled. Events can be created by dragging
 
 **Edit existing events**
 
-Drag to resize and drag to move is enabled. Events can be reordered and resized. In addition to that, clicking on the event will open a custom dialog that enables editing the various properties.
+Drag to resize and drag to move is enabled. Events can be moved and resized. In addition to that, clicking on the event will open a custom dialog that enables editing the various properties.
 
 **Delete events**
 
@@ -34,6 +34,7 @@ Delete can be implemented inside the edit dialog with a button. It's just a matt
 - **On popup close (add mode, not confirmed):** when `success` is false in `onClose`, call `calendar.removeEvent(event)` — this removes the temporary event Mobiscroll placed on the calendar. The flag is needed because `close()` triggers `onClose` after "Add" too.
 - **"Add" button:** build the event from the form values (`getEventData()`), call `calendar.updateEvent(newEvent)`, because the event is already on the calendar, call `calendar.navigateToEvent(newEvent)`, set `success = true`, then close popup with `close()`.
 - **"Save" button:** build updated event from the form values, call `calendar.updateEvent(updatedEvent)` and `calendar.navigateToEvent(updatedEvent)`, close popup.
+- **Missing dates ("Add" and "Save"):** when only one of the two dates is set, use it for both `start` and `end`. When the user emptied both, the value of the date picker is `null`: keep the event's own `start` and `end`.
 - The popup form contains HTML elements with these attributes: **Title** (`mbsc-input`), **Description** (`mbsc-textarea`), **All-day** (`mbsc-switch`), **Starts/Ends** (a datepicker and two separate `mbsc-input` fields), **Travel time** (`mbsc-dropdown`), **Color** (a row with a color circle), **Show as busy / Show as free** (two radio inputs with `mbsc-segmented` and the same `name`), and a **Delete event** button (`mbsc-button`).
 - **All-day:** when on, switches the date picker to date-only controls and removes the Travel time dropdown from the DOM; when off, restores both.
 - Switch the date picker with `setOptions({ controls, responsive })`.

@@ -8,7 +8,7 @@ The range picker can be used on a Mobiscroll input or any other input part of an
 
 There are three ways to use the range picker:
 
-- Initialize it on a single input, either Mobiscroll or non-Mobisroll input.
+- Initialize it on a single input, either Mobiscroll or non-Mobiscroll input.
 - Use it with two separate inputs of any type, one for `start` and another for `end`
 - Embed the picker without an input. This can be the page itself or a more complex popup
 
@@ -17,12 +17,12 @@ Set the inlineStyle option to match the embedded picker to the outline or box in
 ## Implementation instructions
 
 - Set `select: 'range'` to enable range selection. The demo has four separate pickers, all with `controls: ['calendar']`, which is the default.
-- **On an existing input**: initialize the picker on any `<input>` element: `$('#my-input').mobiscroll().datepicker({ controls: ['calendar'], select: 'range', display: 'anchored' })`.
+- **On an existing input**: initialize the picker on any `<input>` element: `$('#my-input').mobiscroll().datepicker({ controls: ['calendar'], select: 'range' })`.
 - **On a Mobiscroll input**: add the `mbsc-input` attribute to the `<input>`, inside a `<label>` with the label text (`Range`). Set `data-label-style="stacked"`, `data-input-style="outline"`, and `placeholder` on it, and initialize the picker on it in the same way.
 - **Two inputs**: add two `<input>` elements, in the demo with `mbsc-input` like the one above, and initialize the picker on an empty `<div>`, with the selectors of the inputs: `$('#my-range').mobiscroll().datepicker({ select: 'range', startInput: '#start', endInput: '#end' })`.
 - With `startInput` and `endInput`, the picker renders no input of its own. Clicking either one opens the same picker, which starts with the start of the range, and each input shows its own part of the range.
 - The pickers open when an input is clicked, and on touch devices also when it gets the focus. The formatted value is written into it.
-- `display: 'anchored'` is set on the pickers with an input, so they open next to it on touch devices too.
+- `display` is not set on the pickers with an input. With a mouse they open next to the input (`'anchored'`). On touch devices the theme decides: `'bottom'` in the iOS theme, `'center'` in the others. Set `display: 'anchored'` to open them next to the input there too.
 - **Inline, no input**: initialize the picker on an empty `<div>` instead of an input, with `controls: ['calendar']` and `display: 'inline'`.
 - `showRangeLabels` is `true` by default. It displays the clickable `Start` and `End` fields above the calendar header when using range selection.
 - **Inline style**: `inlineStyle` (`'standard'`, `'outline'` or `'box'`, new in 6.4.0) sets the look of an inline picker to match the inputs: `'outline'` adds a border, rounded corners and margins, `'box'` the rounded corners and margins without the border (in the Windows theme the two look the same). The demo starts with `'outline'` and switches it with a segmented control, together with the `inputStyle` of the range, start, and end inputs (`'underline'` for Standard).
@@ -33,7 +33,7 @@ Set the inlineStyle option to match the embedded picker to the outline or box in
 
 - Four date range picker examples for selecting a date range: on a standard input, on a Mobiscroll input, on separate start and end inputs, and inline.
 - **Date range picker with inputs** The first example is on a standard input (`External input`), the second one on a Mobiscroll input (`Range`). The third uses two separate inputs, `Start` for the range start and `End` for the range end. Both open the same picker.
-- **Input behavior** Clicking an input opens its range picker, with a mouse in a popup next to the input. On touch devices focusing the input opens it too, also next to the input, over a darkened backdrop. Clicking outside the picker closes it.
+- **Input behavior** Clicking an input opens its range picker, with a mouse in a popup next to the input. On touch devices focusing the input opens it too, at the bottom of the screen over a darkened backdrop (in the iOS theme). Clicking outside the picker closes it.
 - **Inline date picker** The fourth example embeds the date range picker directly in the page without an input by using inline display mode.
 - **Start and end fields** Clickable `Start` and `End` fields appear above the calendar header. The active field has a white background, while the inactive field has a gray background. A clear button appears in the active field when it has a value.
 - **Header navigation** The month and year label in the upper-left corner opens the month and year picker. The previous and next arrow buttons on the right navigate between months.

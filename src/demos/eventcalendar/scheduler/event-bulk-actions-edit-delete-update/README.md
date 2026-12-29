@@ -43,7 +43,6 @@ Custom actions can be performed with external buttons or with context menu activ
 - **Current time** A blue current-time line appears across the time grid, with a small blue dot marking the current date.
 - **Hover behavior** Hovering over the time grid shows a time indicator that follows the cursor in 15-minute increments.
 - **Event interaction** Hovering over events highlights them and shows drag and resize handles for repositioning or changing duration.
-- **Event creation** Double-clicking the time grid or clicking and dragging on it creates a new event.
 
 ## Best for
 

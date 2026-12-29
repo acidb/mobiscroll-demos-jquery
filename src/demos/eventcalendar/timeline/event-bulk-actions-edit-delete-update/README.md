@@ -50,7 +50,6 @@ Custom actions can be performed with external buttons or with context menu activ
 - **Date positioning** Events are positioned by their assigned resource and exact date range.
 - **Event interaction** Events highlight on hover and show drag and resize handles for repositioning or changing duration.
 - **Event selection** Clicking an event selects and highlights it.
-- **Event creation** New events can be created by double-clicking the timeline or by clicking and dragging across a time range.
 - **Scrolling** The timeline supports horizontal and vertical scrolling for navigating through time and resources.
 
 ## Best for
