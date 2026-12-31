@@ -24,7 +24,7 @@ Custom breakpoints can be added if necessary: `my-custom-breakpoint: { breakpoin
 - The built-in named breakpoints are `xsmall` (≤575px), `small` (≤767px), `medium` (≤991px), `large` (≤1199px), and `xlarge` (≥1200px). Custom numeric breakpoints can be mixed in alongside them.
 - The width that counts is the width of the calendar's container, not of the browser window as in CSS media queries.
 - The demo loads its events as JSON from `https://node.mobiscroll.com/trial/events/?vers=5`.
-- Load the events with `$.getJSON(url, callback)`, and call `inst.setEvents(events)` in the callback. Get `inst` with `.mobiscroll('getInst')`, called on the element after `.eventcalendar({ ... })`.
+- Load the events with `$.getJSON(url, callback)`, and call `inst.setEvents(events)` in the callback. Get `inst` with `.mobiscroll('getInst')`, called on the element after `.mobiscroll().eventcalendar({ ... })`.
 
 ## What this demo shows
 

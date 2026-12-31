@@ -18,7 +18,7 @@ The events can be [passed in a couple of different ways](https://demo.mobiscroll
 
 - Use `view: { agenda: { type: 'month' } }`.
 - The demo loads its events as JSON from `https://node.mobiscroll.com/trial/events/?vers=5`.
-- Load the events with `$.getJSON(url, callback)`, and call `inst.setEvents(events)` in the callback. Get `inst` with `.mobiscroll('getInst')`, called on the element after `.eventcalendar({ ... })`.
+- Load the events with `$.getJSON(url, callback)`, and call `inst.setEvents(events)` in the callback. Get `inst` with `.mobiscroll('getInst')`, called on the element after `.mobiscroll().eventcalendar({ ... })`.
 - In `onEventClick: function (args) { ... }`, call `mobiscroll.toast({ message: args.event.title })`.
 
 ## What this demo shows

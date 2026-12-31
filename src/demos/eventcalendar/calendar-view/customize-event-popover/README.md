@@ -19,7 +19,7 @@ If you add custom markup you will want to add styling too. Use the `popoverClass
 
 - Set `view: { calendar: { labels: false, popover: true, popoverClass: 'custom-event-popover' } }`: `labels: false` suppresses inline labels so only a dot marker appears; `popover: true` opens the event list on day click; `popoverClass` adds a custom CSS class to the popover container for targeted styling.
 - The demo loads its events as JSON from `https://node.mobiscroll.com/trial/custom-events/`.
-- Load the events with `$.getJSON(url, callback)`, and call `inst.setEvents(events)` in the callback. Get `inst` with `.mobiscroll('getInst')`, called on the element after `.eventcalendar({ ... })`.
+- Load the events with `$.getJSON(url, callback)`, and call `inst.setEvents(events)` in the callback. Get `inst` with `.mobiscroll('getInst')`, called on the element after `.mobiscroll().eventcalendar({ ... })`.
 - Use `renderPopoverEventContent`, a function that returns an HTML string, to customize the content of each event row in the popover, while the calendar handles the order, the color and the times of the events, and the outer popover frame. For full control over the whole event, use `renderPopoverEvent` instead.
 - It receives `data` with `data.title`, and `data.original` for any custom event fields — this demo uses `data.original.participant`, an integer from 1 to 3, to look up an assignee name and avatar image: 1 is "Barry L." with the image `m1.png`, 2 is "Hortense T." with `f1.png`, and 3 is "Carl H." with `m2.png`, all under `https://img.mobiscroll.com/demos/`.
 - Render the title, and below it a row with the avatar, the name, and an "Add participant" button.

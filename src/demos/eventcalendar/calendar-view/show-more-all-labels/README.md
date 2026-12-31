@@ -27,7 +27,7 @@ By default the width of the labels fill the day cells (`eventDisplay: 'fill'`) b
 - Layout: an `mbsc-grid` with two `mbsc-row`, and in each row three columns with `mbsc-col-sm-12 mbsc-col-md-4`. In each column, an `mbsc-form-group` holds the title (`mbsc-form-group-title`) and the calendar.
 - Put the grid into a `div` with the attribute `mbsc-page`: the theme styles the titles only inside a page.
 - All six calendars show the same events, loaded once as JSON from `https://node.mobiscroll.com/trial/events/?vers=5`.
-- Load the events with `$.getJSON(url, callback)`, and call `setEvents(events)` on each of the six instances in the callback. Get an instance with `.mobiscroll('getInst')`, called on the element after `.eventcalendar({ ... })`.
+- Load the events with `$.getJSON(url, callback)`, and call `setEvents(events)` on each of the six instances in the callback. Get an instance with `.mobiscroll('getInst')`, called on the element after `.mobiscroll().eventcalendar({ ... })`.
 
 ## What this demo shows
 

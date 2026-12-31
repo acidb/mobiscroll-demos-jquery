@@ -8,10 +8,10 @@ You can customize how the header of the scheduler looks and how the components a
 
 Use the `renderHeader` option for passing a custom header layout. There are predefined components - shorthands if you will - that can be used to assemble the header:
 
-- **Navigation component** - `&lt;div mbsc-calendar-nav&gt;&lt;/div&gt;`. Use the `.md-header-filter-controls` CSS class for custom overrides.
-- **Today button** - `&lt;button mbsc-calendar-today&gt;&lt;/button&gt;`. Use the `.md-header-filter-today` CSS class for custom overrides.
-- **Previous month button** - `&lt;button mbsc-calendar-prev&gt;&lt;/button&gt;`. Use the `.md-header-filter-prev` CSS class for custom overrides.
-- **Next month button** - `&lt;button mbsc-calendar-next&gt;&lt;/button&gt;`. Use the `.md-header-filter-next` CSS class for custom overrides.
+- **Navigation component** - `<div mbsc-calendar-nav></div>`. Use the `.md-header-filter-controls` CSS class for custom overrides.
+- **Today button** - `<button mbsc-calendar-today></button>`. Use the `.md-header-filter-today` CSS class for custom overrides.
+- **Previous month button** - `<button mbsc-calendar-prev></button>`. Use the `.md-header-filter-prev` CSS class for custom overrides.
+- **Next month button** - `<button mbsc-calendar-next></button>`. Use the `.md-header-filter-next` CSS class for custom overrides.
 
 For changing the order the controls are laid out, you only need to set up the `renderHeader`. This example sets a consistent order and layout across all themes and shows a custom control at the far right end.
 
@@ -45,7 +45,7 @@ For a custom order on a theme to theme basis, you will need to use a little CSS.
 - The CSS of the three sections: `.md-custom-header-nav, .md-custom-header-view { width: 180px; }` for the left and the right one, and `.md-custom-header-controls { display: flex; flex: 1 0 auto; justify-content: center; align-items: center; }` for the `div` in the center, which has this class.
 - The CSS of the arrow buttons and of the switch: `.md-custom-header-button.mbsc-button { font-size: 20px; height: auto; padding: 0; margin: 0; }`, `.md-custom-header .mbsc-segmented { width: 110px; float: right; margin-top: 0; margin-bottom: 0; }`, and `.md-custom-header .mbsc-segmented .mbsc-segmented-button { font-size: 20px; height: 32px; padding: 0; }`. The Material and Windows themes need `.md-custom-header .mbsc-material.mbsc-segmented, .md-custom-header .mbsc-windows.mbsc-segmented { padding: 0; }` as well. Without the CSS, the header is higher, and its three sections stand next to each other on the left.
 - The demo loads its events once, as JSON, from `https://node.mobiscroll.com/trial/events/?vers=5`. The answer is an array of events, which can be passed on as it is.
-- Create the calendar first, and get `inst` with `.mobiscroll('getInst')`, called on the element after `.eventcalendar({ ... })`. Then call `$.getJSON(url, callback)`, and call `inst.setEvents(events)` in the callback.
+- Create the calendar first, and get `inst` with `.mobiscroll('getInst')`, called on the element after `.mobiscroll().eventcalendar({ ... })`. Then call `$.getJSON(url, callback)`, and call `inst.setEvents(events)` in the callback.
 - The calendar fills the height that it gets and scrolls inside it. Give the element around the calendar a height, for example `height: 100%` on it and on every element around it up to the page. Without a height, the calendar is as tall as its content, and the page scrolls.
 
 ## What this demo shows

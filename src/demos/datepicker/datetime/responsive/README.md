@@ -27,7 +27,7 @@ It is a good idea to change the `display` or `controls` option to tailor the UX.
 - Each breakpoint entry is a partial options object — commonly `display` (e.g. `'bottom'`, `'anchored'`, `'center'`) and `controls` (e.g. `['date']`, `['calendar']`) — plus `touchUi` to force the touch-optimized layout (`true`) or the pointer-optimized one (`false`) whatever the device is. Without `touchUi`, the device decides.
 - The breakpoints are compared with the width of the window, or of the `context` element if it is set. For an inline picker, it is the width of the picker's own place on the page. The options of the highest breakpoint that fits apply, and they follow the width when it changes.
 - The options of the matching entry are merged with the base options. Only one entry applies at a time, so repeat a value in each entry that needs it.
-- Pass the object in the options of `.datepicker(...)`. To change it later, call `inst.setOptions({ responsive: { ... } })`. Get `inst` with `.mobiscroll('getInst')`.
+- Pass the object in the options of `.mobiscroll().datepicker(...)`. To change it later, call `inst.setOptions({ responsive: { ... } })`. Get `inst` with `.mobiscroll('getInst')`.
 
 ## What this demo shows
 

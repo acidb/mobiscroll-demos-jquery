@@ -20,7 +20,7 @@ The same popover is rendered when events are displayed as labels and not all fit
 - Set `count: true` in `view: { calendar: { ... } }` to show a count label in each day cell that has events. Clicking the label opens a popover listing all events for that day.
 - The demo uses `view: { calendar: { count: true } }`: only the count label opens the popover. Add `popover: true` when a click on the empty part of a day with events should open it too.
 - The demo loads its events as JSON from `https://node.mobiscroll.com/trial/events/?vers=5`.
-- Load the events with `$.getJSON(url, callback)`, and call `inst.setEvents(events)` in the callback. Get `inst` with `.mobiscroll('getInst')`, called on the element after `.eventcalendar({ ... })`.
+- Load the events with `$.getJSON(url, callback)`, and call `inst.setEvents(events)` in the callback. Get `inst` with `.mobiscroll('getInst')`, called on the element after `.mobiscroll().eventcalendar({ ... })`.
 - In `onEventClick: function (args) { ... }`, call `mobiscroll.toast({ message: args.event.title })`.
 
 ## What this demo shows

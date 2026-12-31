@@ -21,7 +21,7 @@ When using resources, the defined width is applied to resource columns. If no re
 - In the `change` event of the inputs of the first control, call `inst.setOptions({ cssClass: 'mds-col-width-' + value })`, followed by `inst.navigate(new Date())` to go back to the current date.
 - In the `change` event of the inputs of the second control, update both options in one call: `inst.setOptions({ resources: myResources, data: myResEvents })` for `on`, and `inst.setOptions({ resources: [], data: myEvents })` for `off`. Then call `inst.navigate(new Date())` as well.
 - Put everything into an element with the `mbsc-page` attribute, and in it into a flex column, an element with the class `mbsc-flex-col`. The two controls get the class `mbsc-flex-none`, and the calendar comes below them. The page element and the flex column get `height: 100%`, and so does every element around them, up to the page (`html` and `body`). The calendar then takes the rest of the height and scrolls inside it.
-- Get `inst` with `.mobiscroll('getInst')`, called on the element after `.eventcalendar({ ... })`.
+- Get `inst` with `.mobiscroll('getInst')`, called on the element after `.mobiscroll().eventcalendar({ ... })`.
 
 ## What this demo shows
 

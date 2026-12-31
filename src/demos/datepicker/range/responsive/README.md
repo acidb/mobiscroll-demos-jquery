@@ -27,7 +27,7 @@ It is a good idea to change the `display` or `controls` option to tailor the UX.
 - The options of the matching entry are merged with the base options — set shared options (like `controls` and `select`) once at the top level and only the values that change per breakpoint inside each `responsive` entry. Only one entry applies at a time, so repeat a value in each entry that needs it.
 - `touchUi: true` in the first two entries forces the touch-optimized layout below 800px, with a mouse too, and `touchUi: false` in the last entry the pointer-optimized one from 800px, also on touch devices. Without `touchUi`, the device decides.
 - **Also possible, not in this demo: more months.** Set `pages` (month count) in the entries too, to show one month on small screens and two on larger ones: `pages: 2` next to `breakpoint: 800`.
-- Pass the object in the options of `.datepicker(...)`. To change it later, call `inst.setOptions({ responsive: { ... } })`. Get `inst` with `.mobiscroll('getInst')`.
+- Pass the object in the options of `.mobiscroll().datepicker(...)`. To change it later, call `inst.setOptions({ responsive: { ... } })`. Get `inst` with `.mobiscroll('getInst')`.
 
 ## What this demo shows
 

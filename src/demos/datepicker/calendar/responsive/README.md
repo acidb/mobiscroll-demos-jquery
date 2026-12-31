@@ -26,7 +26,7 @@ It is a good idea to change the `display` or `controls` option to tailor the UX.
 - The breakpoints are compared with the width of the window, or of the `context` element if it is set. For an inline picker, it is the width of the picker's own place on the page. The options of the highest breakpoint that fits apply, and they follow the width when it changes.
 - The options of the matching entry are merged with the base options — set shared options (like `controls`) once at the top level and only the values that change per breakpoint inside each `responsive` entry. Only one entry applies at a time, so repeat a value in each entry that needs it.
 - `touchUi: true` in the first two entries forces the touch-optimized layout below 800px, with a mouse too, and `touchUi: false` in the last entry the pointer-optimized one from 800px, also on touch devices. Without `touchUi`, the device decides.
-- Pass the object in the options of `.datepicker(...)`. To change it later, call `inst.setOptions({ responsive: { ... } })`. Get `inst` with `.mobiscroll('getInst')`.
+- Pass the object in the options of `.mobiscroll().datepicker(...)`. To change it later, call `inst.setOptions({ responsive: { ... } })`. Get `inst` with `.mobiscroll('getInst')`.
 
 ## What this demo shows
 

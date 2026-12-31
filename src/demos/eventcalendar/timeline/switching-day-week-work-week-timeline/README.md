@@ -28,7 +28,7 @@ By dynamically changing the options you can set the level of detail you want to 
 - Let users create, move and resize events with `clickToCreate: true` (a double click), `dragToCreate: true`, `dragToMove: true` and `dragToResize: true`. Without these options, the two events of the next step never fire.
 - Handle `onEventCreateFailed` and `onEventUpdateFailed` by calling `mobiscroll.toast({ message: "Can't schedule outside of working hours" })`. They fire when a new or a dragged event lands in an invalid slot.
 - The demo loads its events as JSON from `https://node.mobiscroll.com/trial/timeline-events/`. Each event has a `title`, a `start`, an `end` and the `resource` id of its row. The dates are around the current day.
-- Create the calendar first, and get its instance with `.mobiscroll('getInst')`, called on the element after `.eventcalendar({ ... })`. Then call `$.getJSON(url, callback)`, and call `inst.setEvents(events)` in the callback.
+- Create the calendar first, and get its instance with `.mobiscroll('getInst')`, called on the element after `.mobiscroll().eventcalendar({ ... })`. Then call `$.getJSON(url, callback)`, and call `inst.setEvents(events)` in the callback.
 - The resource label is a `div` with `position: relative; padding-left: 50px;`. The avatar in it has `position: absolute; max-height: 50px; max-width: 50px; top: 21px; left: 20px; transform: translate(-50%, -50%);`, the name `font-size: 16px;`, the job title `font-size: 12px; margin-top: 5px;`.
 - Give the parts of the header the classes `md-work-week-nav`, `md-work-week-picker` (the `div`), `md-work-week-prev`, `md-work-week-today` and `md-work-week-next`.
 - Give the element of the calendar the class `md-switching-timeline-view-cont`.

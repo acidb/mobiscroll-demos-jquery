@@ -19,7 +19,7 @@ while the Calendar sets the datepicker value with the `setVal` method from its `
 - With the npm package, register both components once, before you create them, otherwise `.datepicker()` and `.eventcalendar()` are missing: import `registerComponent` and the two classes, and call `registerComponent(Datepicker)` and `registerComponent(Eventcalendar)`.
 - Create the date picker with `.mobiscroll().datepicker({ ... })` and the calendar with `.mobiscroll().eventcalendar({ ... })`, and get both instances with `.mobiscroll('getInst')`. In `onChange` of the date picker, call `navigate(args.value)` on the calendar. In `onSelectedDateChange` of the calendar, call `setVal(args.date)` on the date picker.
 - The demo loads its events once, as JSON, from `https://node.mobiscroll.com/trial/events/?vers=5`. The answer is an array of events, which can be passed on as it is.
-- Create the calendar first, and get `inst` with `.mobiscroll('getInst')`, called on the element after `.eventcalendar({ ... })`. Then call `$.getJSON(url, callback)`, and call `inst.setEvents(events)` in the callback.
+- Create the calendar first, and get `inst` with `.mobiscroll('getInst')`, called on the element after `.mobiscroll().eventcalendar({ ... })`. Then call `$.getJSON(url, callback)`, and call `inst.setEvents(events)` in the callback.
 
 ## What this demo shows
 

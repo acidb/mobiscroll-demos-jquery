@@ -21,6 +21,7 @@ Set up the range picker for date & time pair selection. Regardless if you are in
 - Set `display: 'inline'` to render the picker directly on the page, or omit `display` to open it from an input.
 - With one input, initialize the picker on an `<input>`. The `mbsc-input` attribute makes it a Mobiscroll input, `data-input-style="outline"` and `data-label-style="stacked"` set its look, and the text of the `<label>` around it becomes its label. The input shows both the start and the end.
 - With separate start and end inputs, use one picker for both. Initialize it on an empty `<div>`, and pass the CSS selectors of the two inputs: `startInput: '#demo-start'` and `endInput: '#demo-end'`.
+- The two inputs, Start and End, stand side by side: an element with `mbsc-grid mbsc-no-padding`, in it one with `mbsc-row`, and in that two columns with the class `mbsc-col-6`, one for each input.
 - `touchUi` isn't set in this demo, so its default, `'auto'`, applies. On touch devices the wheels are a touch-friendly scroller, and a picker with an input opens in a popup with `Cancel` and `Set` buttons. With a mouse the wheels are a compact list, and the picker opens as a dropdown next to the input, without buttons. Set `touchUi: true` or `touchUi: false` to get one of the two on every device.
 
 ## What this demo shows

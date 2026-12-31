@@ -18,7 +18,7 @@ In such cases, you can use the `showEmptyDays` property under the `view.agenda` 
 
 - Use `view: { agenda: { type: 'month', showEmptyDays: true } }`. The `showEmptyDays` option inside `view.agenda` causes the agenda to render a day header for every day in the range, even when no events fall on that day (by default those days are hidden).
 - The demo loads its events as JSON from `https://node.mobiscroll.com/trial/events-new/?vers=5`.
-- Load the events with `$.getJSON(url, callback)`, and call `inst.setEvents(events)` in the callback. Get `inst` with `.mobiscroll('getInst')`, called on the element after `.eventcalendar({ ... })`.
+- Load the events with `$.getJSON(url, callback)`, and call `inst.setEvents(events)` in the callback. Get `inst` with `.mobiscroll('getInst')`, called on the element after `.mobiscroll().eventcalendar({ ... })`.
 - The calendar fills the height that it gets and scrolls inside it.
 - Give the element around the calendar a height, for example `height: 100%` on it and on every element around it up to the page. Without a height, the whole page scrolls, and the day headers don't stay in view.
 

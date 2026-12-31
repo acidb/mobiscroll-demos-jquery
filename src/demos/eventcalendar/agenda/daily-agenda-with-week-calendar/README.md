@@ -21,7 +21,7 @@ With the [swipe](https://mobiscroll.com/docs/jquery/eventcalendar/agenda#view-ag
 - Use `view: { calendar: { type: 'week' }, agenda: { type: 'day', swipe: true } }` — the week calendar grid and the daily agenda list are rendered together as a single component; clicking a day in the calendar shows the events of that day in the agenda.
 - `swipe: true` on the agenda view (new in 6.3.0, `false` by default) enables swiping between days on touch devices. With the calendar view it has effect only when the agenda shows one day or the same page as the calendar; the previous and next days are rendered during the swipe.
 - The demo loads its events as JSON from `https://node.mobiscroll.com/trial/events/?vers=5`.
-- Load the events with `$.getJSON(url, callback)`, and call `inst.setEvents(events)` in the callback. Get `inst` with `.mobiscroll('getInst')`, called on the element after `.eventcalendar({ ... })`.
+- Load the events with `$.getJSON(url, callback)`, and call `inst.setEvents(events)` in the callback. Get `inst` with `.mobiscroll('getInst')`, called on the element after `.mobiscroll().eventcalendar({ ... })`.
 - In `onEventClick: function (args) { ... }`, call `mobiscroll.toast({ message: args.event.title })`.
 
 ## What this demo shows

@@ -27,7 +27,7 @@ and the daily timeline is laid out horizontally.
 - Set `resolutionHorizontal: 'hour'` so the horizontal axis shows hourly time columns across the full day.
 - No resources are needed: the single vertical day axis is sufficient for a personal or single-room timetable. Leave the `resources` option out.
 - The demo loads its events as JSON from `https://node.mobiscroll.com/trial/timeline-vertical-events/`. Each event has a `title`, a `start`, an `end` and a `color` of its own, because there is no resource to take the color from. The dates are around the current day.
-- Create the calendar first, and get its instance with `.mobiscroll('getInst')`, called on the element after `.eventcalendar({ ... })`. Then call `$.getJSON(url, callback)`, and call `inst.setEvents(events)` in the callback.
+- Create the calendar first, and get its instance with `.mobiscroll('getInst')`, called on the element after `.mobiscroll().eventcalendar({ ... })`. Then call `$.getJSON(url, callback)`, and call `inst.setEvents(events)` in the callback.
 - In CSS, `.md-vertical-timeline .mbsc-timeline-row-gutter { height: 8px; }` halves the empty space below the events of each day (it is `16px` without the rule), so that more days fit on the screen.
 - Give the element of the calendar the class `md-vertical-timeline`.
 - Give every element around the calendar, up to the page, a height, for example `height: 100%`. The days then scroll inside the timeline, the strip with the hours stays in sight, and the calendar opens at the current day. Without a height, the calendar is as tall as the whole month, and the page scrolls.

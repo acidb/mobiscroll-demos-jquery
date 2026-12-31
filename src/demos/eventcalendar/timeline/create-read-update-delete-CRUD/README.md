@@ -39,13 +39,15 @@ Delete can be implemented inside the edit dialog with a button. It's just a matt
 - **All-day:** when on, switches the date picker to date-only controls and removes the Travel time dropdown from the DOM; when off, restores both.
 - Switch the date picker with `setOptions({ controls, responsive })`.
 - **Starts/Ends:** the date picker is in range mode (`select: 'range'`), with `startInput`/`endInput` pointing to the two separate inputs. Controls are `['datetime']` normally, `['date']` when all-day. On medium+ screens (`responsive`) it uses an anchored calendar+time picker (`['calendar', 'time']`, or `['calendar']` when all-day) with `touchUi: false`.
+- The date picker also has `showRangeLabels: false`, and outside of `responsive`, for the smaller screens, `touchUi: true`.
 - **Travel time:** bound to `bufferBefore` in minutes: None/5/15/30 min/1 h/1.5 h/2 h — hidden when all-day is on.
 - **Color:** a row with a filled circle showing the current event color; clicking the color circle opens the color picker popup, anchored there.
 - **Show as busy / Show as free:** `value="busy"`/`value="free"`, maps to the `free` boolean, which is `true` for `'free'`.
 - **Delete event:** a danger/outline button, visible in edit mode only.
 - The popup has `display: 'bottom'` and `fullScreen: true`. For larger screens, `responsive` has `medium: { display: 'anchored', width: 400, fullScreen: false, touchUi: false }`. The `anchor` only works with `display: 'anchored'`.
+- The popup also has `contentPadding: false`, so that the form fields control their own spacing, and `scrollLock: false`.
 - Set `closeOnOverlayClick: false` on the popup, so that a click outside doesn't close the form and lose what was typed.
-- The color picker is a separate popup with 10 color swatches in 2 rows of 5: `#ffeb3c`, `#ff9900`, `#f44437`, `#ea1e63`, `#9c26b0` / `#3f51b5`, empty string (no color), `#009788`, `#4baf4f`, `#7e5d4e`. Each swatch is a `div` with `data-value`. On desktop (`display: 'anchored'`, no buttons): clicking applies and closes immediately. On mobile: bottom-sheet with "Set"/"Cancel" — clicking only changes `selectedColor`, which starts as the current event color, and "Set" applies it. The active swatch is highlighted with the `mds-crud-color-value-selected` CSS class.
+- The color picker is a separate popup with `contentPadding: false`, `showArrow: false` and `showOverlay: false`. It has 10 color swatches in 2 rows of 5: `#ffeb3c`, `#ff9900`, `#f44437`, `#ea1e63`, `#9c26b0` / `#3f51b5`, empty string (no color), `#009788`, `#4baf4f`, `#7e5d4e`. Each swatch is a `div` with `data-value`. On desktop (`display: 'anchored'`, no buttons): clicking applies and closes immediately. On mobile: bottom-sheet with "Set"/"Cancel" — clicking only changes `selectedColor`, which starts as the current event color, and "Set" applies it. The active swatch is highlighted with the `mds-crud-color-value-selected` CSS class.
 - **Delete from popup:** call `calendar.removeEvent(editedEvent)`, close the popup, show a snackbar ("Event deleted") with "Undo" that calls `calendar.addEvent(editedEvent)`.
 - The snackbar is `mobiscroll.snackbar({ message, button })`.
 

@@ -24,7 +24,7 @@ Whenever there is more information to be captured, like detailed task notes, cus
 - Make a task draggable with `$(element).mobiscroll().draggable({ dragData: task })`, called for each task element.
 - Define the popup with `display: 'anchored'`, `width: 400`, `headerText: 'Assign task'`, `buttons: ['ok']`, `contentPadding: false` and `touchUi: false`. Set `closeOnOverlayClick: false`, so that a click outside doesn't close the form and lose what was typed.
 - The popup contains, in a `div` with the class `mbsc-form-group`: a read-only input ("Task") with the title of the event, a text area ("Details", placeholder "Add description..."), and a select ("Technician", placeholder "Please select...", `display: 'anchored'`, `touchUi: false`) with seven names: Roly Chester, Tucker Wayne, Baker Brielle, Jami Walter, Patrick Toby, Tranter Logan and Payton Sinclair, with the values 1 to 7.
-- Keep the instances of the popup and the select: `.mobiscroll('getInst')`, called on the element after `.popup({ ... })` and `.select({ ... })`. The same call gives those of the input and the text area.
+- Keep the instances of the popup and the select: `.mobiscroll('getInst')`, called on the element after `.mobiscroll().popup({ ... })` and `.mobiscroll().select({ ... })`. The same call gives those of the input and the text area.
 - After a successful drop, open the popup in `onEventCreated`: put `args.event.title` into the `value` of the first input's instance, set the `value` of the text area's instance to an empty text, empty the select with its method `setVal(null)`, call `setOptions({ anchor: args.target })` of the popup, where `args.target` is the element of the new event, and call `open()`. In `onClose` of the popup show the message "New task added".
 - Show the messages with `mobiscroll.toast({ message })`.
 - The fields are in the HTML of the popup, also in the HTML file: an input with `mbsc-input`, a text area with `mbsc-textarea`, and for the technician an input with `mbsc-input` and `data-dropdown="true"`. Put each of the three into a `<label>` element of its own, and give each its text with `data-label`. After the third `<label>` stands a `select` element with the seven options. Create the select on this element, with the input as `inputElement`.
@@ -50,7 +50,7 @@ Whenever there is more information to be captured, like detailed task notes, cus
 - **Event movement** A scheduled task can be dragged to another time. Dragged onto a restricted time, it goes back to its place, and a `Can't add event on this date` toast appears.
 - **Timed events** Events are displayed as colored cards with the event title, and the exact start and end time below it. The iOS theme adds a colored stripe on the left side of the card and shows the title in bold.
 - **Event overlapping** If events overlap, the scheduler places them side by side without hiding any of them or causing other conflicts.
-- **Current time** A line across the time grid marks the current time, which stands in blue at its left end. A small blue dot on the line marks the current day.
+- **Current time** A line across the time grid marks the current time, which stands at its left end: in blue, and in the iOS theme in white on a blue label. A small blue dot on the line marks the current day.
 - **Hover feedback** Hovering over the time grid shows the time at the pointer, in 15-minute increments.
 - **Event interaction** Hovering over events highlights them.
 - **Event selection** Clicking an event selects and highlights it.

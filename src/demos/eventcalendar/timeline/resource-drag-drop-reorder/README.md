@@ -18,7 +18,7 @@ Use the `immutableData` option to ensure the original data remains unchanged whe
 - Define 22 resources, "Resource 1" to "Resource 22", and 4 groups with `children`, each entry with an `id` (1 to 26) and a `name`, in this order: Resource 1, 2, 3, 4, Group 1 (5, 6, 7), Resource 8, 9, Group 2 (10, 11, 12), Resource 13, 14, Group 3 (15, 16, 17), Resource 18, Group 4 (19, 20, 21), Resource 22.
 - Two resources have `reorder: false` on the resource object, with the names "Resource 2 (Reorder disabled)" and "Resource 4 (Reorder disabled)" — they get no drag handle and cannot be moved by the user. Groups and children without this property are all reorderable.
 - Add 43 events, "Event 1" to "Event 43", spread over the current month, each with `id`, `title`, `start`, `end`, the `id` of its `resource`, and a `color` name such as `'orange'`, `'cyan'` or `'pink'`. They last one to nine days.
-- Keep the calendar's instance: `.mobiscroll('getInst')`, called on the element after `.eventcalendar({ ... })`. `setOptions` in the steps below is its method.
+- Keep the calendar's instance: `.mobiscroll('getInst')`, called on the element after `.mobiscroll().eventcalendar({ ... })`. `setOptions` in the steps below is its method.
 - **Reorder mode**: keep the saved order (`resources`) and the pending order (`tempResources`) in variables.
 - In `onResourceOrderUpdate`, which fires each time a resource is dropped into a new position, put `args.resources`, the full resource array in the new order, into `tempResources`. To reject a drop, return `false` from the handler.
 - **Reorder resources**: call `setOptions({ view: { timeline: { type: 'month', resourceReorder: true } } })` of the calendar's instance, show the "Save" and "Cancel" buttons and hide the other one.

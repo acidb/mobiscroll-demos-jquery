@@ -19,7 +19,7 @@ The number of visible labels are determined by the available space and the ones 
 - Set `view: { calendar: { labels: true } }` to display a month grid with inline event labels in each day cell. When the labels don't fit the available cell height, an `X more` label appears automatically, and opens a popover with all the events of the day.
 - Give the container of the calendar a height, for example `height: 100%` when all of its parents have a height too. The calendar fills it, and shows as many labels as fit. Without a height, the weeks keep their minimum height: on a wide screen, a day then has room for two rows only.
 - The demo loads its events as JSON from `https://node.mobiscroll.com/trial/events/?vers=5`.
-- Load the events with `$.getJSON(url, callback)`, and call `inst.setEvents(events)` in the callback. Get `inst` with `.mobiscroll('getInst')`, called on the element after `.eventcalendar({ ... })`.
+- Load the events with `$.getJSON(url, callback)`, and call `inst.setEvents(events)` in the callback. Get `inst` with `.mobiscroll('getInst')`, called on the element after `.mobiscroll().eventcalendar({ ... })`.
 - In `onEventClick: function (args) { ... }`, call `mobiscroll.toast({ message: args.event.title })`.
 
 ## What this demo shows

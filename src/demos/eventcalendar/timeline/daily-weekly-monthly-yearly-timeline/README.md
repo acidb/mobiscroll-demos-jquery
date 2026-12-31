@@ -29,7 +29,7 @@ For certain views you can customize the visible days along with the scale of the
 - Define the rooms as resources with `id` (1 to 6), `name`, and `color`: Flatiron Room `#fdf500`, The Capital City `#ff0101`, Heroes Square `#01adff`, Gathering Field (the last one) `#8f1ed6`.
 - The fourth and the fifth room: Thunderdome `#239a21`, King’s Landing `#ff4600`.
 - The demo loads its events as JSON from `https://node.mobiscroll.com/trial/daily-weekly-events/`. Each event needs a `resource` id, `start`, `end`, and `title`. The dates are around the current day.
-- Create the calendar first, and get its instance with `.mobiscroll('getInst')`, called on the element after `.eventcalendar({ ... })`. Then call `$.getJSON(url, callback)`, and call `inst.setEvents(events)` in the callback.
+- Create the calendar first, and get its instance with `.mobiscroll('getInst')`, called on the element after `.mobiscroll().eventcalendar({ ... })`. Then call `$.getJSON(url, callback)`, and call `inst.setEvents(events)` in the callback.
 - Give every element around the calendar, up to the page, a height, for example `height: 100%`. The rows then stretch to fill it, or scroll inside the timeline when there are more than fit. Without a height, the calendar is as tall as its rows, and the page scrolls.
 - With these steps, the events can be hovered and selected, but not changed. If users should move, resize or create events, set `dragToMove: true`, `dragToResize: true`, `dragToCreate: true` and `clickToCreate: true` (a double click on an empty place creates an event).
 

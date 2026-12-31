@@ -24,7 +24,7 @@ Besides printing, PDF export is possible through the print dialog of the browser
 - The CSS: `.mds-full-height { height: 100%; }`. It works only when every element around the page component has a height, too. Otherwise the agenda is as tall as its events.
 - With the npm package, register the calendar and each component that the HTML uses once, otherwise `.eventcalendar()` is missing and the attributes do nothing: import `registerComponent` and the classes, and call `registerComponent(Eventcalendar)`, `registerComponent(Button)` and `registerComponent(Page)`.
 - The demo loads its events once, as JSON, from `https://node.mobiscroll.com/trial/events/?vers=5`. The answer is an array of events, which can be passed on as it is.
-- Create the calendar first, and get `inst` with `.mobiscroll('getInst')`, called on the element after `.eventcalendar({ ... })`. Then call `$.getJSON(url, callback)`, and call `inst.setEvents(events)` in the callback.
+- Create the calendar first, and get `inst` with `.mobiscroll('getInst')`, called on the element after `.mobiscroll().eventcalendar({ ... })`. Then call `$.getJSON(url, callback)`, and call `inst.setEvents(events)` in the callback.
 
 ## What this demo shows
 

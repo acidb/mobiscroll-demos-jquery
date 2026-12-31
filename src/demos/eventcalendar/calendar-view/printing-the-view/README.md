@@ -21,7 +21,7 @@ Besides printing, PDF export is possible through the print dialog of the browser
 - PDF export requires no extra configuration: users can choose "Save as PDF" in the print dialog of the browser.
 - With the npm package, register the calendar and each component that the HTML uses once, otherwise `.eventcalendar()` is missing and the attributes do nothing: import `registerComponent` and the classes, and call `registerComponent(Eventcalendar)`, `registerComponent(Button)`.
 - The demo loads its events once, as JSON, from `https://node.mobiscroll.com/trial/events/?vers=5`. The answer is an array of events, which can be passed on as it is.
-- Create the calendar first, and get `inst` with `.mobiscroll('getInst')`, called on the element after `.eventcalendar({ ... })`. Then call `$.getJSON(url, callback)`, and call `inst.setEvents(events)` in the callback.
+- Create the calendar first, and get `inst` with `.mobiscroll('getInst')`, called on the element after `.mobiscroll().eventcalendar({ ... })`. Then call `$.getJSON(url, callback)`, and call `inst.setEvents(events)` in the callback.
 - The calendar fills the height that it gets. The height decides how many labels fit into a day cell before the `X more` label appears. Give the element around the calendar a height, for example `height: 100%` on it and on every element around it up to the page.
 
 ## What this demo shows

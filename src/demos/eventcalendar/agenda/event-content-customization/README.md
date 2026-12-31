@@ -17,7 +17,7 @@ Pass a rendering function to the renderAgendaEventContent option. All original e
 
 - Use `view: { calendar: { type: 'week' }, agenda: { type: 'day' } }`.
 - The demo loads its events as JSON from `https://node.mobiscroll.com/trial/custom-events/`.
-- Load the events with `$.getJSON(url, callback)`, and call `inst.setEvents(events)` in the callback. Get `inst` with `.mobiscroll('getInst')`, called on the element after `.eventcalendar({ ... })`.
+- Load the events with `$.getJSON(url, callback)`, and call `inst.setEvents(events)` in the callback. Get `inst` with `.mobiscroll('getInst')`, called on the element after `.mobiscroll().eventcalendar({ ... })`.
 - The events have a custom `participant` field, an integer from 1 to 3. It is the key in a local lookup with the `name` and the `img` address of each participant: 1 is "Barry L." with the image `m1.png`, 2 is "Hortense T." with `f1.png`, and 3 is "Carl H." with `m2.png`, all under `https://img.mobiscroll.com/demos/`.
 - Use `renderAgendaEventContent` for content-only customization, a function that returns an HTML string — the calendar keeps the default rendering of the times, the all-day text and the color, while the function controls the inner content.
 - It receives a `data` object with `title`, `original` (the full event with the custom fields), and computed fields such as `isMultiDay` and `lastDay` (the word "End" on the day a timed event of several days ends, and empty on all other days and for all-day events). The demo uses `data.title` and `data.original.participant`.

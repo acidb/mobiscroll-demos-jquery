@@ -21,10 +21,10 @@ Use the `agenda` object inside the `view` option to configure the agenda. `type`
 
 - Create three Eventcalendar instances, each with a different `view`: `{ agenda: { type: 'day' } }`, `{ agenda: { type: 'week' } }`, and `{ agenda: { type: 'month' } }`.
 - Put the three instances into Mobiscroll's grid: `mbsc-grid`, in it `mbsc-row`, and in it three columns with the classes `mbsc-col-sm-12 mbsc-col-md-4`. In each column, a `mbsc-form-group` holds the title (`mbsc-form-group-title`) and the calendar below it.
-- The titles get the look of the theme inside an element with the `mbsc-page` attribute.
+- Put the grid inside an element with the `mbsc-page` attribute (`<div mbsc-page>`): it gives the titles the look of the theme.
 - For other ranges, add `size` to the `agenda` object to list several days, weeks or months, for example `view: { agenda: { type: 'day', size: 20 } }`, or use `type: 'year'`. The demo doesn't set them.
 - The demo loads its events as JSON from `https://node.mobiscroll.com/trial/events-new/?vers=5`.
-- Load the events with `$.getJSON(url, callback)`, and call `setEvents(events)` on each of the three instances in the callback. Get an instance with `.mobiscroll('getInst')`, called on the element after `.eventcalendar({ ... })`.
+- Load the events with `$.getJSON(url, callback)`, and call `setEvents(events)` on each of the three instances in the callback. Get an instance with `.mobiscroll('getInst')`, called on the element after `.mobiscroll().eventcalendar({ ... })`.
 
 ## What this demo shows
 

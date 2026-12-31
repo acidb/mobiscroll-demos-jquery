@@ -18,7 +18,7 @@ You can customize the look of the labels and show additional content besides the
 - CSS: the dot has `position: absolute; left: 0; top: 7px; width: 5px; height: 5px; border-radius: 50%;`, without it there is no dot. The title beside it has `margin-left: 8px`, and the title of a multi-day event `padding-left: 5px`.
 - A custom label doesn't cut its text: a long title runs over the next day. To cut it at the end of the day, give the title `overflow: hidden; text-overflow: ellipsis; white-space: nowrap;` (the demo doesn't).
 - The demo loads its events as JSON from `https://node.mobiscroll.com/trial/events/?vers=5`.
-- Load the events with `$.getJSON(url, callback)`, and call `inst.setEvents(events)` in the callback. Get `inst` with `.mobiscroll('getInst')`, called on the element after `.eventcalendar({ ... })`.
+- Load the events with `$.getJSON(url, callback)`, and call `inst.setEvents(events)` in the callback. Get `inst` with `.mobiscroll('getInst')`, called on the element after `.mobiscroll().eventcalendar({ ... })`.
 - In `onEventClick: function (args) { ... }`, call `mobiscroll.toast({ message: args.event.title })`.
 
 ## What this demo shows

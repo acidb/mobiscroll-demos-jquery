@@ -21,7 +21,7 @@ Pass a rendering function to the renderAgendaEvent option. All original event fi
 
 - Use `view: { agenda: { type: 'month' } }`.
 - The demo loads its events as JSON from `https://node.mobiscroll.com/trial/agenda-events/`.
-- Load the events with `$.getJSON(url, callback)`, and call `inst.setEvents(events)` in the callback. Get `inst` with `.mobiscroll('getInst')`, called on the element after `.eventcalendar({ ... })`.
+- Load the events with `$.getJSON(url, callback)`, and call `inst.setEvents(events)` in the callback. Get `inst` with `.mobiscroll('getInst')`, called on the element after `.mobiscroll().eventcalendar({ ... })`.
 - The events have two custom fields: `img` (the file name of the image) and `location` (string).
 - Use `renderAgendaEvent` for full event customization. The function returns the HTML string of the whole event.
 - The agenda handles the positioning of the event container. Rendering the times, the all-day text, the color and the title is up to your code.

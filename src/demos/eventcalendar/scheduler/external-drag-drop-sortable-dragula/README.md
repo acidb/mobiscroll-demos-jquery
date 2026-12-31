@@ -70,7 +70,7 @@ For details, and option lists see the `externalDrop` section in the documentatio
 
 - Use `view: { scheduler: { type: 'week' } }`. Enable `externalDrop: true`, `externalDrag: true`, `dragToMove: true`, `dragToCreate: true`.
 - Load the events as JSON from `https://node.mobiscroll.com/trial/drag-drop-events/`. Their dates are around the current day.
-- Create the calendar first, and get its instance with `.mobiscroll('getInst')`, called on the element after `.eventcalendar({ ... })`. Then call `$.getJSON(url, callback)`, and call `inst.setEvents(events)` in the callback.
+- Create the calendar first, and get its instance with `.mobiscroll('getInst')`, called on the element after `.mobiscroll().eventcalendar({ ... })`. Then call `$.getJSON(url, callback)`, and call `inst.setEvents(events)` in the callback.
 - Lay the page out with the grid classes: a `div` with `mbsc-grid mbsc-no-padding`, in it a `div` with `mbsc-row`, and in this one two columns: `mbsc-col-sm-9 mds-drag-drop-sort-calendar` for the calendar on the left, and `mbsc-col-sm-3 mds-drag-drop-sort-container-wrapper` for the lists. Above each list stands its title, a `div` with `mbsc-txt-muted mds-third-party-title`, the list is a `div` with `mds-drag-drop-sort-container`, and each item a `div` with `mds-drag-drop-sort-task` and its color as the background, with the title and the length ("4 hours") below each other.
 - The tasks, each with `title`, `color`, `start` and `end`, all on the current day. Mobiscroll list (`#cf4343`): Task 1 8:00–9:30, Task 2 8:00–10:00, Task 3 10:00–14:00, Task 4 12:00–18:00. SortableJS list (`#e49516`): Task 5 8:00–9:30, Task 6 12:00–15:00, Task 7 8:30–11:00, Task 8 16:00–17:00. Dragula list (`#1ca11a`): Task 9 8:00–9:30, Task 10 12:00–15:00, Task 11 8:30–11:00, Task 12 16:00–17:00. The times give the length of the event; the drop decides when it starts.
 - **Mobiscroll list**: make an item draggable with the `mbsc-draggable` attribute and `data-drag-data` on its element: the event object as a JSON string, with an `id` and with the times as texts, such as `"start": "08:00"`.
@@ -102,7 +102,7 @@ For details, and option lists see the `externalDrop` section in the documentatio
 - **Feedback on external list drop** After an event is unscheduled from the scheduler and dropped on an external list, a toast appears at the bottom center of the page showing the event title and the `unscheduled` message.
 - **Timed events** Events are displayed as colored cards with the event title, and the exact start and end time below it. The iOS theme adds a colored stripe on the left side of the card and shows the title in bold.
 - **Event overlapping** If events overlap, the scheduler places them side by side without hiding any of them or causing other conflicts.
-- **Current time** A line across the time grid marks the current time, which stands in blue at its left end. A small blue dot on the line marks the current day.
+- **Current time** A line across the time grid marks the current time, which stands at its left end: in blue, and in the iOS theme in white on a blue label. A small blue dot on the line marks the current day.
 - **Hover feedback** Hovering over the time grid shows the time at the pointer, in 15-minute increments.
 - **Event interaction** Hovering over events highlights them.
 - **Event selection** Clicking an event selects and highlights it.
