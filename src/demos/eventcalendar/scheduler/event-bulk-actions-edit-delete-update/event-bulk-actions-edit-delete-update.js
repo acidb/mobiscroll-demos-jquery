@@ -267,7 +267,7 @@ export default {
   `,
   // eslint-disable-next-line es5/no-template-literals
   css: `
-.md-bulk-operations {
+.md-bulk-operations-border {
     border-left: 1px solid #ccc;
 }
 

@@ -107,7 +107,7 @@ export default {
 }
 
 .mds-header-filter-name {
-  margin-left: 10px;
+  margin-inline-start: 10px;
 }
 
 .mds-header-filter .mbsc-segmented {

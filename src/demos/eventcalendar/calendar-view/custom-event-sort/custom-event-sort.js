@@ -16,6 +16,7 @@ export default {
         .eventcalendar({
           // context,
           // drag,
+          height: 270,
           view: {
             calendar: {
               type: 'week',

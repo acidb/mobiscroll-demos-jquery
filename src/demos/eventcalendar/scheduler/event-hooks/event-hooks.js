@@ -161,11 +161,11 @@ export default {
   },
   // eslint-disable-next-line es5/no-template-literals
   markup: `
-<div mbsc-draggable data-drag-data='{"title": "External drag 1", "color": "#ffdab8"}' class="event-hooks-draggable" style="background: #ffdab8;">
+<div mbsc-draggable data-drag-data='{"title": "External drag 1", "start": "08:00", "end": "09:00", "color": "#ffdab8"}' class="event-hooks-draggable" style="background: #ffdab8;">
     <div class="draggable-title">External drag 1</div>
     <div class="draggable-text">Drag me to calendar</div>
 </div>
-<div mbsc-draggable data-drag-data='{"title": "External drag 2", "color": "#ddfcf7"}' class="event-hooks-draggable" style="background: #ddfcf7;">
+<div mbsc-draggable data-drag-data='{"title": "External drag 2", "start": "08:00", "end": "09:00", "color": "#ddfcf7"}' class="event-hooks-draggable" style="background: #ddfcf7;">
     <div class="draggable-title">External drag 2</div>
     <div class="draggable-text">Drag me to calendar</div>
 </div>

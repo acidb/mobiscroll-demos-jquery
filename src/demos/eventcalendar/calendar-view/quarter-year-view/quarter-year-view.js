@@ -17,6 +17,7 @@ export default {
             calendar: { type: 'month', size: 3, labels: true },
           },
           height: 'auto',
+          refDate: '1970-01-01',
           dragToCreate: true,
           dragToMove: true,
           dragToResize: true,

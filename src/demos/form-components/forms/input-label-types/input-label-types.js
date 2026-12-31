@@ -19,11 +19,11 @@ export default {
                     Name
                     <input mbsc-input data-label-style="stacked" data-input-style="underline" type="text" data-start-icon="user4" placeholder="Input with label" />
                 </label>
-                <label class="mbsc-err">
+                <label>
                     Email
                     <input mbsc-input data-label-style="stacked" data-input-style="underline" type="text" data-start-icon="material-email" placeholder="With error styling" data-error="true" />
                 </label>
-                <label class="mbsc-err">
+                <label>
                     Password
                     <input mbsc-input data-label-style="stacked" data-input-style="underline" type="password" data-password-toggle="true" placeholder="With icons and error message" data-start-icon="lock2" data-error="true" data-error-message="An error occurred" />
                 </label>
@@ -32,7 +32,7 @@ export default {
                 </label>
                 <label>
                     About me
-                    <textarea mbsc-textarea data-label-style="stacked" data-input-style="underline" data-start-icon="bubble" data-start-icon-align="left" placeholder="Textarea with left icon"></textarea>
+                    <textarea mbsc-textarea data-label-style="stacked" data-input-style="underline" data-start-icon="bubble" placeholder="Textarea with left icon"></textarea>
                 </label>
                 <label>
                     <select mbsc-dropdown data-label-style="stacked" data-input-style="underline" data-start-icon="plus" data-end-icon="close">
@@ -56,11 +56,11 @@ export default {
                     Name
                     <input mbsc-input data-label-style="inline" data-input-style="underline" type="text" data-start-icon="user4" placeholder="Input with label" />
                 </label>
-                <label class="mbsc-err">
+                <label>
                     Email
                     <input mbsc-input data-label-style="inline" data-input-style="underline" type="text" data-start-icon="material-email" placeholder="With error styling" data-error="true" />
                 </label>
-                <label class="mbsc-err">
+                <label>
                     Password
                     <input mbsc-input data-label-style="inline" data-input-style="underline" type="password" data-password-toggle="true" placeholder="With icons and error message" data-start-icon="lock2" data-error="true" data-error-message="An error occurred" />
                 </label>
@@ -69,7 +69,7 @@ export default {
                 </label>
                 <label>
                     About me
-                    <textarea mbsc-textarea data-label-style="inline" data-input-style="underline" data-start-icon="bubble" data-start-icon-align="left" placeholder="Textarea with left icon"></textarea>
+                    <textarea mbsc-textarea data-label-style="inline" data-input-style="underline" data-start-icon="bubble" placeholder="Textarea with left icon"></textarea>
                 </label>
                 <label>
                     <select mbsc-dropdown data-label-style="inline" data-input-style="underline" data-start-icon="plus" data-end-icon="close">
@@ -93,11 +93,11 @@ export default {
                     Name
                     <input mbsc-input data-label-style="floating" data-input-style="underline" type="text" data-start-icon="user4" placeholder="Input with label" />
                 </label>
-                <label class="mbsc-err">
+                <label>
                     Email
                     <input mbsc-input data-label-style="floating" data-input-style="underline" type="text" data-start-icon="material-email" placeholder="With error styling" data-error="true" />
                 </label>
-                <label class="mbsc-err">
+                <label>
                     Password
                     <input mbsc-input data-label-style="floating" data-input-style="underline" type="password" data-password-toggle="true" placeholder="With icons and error message" data-start-icon="lock2" data-error="true" data-error-message="An error occurred" />
                 </label>
@@ -106,7 +106,7 @@ export default {
                 </label>
                 <label>
                     About me
-                    <textarea mbsc-textarea data-label-style="floating" data-input-style="underline" data-start-icon="bubble" data-start-icon-align="left" placeholder="Textarea with left icon"></textarea>
+                    <textarea mbsc-textarea data-label-style="floating" data-input-style="underline" data-start-icon="bubble" placeholder="Textarea with left icon"></textarea>
                 </label>
                 <label>
                     <select mbsc-dropdown data-label-style="floating" data-input-style="underline" data-start-icon="plus" data-end-icon="close">
@@ -132,11 +132,11 @@ export default {
                     Name
                     <input mbsc-input data-label-style="stacked" data-input-style="box" type="text" data-start-icon="user4" placeholder="Input with label" />
                 </label>
-                <label class="mbsc-err">
+                <label>
                     Email
                     <input mbsc-input data-label-style="stacked" data-input-style="box" type="text" data-start-icon="material-email" placeholder="With error styling" data-error="true" />
                 </label>
-                <label class="mbsc-err">
+                <label>
                     Password
                     <input mbsc-input data-label-style="stacked" data-input-style="box" type="password" data-password-toggle="true" placeholder="With icons and error message" data-start-icon="lock2" data-error="true" data-error-message="An error occurred" />
                 </label>
@@ -145,7 +145,7 @@ export default {
                 </label>
                 <label>
                     About me
-                    <textarea mbsc-textarea data-label-style="stacked" data-input-style="box" data-start-icon="bubble" data-start-icon-align="left" placeholder="Textarea with left icon"></textarea>
+                    <textarea mbsc-textarea data-label-style="stacked" data-input-style="box" data-start-icon="bubble" placeholder="Textarea with left icon"></textarea>
                 </label>
                 <label>
                     <select mbsc-dropdown data-label-style="stacked" data-input-style="box" data-start-icon="plus" data-end-icon="close">
@@ -164,16 +164,16 @@ export default {
         </div>
         <div class="mbsc-col-sm-12 mbsc-col-md-8 mbsc-col-xl-4">
             <div class="mbsc-form-group">
-                <div class="mbsc-form-group-title">box inputs with inline labels</div>
+                <div class="mbsc-form-group-title">Box inputs with inline labels</div>
                 <label>
                     Name
                     <input mbsc-input data-label-style="inline" data-input-style="box" type="text" data-start-icon="user4" placeholder="Input with label" />
                 </label>
-                <label class="mbsc-err">
+                <label>
                     Email
                     <input mbsc-input data-label-style="inline" data-input-style="box" type="text" data-start-icon="material-email" placeholder="With error styling" data-error="true" />
                 </label>
-                <label class="mbsc-err">
+                <label>
                     Password
                     <input mbsc-input data-label-style="inline" data-input-style="box" type="password" data-password-toggle="true" placeholder="With icons and error message" data-start-icon="lock2" data-error="true" data-error-message="An error occurred" />
                 </label>
@@ -182,7 +182,7 @@ export default {
                 </label>
                 <label>
                     About me
-                    <textarea mbsc-textarea data-label-style="inline" data-input-style="box" data-start-icon="bubble" data-start-icon-align="left" placeholder="Textarea with left icon"></textarea>
+                    <textarea mbsc-textarea data-label-style="inline" data-input-style="box" data-start-icon="bubble" placeholder="Textarea with left icon"></textarea>
                 </label>
                 <label>
                     <select mbsc-dropdown data-label-style="inline" data-input-style="box" data-start-icon="plus" data-end-icon="close">
@@ -201,16 +201,16 @@ export default {
         </div>
         <div class="mbsc-col-sm-12 mbsc-col-md-8 mbsc-col-xl-4">
             <div class="mbsc-form-group">
-                <div class="mbsc-form-group-title">box inputs with floating labels</div>
+                <div class="mbsc-form-group-title">Box inputs with floating labels</div>
                 <label>
                     Name
                     <input mbsc-input data-label-style="floating" data-input-style="box" type="text" data-start-icon="user4" placeholder="Input with label" />
                 </label>
-                <label class="mbsc-err">
+                <label>
                     Email
                     <input mbsc-input data-label-style="floating" data-input-style="box" type="text" data-start-icon="material-email" placeholder="With error styling" data-error="true" />
                 </label>
-                <label class="mbsc-err">
+                <label>
                     Password
                     <input mbsc-input data-label-style="floating" data-input-style="box" type="password" data-password-toggle="true" placeholder="With icons and error message" data-start-icon="lock2" data-error="true" data-error-message="An error occurred" />
                 </label>
@@ -219,7 +219,7 @@ export default {
                 </label>
                 <label>
                     About me
-                    <textarea mbsc-textarea data-label-style="floating" data-input-style="box" data-start-icon="bubble" data-start-icon-align="left" placeholder="Textarea with left icon"></textarea>
+                    <textarea mbsc-textarea data-label-style="floating" data-input-style="box" data-start-icon="bubble" placeholder="Textarea with left icon"></textarea>
                 </label>
                 <label>
                     <select mbsc-dropdown data-label-style="floating" data-input-style="box" data-start-icon="plus" data-end-icon="close">
@@ -245,11 +245,11 @@ export default {
                     Name
                     <input mbsc-input data-label-style="stacked" data-input-style="outline" type="text" data-start-icon="user4" placeholder="Input with label" />
                 </label>
-                <label class="mbsc-err">
+                <label>
                     Email
                     <input mbsc-input data-label-style="stacked" data-input-style="outline" type="text" data-start-icon="material-email" placeholder="With error styling" data-error="true" />
                 </label>
-                <label class="mbsc-err">
+                <label>
                     Password
                     <input mbsc-input data-label-style="stacked" data-input-style="outline" type="password" data-password-toggle="true" placeholder="With icons and error message" data-start-icon="lock2" data-error="true" data-error-message="An error occurred" />
                 </label>
@@ -258,7 +258,7 @@ export default {
                 </label>
                 <label>
                     About me
-                    <textarea mbsc-textarea data-label-style="stacked" data-input-style="outline" data-start-icon="bubble" data-start-icon-align="left" placeholder="Textarea with left icon"></textarea>
+                    <textarea mbsc-textarea data-label-style="stacked" data-input-style="outline" data-start-icon="bubble" placeholder="Textarea with left icon"></textarea>
                 </label>
                 <label>
                     <select mbsc-dropdown data-label-style="stacked" data-input-style="outline" data-start-icon="plus" data-end-icon="close">
@@ -282,11 +282,11 @@ export default {
                     Name
                     <input mbsc-input data-label-style="inline" data-input-style="outline" type="text" data-start-icon="user4" placeholder="Input with label" />
                 </label>
-                <label class="mbsc-err">
+                <label>
                     Email
                     <input mbsc-input data-label-style="inline" data-input-style="outline" type="text" data-start-icon="material-email" placeholder="With error styling" data-error="true" />
                 </label>
-                <label class="mbsc-err">
+                <label>
                     Password
                     <input mbsc-input data-label-style="inline" data-input-style="outline" type="password" data-password-toggle="true" placeholder="With icons and error message" data-start-icon="lock2" data-error="true" data-error-message="An error occurred" />
                 </label>
@@ -295,7 +295,7 @@ export default {
                 </label>
                 <label>
                     About me
-                    <textarea mbsc-textarea data-label-style="inline" data-input-style="outline" data-start-icon="bubble" data-start-icon-align="left" placeholder="Textarea with left icon"></textarea>
+                    <textarea mbsc-textarea data-label-style="inline" data-input-style="outline" data-start-icon="bubble" placeholder="Textarea with left icon"></textarea>
                 </label>
                 <label>
                     <select mbsc-dropdown data-label-style="inline" data-input-style="outline" data-start-icon="plus" data-end-icon="close">
@@ -319,11 +319,11 @@ export default {
                     Name
                     <input mbsc-input data-label-style="floating" data-input-style="outline" type="text" data-start-icon="user4" placeholder="Input with label" />
                 </label>
-                <label class="mbsc-err">
+                <label>
                     Email
                     <input mbsc-input data-label-style="floating" data-input-style="outline" type="text" data-start-icon="material-email" placeholder="With error styling" data-error="true" />
                 </label>
-                <label class="mbsc-err">
+                <label>
                     Password
                     <input mbsc-input data-label-style="floating" data-input-style="outline" type="password" data-password-toggle="true" placeholder="With icons and error message" data-start-icon="lock2" data-error="true" data-error-message="An error occurred" />
                 </label>
@@ -332,7 +332,7 @@ export default {
                 </label>
                 <label>
                     About me
-                    <textarea mbsc-textarea data-label-style="floating" data-input-style="outline" data-start-icon="bubble" data-start-icon-align="left" placeholder="Textarea with left icon"></textarea>
+                    <textarea mbsc-textarea data-label-style="floating" data-input-style="outline" data-start-icon="bubble" placeholder="Textarea with left icon"></textarea>
                 </label>
                 <label>
                     <select mbsc-dropdown data-label-style="floating" data-input-style="outline" data-start-icon="plus" data-end-icon="close">
