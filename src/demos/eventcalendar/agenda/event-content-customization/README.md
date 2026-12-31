@@ -15,9 +15,16 @@ Pass a rendering function to the renderAgendaEventContent option. All original e
 
 ## Implementation instructions
 
-- Use `view: { calendar: { type: 'week' }, agenda: { type: 'day' } }`. Load events from `https://node.mobiscroll.com/trial/custom-events/` as JSON using `getJson(url, callback)`. Angular: use `HttpClient.get()`. In JavaScript and jQuery, call `inst.setEvents(events)` in the callback. Events have a custom `participant` field (integer key) referencing a local participants lookup.
-- Use `renderAgendaEventContent` (Angular: `agendaEventContentTemplate`, Vue: `agendaEventContent` slot) for content-only customization — the calendar keeps default `start`/`end`, `allDay`, and `color` rendering while the template controls the inner content. The template receives a `data` object with `title`, `original` (the full event with custom fields), `isMultiDay`, and `lastDay`.
-- Render the participant's avatar image and name from the lookup map, plus an "Add participant" Button. On button click, show a Toast with the event title.
+- Use `view: { calendar: { type: 'week' }, agenda: { type: 'day' } }`.
+- The demo loads its events as JSON from `https://node.mobiscroll.com/trial/custom-events/`.
+- Load the events with `$.getJSON(url, callback)`, and call `inst.setEvents(events)` in the callback. Get `inst` with `.mobiscroll('getInst')`, called on the element after `.eventcalendar({ ... })`.
+- The events have a custom `participant` field, an integer from 1 to 3. It is the key in a local lookup with the `name` and the `img` address of each participant: 1 is "Barry L." with the image `m1.png`, 2 is "Hortense T." with `f1.png`, and 3 is "Carl H." with `m2.png`, all under `https://img.mobiscroll.com/demos/`.
+- Use `renderAgendaEventContent` for content-only customization, a function that returns an HTML string — the calendar keeps the default rendering of the times, the all-day text and the color, while the function controls the inner content.
+- It receives a `data` object with `title`, `original` (the full event with the custom fields), and computed fields such as `isMultiDay` and `lastDay` (the word "End" on the day a timed event of several days ends, and empty on all other days and for all-day events). The demo uses `data.title` and `data.original.participant`.
+- Render the title, and below it a row (classes `mbsc-flex mbsc-align-items-center`) with the avatar image, the name in an element with the class `mbsc-flex-1-1`, and an "Add participant" button.
+- The button is `<button mbsc-button class="my-event-btn" data-color="secondary">Add participant</button>`. Its click arrives in `onEventClick: function (args) { ... }`: when `args.domEvent.target.closest('.my-event-btn')` finds the button, call `mobiscroll.toast({ message: args.event.title + ' clicked' })`.
+- Set `actionableEvents: false`, because the events contain a button of their own: they then have no hover state and no pointer cursor.
+- CSS: the row has `padding: 8px 0; font-size: 13px;`, and the avatar `width: 30px; height: 30px; margin-right: 10px;`. The button has `.my-event-btn.mbsc-button { line-height: 20px; }`: in the iOS theme, the button's own styles win over `.my-event-btn` alone, and the button is then so high that it covers the end time. In the iOS and Material themes (`.my-event-btn.mbsc-ios, .my-event-btn.mbsc-material`), it also has `position: absolute; right: 8px; bottom: 8px; margin: 0;`, which puts it below the times.
 
 ## What this demo shows
 
@@ -29,7 +36,8 @@ Pass a rendering function to the renderAgendaEventContent option. All original e
 - **Event markers** Days with events show a small dot marker inside the day cell.
 - **Agenda list** The area below the calendar lists events for the selected day.
 - **Date selection** Selecting a day in the week calendar updates the agenda to show events for that date.
-- **Custom event content** Each agenda event displays a colored strip, the event title, and stacked start and end times. A participant avatar and name appear below the title, and an Add participant button appears below the times.
+- **Custom event content** Each agenda event displays a colored strip, the event title, and stacked start and end times (all-day events show `All-day`). A participant avatar and name appear below the title, and a gray "Add participant" button appears below the times.
+- **Button** Clicking "Add participant" shows a toast at the bottom center of the page with the event title, such as "Product team mtg. clicked".
 - **Event selection** Clicking an event selects and highlights it.
 
 ## Best for
