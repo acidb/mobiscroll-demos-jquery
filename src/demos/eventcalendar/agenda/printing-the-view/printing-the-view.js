@@ -39,7 +39,7 @@ export default {
 <div mbsc-page class="mds-full-height">
   <div class="mds-full-height mbsc-flex-col">
     <div class="mbsc-flex-none">
-      <button id="demo-print-button" mbsc-button (click)="print()" data-start-icon="print">Print agenda</button>
+      <button id="demo-print-button" mbsc-button data-start-icon="print">Print agenda</button>
     </div>
     <div id="demo-print" class="mbsc-flex-1-1"></div>
   </div>

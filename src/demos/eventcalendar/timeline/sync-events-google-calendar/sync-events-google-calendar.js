@@ -42,6 +42,15 @@ export default {
         }
       }
 
+      function toggleEditing(isEditable) {
+        inst.setOptions({
+          clickToCreate: isEditable,
+          dragToCreate: isEditable,
+          dragToMove: isEditable,
+          dragToResize: isEditable,
+        });
+      }
+
       function loadEvents(checked, calendarId) {
         if (checked) {
           var newResource = calendarData[calendarId];
@@ -89,11 +98,13 @@ export default {
       }
 
       function onError(resp) {
+        var error = resp && (resp.error || (resp.result && resp.result.error && resp.result.error.message));
+
         mobiscroll.toast({
           //<hidden>
           // theme,//</hidden>
           // context,
-          message: resp.error ? resp.error : resp.result.error.message,
+          message: typeof resp === 'string' ? resp : error || 'An error occurred',
         });
       }
 
@@ -167,6 +178,8 @@ export default {
       function onSignedOut() {
         toggleContainers(false);
         popup.close();
+        $editButton.mobiscroll('getInst').checked = false;
+        toggleEditing(false);
         calendarIds = [];
         calendarData = {};
         events = [];
@@ -191,6 +204,7 @@ export default {
           dragToCreate: false,
           dragToMove: false,
           dragToResize: false,
+          dragBetweenResources: false,
           renderHeader: function () {
             return (
               '<div mbsc-calendar-nav class="md-sync-events-google-nav"></div>' +
@@ -264,7 +278,7 @@ export default {
                       //<hidden>
                       // theme,//</hidden>
                       // context,
-                      message: 'Event created on "' + calendarData[calendarId].name + '" calendar',
+                      message: 'Event created in "' + calendarData[calendarId].name + '" calendar',
                     });
                   })
                   .catch(function (error) {
@@ -376,13 +390,7 @@ export default {
 
       // Edit click
       $editButton.on('change', function (ev) {
-        var isEditable = ev.target.checked;
-        inst.setOptions({
-          clickToCreate: isEditable,
-          dragToCreate: isEditable,
-          dragToMove: isEditable,
-          dragToResize: isEditable,
-        });
+        toggleEditing(ev.target.checked);
       });
 
       $popup.on('click', '#google-cal-sign-out', function () {
@@ -414,7 +422,7 @@ export default {
     </div>
 
     <div class="mbsc-form-group-inset md-sync-events-google-inset">
-        <div class="mbsc-form-group-title">My calendars</div>
+        <div class="mbsc-form-group-title">My Calendars</div>
         <div id="google-cal-list"></div>
     </div>
     <div class="mbsc-form-group-inset">

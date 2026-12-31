@@ -43,6 +43,15 @@ export default {
         }
       }
 
+      function toggleEditing(isEditable) {
+        inst.setOptions({
+          clickToCreate: isEditable,
+          dragToCreate: isEditable,
+          dragToMove: isEditable,
+          dragToResize: isEditable,
+        });
+      }
+
       function loadEvents(checked, calendarId) {
         var oldEvents = events;
         if (checked) {
@@ -80,57 +89,69 @@ export default {
         });
       }
 
+      function restoreEvent(oldEvent) {
+        events = events.map(function (ev) {
+          return ev.id === oldEvent.id ? oldEvent : ev;
+        });
+        inst.setEvents(events);
+      }
+
       function onSignedIn() {
         toggleContainers(true);
-        outlookCalendarSync.getCalendars().then(function (calendars) {
-          var calList = '<div class="mbsc-form-group-title">My Calendars</div>';
+        outlookCalendarSync
+          .getCalendars()
+          .then(function (calendars) {
+            var calList = '<div class="mbsc-form-group-title">My Calendars</div>';
 
-          calendars.sort(function (c) {
-            return c.isDefaultCalendar ? -1 : 1;
-          });
-
-          primaryCalendarId = calendars[0].id;
-          calendarIds.push(primaryCalendarId);
-
-          for (var i = 0; i < calendars.length; ++i) {
-            var c = calendars[i];
-            calList +=
-              '<label>' +
-              '<input mbsc-switch id="' +
-              i +
-              '" value="' +
-              c.id +
-              '" data-label="' +
-              c.name +
-              '" type="checkbox" class="outlook-calendar-switch"' +
-              (i == 0 ? 'checked' : '') +
-              '/>' +
-              '</label>';
-
-            calendarData[c.id] = { name: c.name, color: c.hexColor };
-          }
-
-          $calendarList.append(calList);
-          mobiscroll.enhance($calendarList[0]);
-
-          loadingEvents(true);
-
-          outlookCalendarSync
-            .getEvents([calendars[0].id], startDate, endDate)
-            .then(function (resp) {
-              loadingEvents(false);
-              events = resp;
-              inst.setEvents(events);
-            })
-            .catch(function (error) {
-              loadingEvents(false);
-              onError(error);
+            calendars.sort(function (c) {
+              return c.isDefaultCalendar ? -1 : 1;
             });
-        });
+
+            primaryCalendarId = calendars[0].id;
+            calendarIds.push(primaryCalendarId);
+
+            for (var i = 0; i < calendars.length; ++i) {
+              var c = calendars[i];
+              calList +=
+                '<label>' +
+                '<input mbsc-switch id="' +
+                i +
+                '" value="' +
+                c.id +
+                '" data-label="' +
+                c.name +
+                '" type="checkbox" class="outlook-calendar-switch"' +
+                (i == 0 ? 'checked' : '') +
+                '/>' +
+                '</label>';
+
+              calendarData[c.id] = { name: c.name, color: c.hexColor };
+            }
+
+            $calendarList.append(calList);
+            mobiscroll.enhance($calendarList[0]);
+
+            loadingEvents(true);
+
+            outlookCalendarSync
+              .getEvents([calendars[0].id], startDate, endDate)
+              .then(function (resp) {
+                loadingEvents(false);
+                events = resp;
+                inst.setEvents(events);
+              })
+              .catch(function (error) {
+                loadingEvents(false);
+                onError(error);
+              });
+          })
+          .catch(onError);
       }
 
       function onSignedOut() {
         toggleContainers(false);
+        $editButton.mobiscroll('getInst').checked = false;
+        toggleEditing(false);
         calendarIds = [];
         calendarData = {};
         events = [];
@@ -255,11 +276,11 @@ export default {
                         });
                       })
                       .catch(function (error) {
-                        inst.updateEvent(args.oldEvent);
+                        restoreEvent(args.oldEvent);
                         onError(error);
                       });
                   } else {
-                    inst.updateEvent(args.oldEvent);
+                    restoreEvent(args.oldEvent);
                   }
                 });
             }
@@ -313,13 +334,7 @@ export default {
 
       // Edit click
       $editButton.on('change', function (ev) {
-        var isEditable = ev.target.checked;
-        inst.setOptions({
-          clickToCreate: isEditable,
-          dragToCreate: isEditable,
-          dragToMove: isEditable,
-          dragToResize: isEditable,
-        });
+        toggleEditing(ev.target.checked);
       });
 
       // Sign out
@@ -370,6 +385,7 @@ export default {
   // eslint-disable-next-line es5/no-template-literals
   css: `
 .md-sync-events-outlook-cont.mbsc-page {
+    position: relative;
     display: flex;
     height: 600px;
 }

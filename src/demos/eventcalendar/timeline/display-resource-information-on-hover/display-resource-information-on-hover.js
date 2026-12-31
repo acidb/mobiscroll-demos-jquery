@@ -78,7 +78,7 @@ export default {
       var calendar = $('#demo-display-resource-information-on-hover')
         .mobiscroll()
         .eventcalendar({
-          // drag
+          // drag,
           view: {
             timeline: {
               type: 'day',

@@ -63,6 +63,7 @@ export default {
       }
 
       function onError(resp) {
+        isLoading(false);
         mobiscroll.toast({
           //<hidden>
           // theme,//</hidden>
@@ -80,7 +81,7 @@ export default {
             var calList = '';
 
             calendars.sort(function (c) {
-              return c.primary ? -1 : 1;
+              return c.isDefaultCalendar ? -1 : 1;
             });
 
             calendars.forEach(function (c) {

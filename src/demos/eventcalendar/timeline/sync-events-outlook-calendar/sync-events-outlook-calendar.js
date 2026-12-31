@@ -42,6 +42,15 @@ export default {
         }
       }
 
+      function toggleEditing(isEditable) {
+        inst.setOptions({
+          clickToCreate: isEditable,
+          dragToCreate: isEditable,
+          dragToMove: isEditable,
+          dragToResize: isEditable,
+        });
+      }
+
       function loadEvents(checked, calendarId) {
         if (checked) {
           loadingEvents(true);
@@ -87,6 +96,13 @@ export default {
         } else {
           $calendar.removeClass('md-loading-events');
         }
+      }
+
+      function restoreEvent(oldEvent) {
+        events = events.map(function (ev) {
+          return ev.id === oldEvent.id ? oldEvent : ev;
+        });
+        inst.setEvents(events);
       }
 
       function onSignedIn() {
@@ -161,6 +177,8 @@ export default {
       function onSignedOut() {
         toggleContainers(false);
         popup.close();
+        $editButton.mobiscroll('getInst').checked = false;
+        toggleEditing(false);
         calendarIds = [];
         calendarData = [];
         events = [];
@@ -194,6 +212,7 @@ export default {
           dragToCreate: false,
           dragToMove: false,
           dragToResize: false,
+          dragBetweenResources: false,
           onPageLoading: function (args) {
             startDate = args.viewStart;
             endDate = args.viewEnd;
@@ -241,7 +260,7 @@ export default {
                       //<hidden>
                       // theme,//</hidden>
                       // context,
-                      message: 'Event created on "' + calendarData[calendarId].name + '" calendar',
+                      message: 'Event created in "' + calendarData[calendarId].name + '" calendar',
                     });
                   })
                   .catch(function (error) {
@@ -256,7 +275,7 @@ export default {
               mobiscroll
                 .confirm({
                   title: 'Are you sure you want to update this event?',
-                  message: 'This action will affect your outlook Calendar event.',
+                  message: 'This action will affect your Outlook Calendar event.',
                   okText: 'Update',
                 })
                 .then(function (result) {
@@ -273,15 +292,16 @@ export default {
                           message: 'Event updated on "' + calendarData[calendarId].name + '" calendar',
                         });
                       })
-                      .catch(function () {
-                        inst.updateEvent(args.oldEvent);
+                      .catch(function (error) {
+                        restoreEvent(args.oldEvent);
+                        onError(error);
                       });
                   } else {
-                    inst.updateEvent(args.oldEvent);
+                    restoreEvent(args.oldEvent);
                   }
                 })
                 .catch(function () {
-                  inst.updateEvent(args.oldEvent);
+                  restoreEvent(args.oldEvent);
                 });
             }
           },
@@ -290,7 +310,7 @@ export default {
               mobiscroll
                 .confirm({
                   title: 'Are you sure you want to delete this event?',
-                  message: 'This action will remove the event from your outlook Calendar as well.',
+                  message: 'This action will remove the event from your Outlook Calendar as well.',
                   okText: 'Delete',
                 })
                 .then(function (result) {
@@ -386,15 +406,7 @@ export default {
 
       // Edit click
       $editButton.on('change', function (ev) {
-        setTimeout(function () {
-          var isEditable = $(ev.target).mobiscroll('getInst').checked;
-          inst.setOptions({
-            clickToCreate: isEditable,
-            dragToCreate: isEditable,
-            dragToMove: isEditable,
-            dragToResize: isEditable,
-          });
-        });
+        toggleEditing(ev.target.checked);
       });
 
       $popup.on('click', '#outlook-cal-sign-out', function () {
@@ -426,7 +438,7 @@ export default {
     </div>
 
     <div class="mbsc-form-group-inset md-sync-events-outlook-inset">
-        <div class="mbsc-form-group-title">My calendars</div>
+        <div class="mbsc-form-group-title">My Calendars</div>
         <div id="outlook-cal-list"></div>
     </div>
     <div class="mbsc-form-group-inset">
