@@ -10,6 +10,8 @@ export default {
     });
 
     $(function () {
+      var lastRequest = 0;
+
       $('#demo-on-demand-api')
         .mobiscroll()
         .eventcalendar({
@@ -18,10 +20,16 @@ export default {
             agenda: { type: 'month' },
           },
           onPageLoading: function (event, inst) {
+            var request = ++lastRequest;
             var year = event.firstDay.getFullYear();
             var month = event.firstDay.getMonth();
 
             $.getJSON('https://node.mobiscroll.com/trial/monthlyevents/?year=' + year + '&month=' + month + '&vers=5', function (events) {
+              // Skip outdated answers: only the last request counts
+              if (request !== lastRequest) {
+                return;
+              }
+
               inst.setEvents(events);
               mobiscroll.toast({
                 //<hidden>

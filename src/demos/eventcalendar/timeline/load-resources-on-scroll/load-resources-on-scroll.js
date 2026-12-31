@@ -37,6 +37,7 @@ export default {
         { id: 24, name: 'Resource 24' },
         { id: 25, name: 'Resource 25' },
       ];
+      var lastRequest = 0;
 
       $('#demo-load-resources-on-scroll')
         .mobiscroll()
@@ -50,6 +51,7 @@ export default {
           resources: resources,
           selectedDate: '2021-01-05',
           onVirtualLoading: function (args, inst) {
+            var request = ++lastRequest;
             var start = mobiscroll.formatDate('YYYY-MM-DD', args.viewStart);
             var end = mobiscroll.formatDate('YYYY-MM-DD', args.viewEnd);
             var isEndLoaded = resources[resources.length - 1].id > args.resourceEnd;
@@ -76,6 +78,11 @@ export default {
                 '&load=' +
                 (!isEndLoaded ? args.resourceEnd : 0),
               function (newData) {
+                // Skip outdated answers: only the last request counts
+                if (request !== lastRequest) {
+                  return;
+                }
+
                 if (newData.resources) {
                   resources = resources.concat(newData.resources);
                   inst.setOptions({

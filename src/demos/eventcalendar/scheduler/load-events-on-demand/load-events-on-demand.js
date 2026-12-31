@@ -10,6 +10,8 @@ export default {
     });
 
     $(function () {
+      var lastRequest = 0;
+
       $('#demo')
         .mobiscroll()
         .eventcalendar({
@@ -19,11 +21,17 @@ export default {
             scheduler: { type: 'day' },
           },
           onPageLoading: function (event, inst) {
+            var request = ++lastRequest;
             var year = event.firstDay.getFullYear();
             var month = event.firstDay.getMonth();
             var day = event.firstDay.getDate();
 
             $.getJSON('https://node.mobiscroll.com/trial/weeklyevents/?year=' + year + '&month=' + month + '&day=' + day, function (data) {
+              // Skip outdated answers: only the last request counts
+              if (request !== lastRequest) {
+                return;
+              }
+
               var events = [];
 
               for (var i = 0; i < data.length; i++) {

@@ -23,7 +23,7 @@ export default {
       var secondToDate = today;
       var activeInst;
       var originInst;
-      var lastChange;
+      var changes = [];
       var menuOpen;
       var action;
       var menuData = [
@@ -94,6 +94,25 @@ export default {
           });
           activeInst = inst;
           menuOpen = true;
+        },
+        onEventDragEnd: function () {
+          // Keep the focus in the demo, also after a drop that changes nothing
+          $dummy[0].focus({ preventScroll: true });
+        },
+        onEventCreated: function (args, inst) {
+          addChange({ source: inst, removed: [], target: inst, added: [args.event] });
+        },
+        onEventUpdated: function (args, inst) {
+          addChange({
+            source: inst,
+            removed: args.eventItems.map(function (item) {
+              return item.oldEvent;
+            }),
+            target: inst,
+            added: args.eventItems.map(function (item) {
+              return item.event;
+            }),
+          });
         },
         onEventDelete: function (args, inst) {
           handleDeleted(getExisting(args.events, inst), inst);
@@ -202,31 +221,51 @@ export default {
         return d2.getMonth() - d1.getMonth() + 12 * (d2.getFullYear() - d1.getFullYear());
       }
 
-      // Undo the last delete or paste
-      function undoEvents() {
-        if (lastChange) {
-          var nr = lastChange.pasted.length;
-          lastChange.source.addEvent(lastChange.taken);
-          lastChange.target.removeEvent(lastChange.pasted);
-          lastChange = null;
-          if (nr > 0) {
-            mobiscroll.toast({
-              //<hidden>
-              // theme,//</hidden>
-              // context,
-              message: 'Event' + (nr === 1 ? '' : 's') + ' reverted',
+      // Remember a change for Undo, and keep the focus in the demo for the next shortcut
+      function addChange(change) {
+        changes.push(change);
+        $dummy[0].focus({ preventScroll: true });
+      }
+
+      // Undo the last change, or the one that the snackbar is about
+      function undoChange(change) {
+        var index = changes.indexOf(change);
+        $dummy[0].focus({ preventScroll: true });
+        if (index !== -1) {
+          var added = change.added;
+          var isOther = function (event) {
+            return !added.some(function (ev) {
+              return ev.id === event.id;
             });
-          }
+          };
+          change.target.removeEvent(added);
+          change.source.addEvent(change.removed);
+          // The added events are gone, forget what happened to them since
+          var later = changes.slice(index + 1).filter(function (ch) {
+            ch.removed = ch.removed.filter(isOther);
+            ch.added = ch.added.filter(isOther);
+            return ch.removed.length + ch.added.length > 0;
+          });
+          changes = changes.slice(0, index).concat(later);
+          activeInst.setSelectedEvents([]);
+          mobiscroll.toast({
+            //<hidden>
+            // theme,//</hidden>
+            // context,
+            message: 'Event' + ((added.length || change.removed.length) === 1 ? '' : 's') + ' reverted',
+          });
         }
       }
 
-      function offerUndo(message) {
+      function offerUndo(message, change) {
         mobiscroll.snackbar({
           //<hidden>
           // theme,//</hidden>
           // context,
           button: {
-            action: undoEvents,
+            action: function () {
+              undoChange(change);
+            },
             text: 'Undo',
           },
           duration: 3000,
@@ -235,18 +274,25 @@ export default {
       }
 
       function handleDeleted(events, inst) {
-        lastChange = { source: inst, taken: events, target: inst, pasted: [] };
-        offerUndo('Event' + (events.length === 1 ? '' : 's') + ' deleted');
-        $dummy.focus();
+        var change = { source: inst, removed: events, target: inst, added: [] };
+        addChange(change);
+        offerUndo('Event' + (events.length === 1 ? '' : 's') + ' deleted', change);
       }
 
-      // The events that are still in the calendar
+      // The events that are still in the calendar, on any page
       function getExisting(events, inst) {
-        return events.filter(function (event) {
-          return inst.getEvents(event.start).some(function (ev) {
-            return ev.id === event.id;
+        return inst
+          .getEvents(new Date(1970, 0, 1), new Date(2100, 0, 1))
+          .map(function (ev) {
+            // A recurring event is there for each of its days, take the event itself
+            return ev.original || ev;
+          })
+          .filter(function (ev, i, all) {
+            var isSelected = events.some(function (event) {
+              return event.id === ev.id;
+            });
+            return isSelected && all.indexOf(ev) === i;
           });
-        });
       }
 
       function pasteEvents() {
@@ -262,19 +308,27 @@ export default {
             var startDate = new Date(event.start);
             var endDate = new Date(event.end);
             var diff = Math.abs(endDate - startDate);
+            var day = startDate.getDate();
 
-            event.start = startDate.setMonth(startDate.getMonth() - monthDiff(toDate, originDate));
+            startDate.setMonth(startDate.getMonth() - monthDiff(toDate, originDate));
+            // Use the last day of the month, if it has no such day
+            if (startDate.getDate() !== day) {
+              startDate.setDate(0);
+            }
+
+            event.start = startDate;
             event.end = new Date(startDate.getTime() + diff);
 
             delete event.id;
             activeInst.addEvent(event);
             pastedEvents.push(event);
           }
-          lastChange = { source: originInst, taken: isCut ? events : [], target: activeInst, pasted: pastedEvents };
+          var change = { source: originInst, removed: isCut ? events : [], target: activeInst, added: pastedEvents };
+          addChange(change);
           if (isCut) {
             originInst.removeEvent(events);
             selectedEvents = [];
-            offerUndo(message);
+            offerUndo(message, change);
           } else {
             mobiscroll.toast({
               //<hidden>
@@ -283,7 +337,6 @@ export default {
               message: message,
             });
           }
-          $dummy.focus();
         }
       }
 
@@ -299,7 +352,10 @@ export default {
           case 'c': // Copy
             if (selected.length > 0) {
               action = 'copy';
-              selectedEvents = selected;
+              // Keep copies, a later move changes the events themselves
+              selectedEvents = selected.map(function (event) {
+                return $.extend({}, event);
+              });
               originInst = activeInst;
               originDate = toDate;
               mobiscroll.toast({
@@ -313,7 +369,6 @@ export default {
           case 'x': // Cut
             if (selected.length > 0) {
               action = 'cut';
-              lastChange = null;
               selectedEvents = selected;
               originInst = activeInst;
               originDate = toDate;
@@ -326,7 +381,7 @@ export default {
             }
             break;
           case 'z': // Undo
-            undoEvents();
+            undoChange(changes[changes.length - 1]);
             break;
           case 'v': // Paste
             pasteEvents();
@@ -351,7 +406,7 @@ export default {
       });
 
       $container.on('keydown', function (ev) {
-        if (ev.ctrlKey || ev.metaKey) {
+        if ((ev.ctrlKey || ev.metaKey) && !ev.shiftKey) {
           detectAction(ev.key);
         }
         if (ev.key === 'Delete') {

@@ -1201,7 +1201,7 @@ export default {
       function applyDaysRange(days, startDate) {
         var target = startDate || today;
         currentViewStart = target;
-        currentViewEnd = new Date(target.getTime() + days * 24 * 60 * 60 * 1000);
+        currentViewEnd = getRangeEnd(target, days + 1);
         filteredResources = computeFilteredResources();
         calendar.setOptions({ refDate: target, view: buildViewConfig(days), zoomLevel: zoomLevel, resources: filteredResources });
         var navigateTo = today >= target && today < currentViewEnd ? now : target;
@@ -1218,7 +1218,6 @@ export default {
         //</hidden>
         now = new Date();
         var minTime = new Date(now.getTime() + 2 * 60 * 60 * 1000);
-        var sevenDaysFromNow = new Date(now.getTime() + 7 * 24 * 60 * 60 * 1000);
 
         var invalidIds = [];
         var validIds = [];
@@ -1280,7 +1279,7 @@ export default {
           },
           {
             start: windowEnd,
-            end: sevenDaysFromNow,
+            end: currentViewEnd,
             cssClass: 'mds-dispatch-disabled-row',
           },
         ];
