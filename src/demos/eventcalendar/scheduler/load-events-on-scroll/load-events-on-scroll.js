@@ -10,8 +10,6 @@ export default {
     });
 
     $(function () {
-      var lastRequest = 0;
-
       var resources = [
         { id: 1, name: 'Resource 1', color: '#FF5733' },
         { id: 2, name: 'Resource 2', color: '#33FF57' },
@@ -48,7 +46,6 @@ export default {
           groupBy: 'date',
           resources: resources,
           onVirtualLoading: function (args, inst) {
-            var request = ++lastRequest;
             var start = mobiscroll.formatDate('YYYY-MM-DDTHH:mm:ss', args.viewStart);
             var end = mobiscroll.formatDate('YYYY-MM-DDTHH:mm:ss', args.viewEnd);
 
@@ -62,11 +59,6 @@ export default {
                 '&rend=' +
                 args.resourceEnd,
               function (data) {
-                // Skip outdated answers: only the last request counts
-                if (request !== lastRequest) {
-                  return;
-                }
-
                 inst.setEvents(data.events);
 
                 mobiscroll.toast({

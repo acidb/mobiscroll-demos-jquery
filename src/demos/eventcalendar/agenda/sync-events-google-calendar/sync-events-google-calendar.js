@@ -16,8 +16,6 @@ export default {
     $(function () {
       var googleCalendarSync = mobiscroll.googleCalendarSync;
       var calendarIds = [];
-      var lastRequest = 0;
-      var lastSession = 0;
       var myEvents = [];
       var startDate;
       var endDate;
@@ -39,29 +37,6 @@ export default {
         }
       }
 
-      function loadEvents() {
-        var request = ++lastRequest;
-
-        isLoading(true);
-        googleCalendarSync
-          .getEvents(calendarIds, startDate, endDate)
-          .then(function (resp) {
-            // Skip outdated answers: only the last request counts
-            if (request !== lastRequest) {
-              return;
-            }
-
-            myEvents = resp;
-            inst.setEvents(myEvents);
-            isLoading(false);
-          })
-          .catch(function (error) {
-            if (request === lastRequest) {
-              onError(error);
-            }
-          });
-      }
-
       function toggleCalendar(checked, calendarId) {
         if (checked) {
           calendarIds.push(calendarId);
@@ -70,7 +45,22 @@ export default {
             return id !== calendarId;
           });
         }
-        loadEvents();
+        if (calendarIds.length === 0) {
+          myEvents = [];
+          inst.setEvents(myEvents);
+          return;
+        }
+        isLoading(true);
+        googleCalendarSync
+          .getEvents(calendarIds, startDate, endDate)
+          .then(function (resp) {
+            myEvents = resp;
+            inst.setEvents(myEvents);
+            isLoading(false);
+          })
+          .catch(function (error) {
+            onError(error);
+          });
       }
 
       function onError(resp) {
@@ -86,18 +76,11 @@ export default {
       }
 
       function onSignedIn() {
-        var session = ++lastSession;
-
         toggleButtons(true);
         calendarIds = [];
         googleCalendarSync
           .getCalendars()
           .then(function (calendars) {
-            // Skip the answer after a log-out
-            if (session !== lastSession) {
-              return;
-            }
-
             var calList = '';
 
             calendars.sort(function (c) {
@@ -120,26 +103,24 @@ export default {
             $calendarList.html(calList);
             mobiscroll.enhance($calendarList[0]);
 
-            loadEvents();
+            isLoading(true);
+
+            return googleCalendarSync.getEvents(calendarIds, startDate, endDate);
           })
-          .catch(function (error) {
-            if (session === lastSession) {
-              onError(error);
-            }
-          });
+          .then(function (resp) {
+            myEvents = resp;
+            inst.setEvents(myEvents);
+            isLoading(false);
+          })
+          .catch(onError);
       }
 
       function onSignedOut() {
-        // The answers of running requests are outdated too
-        ++lastRequest;
-        ++lastSession;
-        isLoading(false);
         toggleButtons(false);
         calendarIds = [];
         myEvents = [];
         inst.setEvents([]);
         popup.close();
-        $calendarList.empty();
       }
 
       var inst = $('#demo-sync-google-cal')
@@ -155,8 +136,16 @@ export default {
             endDate = args.viewEnd;
             clearTimeout(timer);
             timer = setTimeout(function () {
-              if (calendarIds.length) {
-                loadEvents();
+              if (googleCalendarSync.isSignedIn()) {
+                isLoading(true);
+                googleCalendarSync
+                  .getEvents(calendarIds, startDate, endDate)
+                  .then(function (resp) {
+                    myEvents = resp;
+                    inst.setEvents(myEvents);
+                    isLoading(false);
+                  })
+                  .catch(onError);
               }
             }, 200);
           },

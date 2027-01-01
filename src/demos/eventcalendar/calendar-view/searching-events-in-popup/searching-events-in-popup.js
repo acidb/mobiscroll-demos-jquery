@@ -10,8 +10,6 @@ export default {
     });
 
     $(function () {
-      var lastRequest = 0;
-      var lastSearch = 0;
       var timer;
 
       var list = $('#demo-search-results')
@@ -55,16 +53,10 @@ export default {
             );
           },
           onPageLoading: function (args) {
-            var request = ++lastRequest;
             var start = mobiscroll.formatDate('YYYY-MM-DD', args.viewStart);
             var end = mobiscroll.formatDate('YYYY-MM-DD', args.viewEnd);
 
             $.getJSON('https://node.mobiscroll.com/trial/searchevents/?start=' + start + '&end=' + end, function (data) {
-              // Skip outdated answers: only the last request counts
-              if (request !== lastRequest) {
-                return;
-              }
-
               calendar.setEvents(data);
             });
           },
@@ -92,16 +84,10 @@ export default {
 
       $searchInput.on('input', function (ev) {
         var searchText = ev.target.value;
-        var search = ++lastSearch;
         clearTimeout(timer);
         timer = setTimeout(function () {
           if (searchText.length > 0) {
             $.getJSON('https://node.mobiscroll.com/trial/searchevents/?text=' + searchText, function (data) {
-              // Skip outdated results: only the last search counts
-              if (search !== lastSearch) {
-                return;
-              }
-
               list.setEvents(data);
               popup.open();
             });

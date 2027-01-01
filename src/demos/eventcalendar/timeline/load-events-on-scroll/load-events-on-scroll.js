@@ -10,8 +10,6 @@ export default {
     });
 
     $(function () {
-      var lastRequest = 0;
-
       $('#demo-load-events-on-scroll')
         .mobiscroll()
         .eventcalendar({
@@ -49,15 +47,9 @@ export default {
             { id: 25, name: 'Resource 25', color: '#FFC300' },
           ],
           onVirtualLoading: function (args, inst) {
-            var request = ++lastRequest;
             var start = mobiscroll.formatDate('YYYY-MM-DD', args.viewStart);
             var end = mobiscroll.formatDate('YYYY-MM-DD', args.viewEnd);
             $.getJSON('https://node.mobiscroll.com/trial/load-data-scroll/?start=' + start + '&end=' + end, function (data) {
-              // Skip outdated answers: only the last request counts
-              if (request !== lastRequest) {
-                return;
-              }
-
               inst.setEvents(data.events);
               mobiscroll.toast({
                 //<hidden>

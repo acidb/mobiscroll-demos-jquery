@@ -23,8 +23,6 @@ export default {
       var startDate;
       var endDate;
       var calendarIds = [];
-      var lastRequest = 0;
-      var lastSession = 0;
       var events = [];
       var readonlyCals = [];
       var debounce;
@@ -53,34 +51,7 @@ export default {
         });
       }
 
-      function loadEvents() {
-        var request = ++lastRequest;
-
-        loadingEvents(true);
-        googleCalendarSync
-          .getEvents(calendarIds, startDate, endDate)
-          .then(function (resp) {
-            // Skip outdated answers: only the last request counts
-            if (request !== lastRequest) {
-              return;
-            }
-
-            loadingEvents(false);
-            resp.forEach(function (event) {
-              event.resource = event.googleCalendarId;
-            });
-            events = resp;
-            inst.setEvents(events);
-          })
-          .catch(function (error) {
-            if (request === lastRequest) {
-              loadingEvents(false);
-              onError(error);
-            }
-          });
-      }
-
-      function toggleCalendar(checked, calendarId) {
+      function loadEvents(checked, calendarId) {
         if (checked) {
           var newResource = calendarData[calendarId];
           var newResources = myResources.slice();
@@ -96,8 +67,26 @@ export default {
             return c.id !== calendarId;
           });
         }
-        inst.setOptions({ resources: myResources });
-        loadEvents();
+        if (calendarIds.length === 0) {
+          events = [];
+          inst.setOptions({ resources: myResources, data: events });
+          return;
+        }
+        loadingEvents(true);
+        googleCalendarSync
+          .getEvents(calendarIds, startDate, endDate)
+          .then(function (resp) {
+            loadingEvents(false);
+            resp.forEach(function (event) {
+              event.resource = event.googleCalendarId;
+            });
+            events = resp;
+            inst.setOptions({ resources: myResources, data: events });
+          })
+          .catch(function (error) {
+            loadingEvents(false);
+            onError(error);
+          });
       }
 
       function loadingEvents(show) {
@@ -120,17 +109,10 @@ export default {
       }
 
       function onSignedIn() {
-        var session = ++lastSession;
-
         toggleContainers(true);
         googleCalendarSync
           .getCalendars()
           .then(function (calendars) {
-            // Skip the answer after a log-out
-            if (session !== lastSession) {
-              return;
-            }
-
             var calList = '';
 
             calendars.sort(function (c) {
@@ -172,22 +154,28 @@ export default {
             var $calendarList = $('#google-cal-list');
             $calendarList.append(calList);
 
-            loadEvents();
+            loadingEvents(true);
+            googleCalendarSync
+              .getEvents(calendarIds, startDate, endDate)
+              .then(function (resp) {
+                loadingEvents(false);
+                resp.forEach(function (event) {
+                  event.resource = event.googleCalendarId;
+                });
+                events = resp;
+                inst.setEvents(events);
+              })
+              .catch(function (error) {
+                loadingEvents(false);
+                onError(error);
+              });
 
             mobiscroll.enhance($calendarList[0]);
           })
-          .catch(function (error) {
-            if (session === lastSession) {
-              onError(error);
-            }
-          });
+          .catch(onError);
       }
 
       function onSignedOut() {
-        // The answers of running requests are outdated too
-        ++lastRequest;
-        ++lastSession;
-        loadingEvents(false);
         toggleContainers(false);
         popup.close();
         $editButton.mobiscroll('getInst').checked = false;
@@ -248,8 +236,22 @@ export default {
             endDate = args.viewEnd;
             clearTimeout(debounce);
             debounce = setTimeout(function () {
-              if (calendarIds.length) {
-                loadEvents();
+              if (googleCalendarSync.isSignedIn()) {
+                loadingEvents(true);
+                googleCalendarSync
+                  .getEvents(calendarIds, startDate, endDate)
+                  .then(function (resp) {
+                    loadingEvents(false);
+                    resp.forEach(function (event) {
+                      event.resource = event.googleCalendarId;
+                    });
+                    events = resp;
+                    inst.setEvents(events);
+                  })
+                  .catch(function (error) {
+                    loadingEvents(false);
+                    onError(error);
+                  });
               }
             }, 200);
           },
@@ -265,15 +267,9 @@ export default {
                   message: 'This calendar is readonly',
                 });
               } else {
-                var session = lastSession;
                 googleCalendarSync
                   .addEvent(calendarId, event)
                   .then(function (resp) {
-                    // Skip the answer after a log-out
-                    if (session !== lastSession) {
-                      return;
-                    }
-
                     inst.removeEvent(event);
                     resp.resource = event.resource;
                     inst.addEvent(resp);
@@ -304,15 +300,9 @@ export default {
                   if (result) {
                     var event = args.event;
                     var calendarId = event.googleCalendarId;
-                    var session = lastSession;
                     googleCalendarSync
                       .updateEvent(calendarId, event)
                       .then(function () {
-                        // Skip the answer after a log-out
-                        if (session !== lastSession) {
-                          return;
-                        }
-
                         mobiscroll.toast({
                           //<hidden>
                           // theme,//</hidden>
@@ -342,15 +332,9 @@ export default {
                   if (result) {
                     var event = args.event;
                     var calendarId = event.googleCalendarId;
-                    var session = lastSession;
                     googleCalendarSync
                       .deleteEvent(calendarId, event)
                       .then(function () {
-                        // Skip the answer after a log-out
-                        if (session !== lastSession) {
-                          return;
-                        }
-
                         inst.removeEvent(event);
                         events = events.filter(function (ev) {
                           return event.id !== ev.id;
@@ -401,7 +385,7 @@ export default {
 
       // Switch click
       $popup.on('change', '.google-calendar-switch', function (ev) {
-        toggleCalendar(ev.target.checked, ev.target.value);
+        loadEvents(ev.target.checked, ev.target.value);
       });
 
       // Edit click

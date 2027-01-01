@@ -20,7 +20,6 @@ export default {
       var view = 'week';
       var firstDay;
       var lastDay;
-      var lastRequest = 0;
       var apiLoaded;
 
       //<hidden>
@@ -37,25 +36,17 @@ export default {
       } //</hidden>
 
       function loadEvents() {
-        var request = ++lastRequest;
         apiLoaded = true;
         loadingEvents(true);
         googleCalendarSync
           .getEvents(CALENDAR_ID, firstDay, lastDay)
           .then(function (resp) {
-            // Skip outdated answers: only the last request counts
-            if (request !== lastRequest) {
-              return;
-            }
-
             loadingEvents(false);
             calInst.setEvents(resp);
           })
           .catch(function (error) {
-            if (request === lastRequest) {
-              loadingEvents(false);
-              onError(error);
-            }
+            loadingEvents(false);
+            onError(error);
           });
       }
 
