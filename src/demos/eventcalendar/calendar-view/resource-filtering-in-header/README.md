@@ -5,14 +5,14 @@ To see this example live, check it out on our [demo page](https://demo.mobiscrol
 ## Demo description
 
 The calendar view doesn't have built in resource listing, however we can easily solve that inside the header using the segmented component.
-The header of the agenda is a canvas and an opportunity for customization. You can add custom components and enable new interaction in context.
+The header of the calendar is a canvas and an opportunity for customization. You can add custom components and enable new interaction in context.
 
 Such an example would be a custom filter block created with the help of a segmented control and placed between the standard UI components, which are:
 
-- **Navigation component** - `<div mbsc-calendar-nav></div>`. Use the `.md-header-filter-controls` CSS class for custom overrides.
-- **Today button** - `<button mbsc-calendar-today></button>`. Use the `.md-header-filter-today` CSS class for custom overrides.
-- **Previous month button** - `<button mbsc-calendar-prev></button>`. Use the `.md-header-filter-prev` CSS class for custom overrides.
-- **Next month button** - `<button mbsc-calendar-next></button>`. Use the `.md-header-filter-next` CSS class for custom overrides.
+- **Navigation component** - `<div mbsc-calendar-nav></div>`. Use the `.mds-header-filter-nav` CSS class for custom overrides.
+- **Today button** - `<button mbsc-calendar-today></button>`. Use the `.mds-header-filter-today` CSS class for custom overrides.
+- **Previous month button** - `<button mbsc-calendar-prev></button>`. Use the `.mds-header-filter-prev` CSS class for custom overrides.
+- **Next month button** - `<button mbsc-calendar-next></button>`. Use the `.mds-header-filter-next` CSS class for custom overrides.
 
 For changing the order the controls are laid out, you only need to set up the `renderHeader`.
 

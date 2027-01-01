@@ -22,12 +22,10 @@ Alternatively, search can be implemented in the header using a similar search bo
 - Define 6 generic resources (Resource 1–6) with `id`, `name`, and `color`, and pass the same array as `resources` to both calendars.
 - **Page-level data loading**: handle `onPageLoading` on the main timeline. Format `args.viewStart` and `args.viewEnd` as `'YYYY-MM-DD'` with `formatDate`, then load the events of this range as JSON from `https://node.mobiscroll.com/trial/searchevents-timeline/?start=<start>&end=<end>`.
 - Call `mobiscroll.formatDate(...)` and `$.getJSON(url, callback)`, and `calendar.setEvents(data)` in the callback. `calendar` is the instance of the calendar, `.mobiscroll('getInst')`, and `list` below is the one of the results.
-- Use only the answer to the last request: count the requests, and skip an answer when a newer request was sent since then, so that no older events replace the newer ones.
 - The search input at the top of the sidebar has the `material-search` icon, the outline style, the placeholder "Search events", and `autocomplete` turned off.
 - It is an `input` in a `label`, with `mbsc-input`, `data-start-icon="material-search"`, `data-input-style="outline"` and `autocomplete="off"`.
 - **Debounced search**: on each input change, clear the pending timeout and start a new one of 200ms. When it fires and the text is not empty, load the matching events as JSON from `https://node.mobiscroll.com/trial/searchevents-timeline/?text=<searchText>`, pass them to the results, and show the results. When the text is empty, hide the results without a request.
 - Handle the `input` event of the input. Load with `$.getJSON(url, callback)`. In the callback, call `list.setEvents(data)`, and `show()` on the element of the results. Call `hide()` on it at the start and when the text is empty.
-- Skip the answer to a search when the text was changed since that search was started: count the changes of the text. Otherwise older results can replace the newer ones, or show again after the text was emptied.
 - **Navigating on result click**: handle `onEventClick` on the results. Call `navigateToEvent(args.event)` on the instance of the main timeline to jump to the date of the event, and set the event as the selection to highlight it.
 - Call `calendar.navigateToEvent(args.event)` and `calendar.setSelectedEvents([args.event])`.
 

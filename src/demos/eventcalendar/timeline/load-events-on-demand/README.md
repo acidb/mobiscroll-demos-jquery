@@ -23,7 +23,6 @@ Use the `onPageLoading` lifecycle event to load the data at runtime. You can [le
 - **On-demand loading** is driven by `onPageLoading`, which fires on the initial load and on every page navigation. The handler gets the arguments of the event and the calendar instance, `inst`. Read the year, the month and the day from `firstDay` of the arguments, the shown day, with `getFullYear()`, `getMonth()` and `getDate()`.
 - Build the address from them: `https://node.mobiscroll.com/trial/weeklyevents/?year=YYYY&month=M&day=D`. The month is zero-based, as `getMonth()` returns it: `11` is December. The answer is a JSON array.
 - Fetch it as JSON with `$.getJSON(url, callback)`. In the callback, map each returned item to `{ start, end, allDay, title, color, resource }`, call `inst.setEvents(events)` with the new array and show a toast with `New events loaded`. The events keep the `color` and the `allDay` that the server sends: an all-day event shows `All-day` in place of the times.
-- Use only the answer to the last request: count the requests, and skip an answer when a newer request was sent since then, so that no older events replace the newer ones.
 - The toast is `mobiscroll.toast({ message })`.
 - The calendar fills the height that it gets and scrolls inside it.
 - Give the element around the calendar a height, for example `height: 100%` on it and on every element around it up to the page.
