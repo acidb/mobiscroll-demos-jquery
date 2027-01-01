@@ -357,12 +357,12 @@ export default {
         <div id="demo-logged-out-cont">
             <div class="mbsc-form-group-inset mbsc-align-center">
                 <p class="mbsc-italic mbsc-txt-muted">Log into your Outlook account to view and edit your Outlook Calendar events</p>
-                <button mbsc-button id="demo-outlook-cal-sign-in" class="md-sync-events-outlook-button mbsc-button-block">Sync my outlook calendars</button>
+                <button mbsc-button id="demo-outlook-cal-sign-in" class="md-sync-events-outlook-button mbsc-button-block">Sync my Outlook calendars</button>
             </div>
         </div>
         <div id="demo-logged-in-cont" style="display:none">
             <div class="mbsc-form-group-inset mbsc-align-center">
-                <p class="mbsc-italic mbsc-txt-muted">Editing events sync back to your calendar when enabled. You'll be asked for confirmation on every action.</p>
+                <p class="mbsc-italic mbsc-txt-muted">Editing events sync back to your calendar when enabled. You'll be asked for confirmation before an event is updated or deleted.</p>
             </div>
             <div class="mbsc-form-group-inset">
                 <label>

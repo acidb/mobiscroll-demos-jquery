@@ -359,7 +359,7 @@ export default {
         </div>
         <div aria-hidden="true" id="demo-logged-in-cont" style="display:none">
             <div class="mbsc-form-group-inset mbsc-align-center">
-                <p class="mbsc-italic mbsc-txt-muted">Editing events sync back to your calendar when enabled. You'll be asked for confirmation on every action.</p>
+                <p class="mbsc-italic mbsc-txt-muted">Editing events sync back to your calendar when enabled. You'll be asked for confirmation before an event is updated or deleted.</p>
             </div>
             <div class="mbsc-form-group-inset">
                 <label>

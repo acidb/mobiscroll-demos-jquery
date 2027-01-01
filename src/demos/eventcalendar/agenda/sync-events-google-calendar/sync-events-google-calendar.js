@@ -220,11 +220,11 @@ export default {
 <div id="demo-sync-google-cal"></div>
 <div id="demo-sync-google-cal-popup">
   <div class="mbsc-form-group-inset">
-    <div class="mbsc-form-group-title">My calendars</div>
+    <div class="mbsc-form-group-title">My Calendars</div>
     <div id="demo-sync-google-cal-list"></div>
   </div>
   <div class="mbsc-form-group-inset">
-    <button mbsc-button id="demo-sync-google-cal-sign-out" class="mbsc-button-block">Sign out of my account</button>
+    <button mbsc-button id="demo-sync-google-cal-sign-out" class="mbsc-button-block">Log out of my account</button>
   </div>
 </div>
   `,

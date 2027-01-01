@@ -223,7 +223,7 @@ export default {
               '<div class="md-spinner-blade"></div>' +
               '</div>' +
               '<div class="md-google-calendar-buttons">' +
-              '<button mbsc-button id="google-cal-sign-in" class="md-sync-events-google-button">Sync my google calendars</button>' +
+              '<button mbsc-button id="google-cal-sign-in" class="md-sync-events-google-button">Sync my Google calendars</button>' +
               '<button mbsc-button id="google-cal-get-calendars" style="display:none" class="md-sync-events-google-button">My Calendars</button>' +
               '<button mbsc-button id="google-cal-today">Today</button></div>' +
               '<button mbsc-calendar-prev></button>' +
@@ -413,7 +413,7 @@ export default {
 <div id="demo-sync-events-google-calendar-popup">
 
     <div class="mbsc-form-group-inset mbsc-align-center">
-        <p class="mbsc-italic mbsc-txt-muted">Editing events sync back to your calendar when enabled. You'll be asked for confirmation on every action.</p>
+        <p class="mbsc-italic mbsc-txt-muted">Editing events sync back to your calendar when enabled. You'll be asked for confirmation before an event is updated or deleted.</p>
     </div>
     <div class="mbsc-form-group-inset">
         <label>

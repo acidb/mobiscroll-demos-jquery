@@ -360,7 +360,7 @@ export default {
               '<div class="md-spinner-blade"></div>' +
               '</div>' +
               '<div class="md-outlook-calendar-buttons">' +
-              '<button mbsc-button id="outlook-cal-sign-in" class="md-sync-events-outlook-button">Sync my outlook calendars</button>' +
+              '<button mbsc-button id="outlook-cal-sign-in" class="md-sync-events-outlook-button">Sync my Outlook calendars</button>' +
               '<button mbsc-button id="outlook-cal-get-calendars" style="display:none" class="md-sync-events-outlook-button">My Calendars</button>' +
               '<button mbsc-button id="outlook-cal-today">Today</button></div>' +
               '<button mbsc-calendar-prev></button>' +
@@ -429,7 +429,7 @@ export default {
 <div id="demo-sync-events-outlook-calendar-popup">
 
     <div class="mbsc-form-group-inset mbsc-align-center">
-        <p class="mbsc-italic mbsc-txt-muted">Editing events sync back to your calendar when enabled. You'll be asked for confirmation on every action.</p>
+        <p class="mbsc-italic mbsc-txt-muted">Editing events sync back to your calendar when enabled. You'll be asked for confirmation before an event is updated or deleted.</p>
     </div>
     <div class="mbsc-form-group-inset">
         <label>
