@@ -15,6 +15,7 @@ This dramatically improves performance in case of a large event count since not 
 - **Scroll-triggered loading** is driven by `onVirtualLoading`, which fires on the initial load, when the user goes to another month, and whenever scrolling brings a new part of the grid into view. Inside the handler, format the dates where the virtual view starts and ends, using `mobiscroll.formatDate('YYYY-MM-DDTHH:mm:ss', args.viewStart)` and `mobiscroll.formatDate('YYYY-MM-DDTHH:mm:ss', args.viewEnd)`.
 - Pass the resource range via `args.resourceStart` and `args.resourceEnd`, the ids of the resources where the virtual view starts and ends. The virtual view is the part that is rendered: what is visible, and a little around it. Build the URL: `https://node.mobiscroll.com/trial/load-data-scroll/?start=...&end=...&rstart=...&rend=...`.
 - Fetch it as JSON with `$.getJSON(url, callback)`. The endpoint returns an object, not a plain array: call `inst.setEvents(data.events)` in the callback, which replaces the events of the previous view, and show the toast. `inst` is the second argument of the event handler.
+- Use only the answer to the last request: count the requests, and skip an answer when a newer request was sent since then, so that no older events replace the newer ones.
 - The toast has `message: 'Loading events...'` and `duration: 1000`.
 - The toast is `mobiscroll.toast({ message, duration })`.
 - The calendar needs a height. Without it the calendar grows to its full height and never scrolls down inside, so scrolling down loads nothing new.

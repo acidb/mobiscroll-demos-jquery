@@ -19,7 +19,7 @@ The events are shown as labels (`calendar.labels`), and they can be moved, resiz
 - Two CSS rules keep the segmented control in the center of the header: `.quarter-year-header-picker { flex: 1 1 auto; min-width: 0; }` and `.mbsc-calendar .quarter-year-header-picker .mbsc-segmented { max-width: 200px; margin: 0 auto; }`.
 - Set `dragToCreate`, `dragToMove` and `dragToResize` to `true` to create, move and resize the events with drag and drop. The drag works only with the labels shown, and without `labels: true` these two views show dots.
 - The demo loads its events as JSON from `https://node.mobiscroll.com/trial/events/?vers=5`.
-- Load the events with `$.getJSON(url, callback)`, and call `inst.setEvents(events)` in the callback. Get `inst` with `.mobiscroll('getInst')`, called on the element after `.eventcalendar({ ... })`.
+- Load the events with `$.getJSON(url, callback)`, and call `inst.setEvents(events)` in the callback. Get `inst` with `.mobiscroll('getInst')`, called on the element after `.mobiscroll().eventcalendar({ ... })`.
 
 ## What this demo shows
 

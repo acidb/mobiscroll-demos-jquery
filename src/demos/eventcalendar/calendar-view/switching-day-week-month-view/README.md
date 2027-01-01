@@ -30,7 +30,7 @@ Use the `setOptions` method to dynamically update any option.
 - `.cal-header-nav { width: 165px; }` keeps the segmented control in place when the title changes. In the Material theme, `.cal-header-nav .mbsc-calendar-title.mbsc-material { font-size: 16px; }` makes the title smaller. Without the CSS of the segmented control and the title, the header can be wider than the screen of a phone, and the arrows are then out of sight.
 - Give this `div` around the calendar a height, for example `height: 100%` when all of its parents have a height too. The agenda then scrolls below the calendar, and the selected day and the list follow each other. Without a height, the calendar grows with the list, the whole page scrolls, and the two don't follow each other.
 - The demo loads its events as JSON from `https://node.mobiscroll.com/trial/events/?vers=5`.
-- Load the events with `$.getJSON(url, callback)`, and call `inst.setEvents(events)` in the callback. Get `inst` with `.mobiscroll('getInst')`, called on the element after `.eventcalendar({ ... })`.
+- Load the events with `$.getJSON(url, callback)`, and call `inst.setEvents(events)` in the callback. Get `inst` with `.mobiscroll('getInst')`, called on the element after `.mobiscroll().eventcalendar({ ... })`.
 
 ## What this demo shows
 

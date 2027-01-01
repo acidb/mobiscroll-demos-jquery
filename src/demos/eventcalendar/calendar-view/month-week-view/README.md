@@ -19,7 +19,7 @@ To display only part of the week, for example the work days from Monday to Frida
 - Put the three instances into Mobiscroll's grid: `mbsc-grid`, in it `mbsc-row`, and in it three columns with the classes `mbsc-col-sm-12 mbsc-col-md-4`. In each column, a `mbsc-form-group` holds the title (`mbsc-form-group-title`) and the calendar below it.
 - Put the grid inside an element with the `mbsc-page` attribute (`<div mbsc-page>`): it gives the titles the look of the theme.
 - The demo loads its events as JSON from `https://node.mobiscroll.com/trial/events/?vers=5`.
-- Load the events with `$.getJSON(url, callback)`, and call `setEvents(events)` on each of the three instances in the callback. Get an instance with `.mobiscroll('getInst')`, called on the element after `.eventcalendar({ ... })`.
+- Load the events with `$.getJSON(url, callback)`, and call `setEvents(events)` on each of the three instances in the callback. Get an instance with `.mobiscroll('getInst')`, called on the element after `.mobiscroll().eventcalendar({ ... })`.
 - To hide weekdays, add `startDay` and `endDay` (new in 6.3.0) to the `calendar` object, e.g. `view: { calendar: { type: 'week', startDay: 1, endDay: 5 } }` for Monday to Friday. Sunday is 0, Monday is 1, etc.; `startDay` defaults to `firstDay` and `endDay` to the day before `firstDay`. They work the same way with `type: 'month'`. The demo doesn't set them.
 
 ## What this demo shows

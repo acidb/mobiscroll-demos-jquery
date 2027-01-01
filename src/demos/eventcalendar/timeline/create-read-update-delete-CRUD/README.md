@@ -48,7 +48,7 @@ Delete can be implemented inside the edit dialog with a button. It's just a matt
 - The popup also has `contentPadding: false`, so that the form fields control their own spacing, and `scrollLock: false`.
 - Set `closeOnOverlayClick: false` on the popup, so that a click outside doesn't close the form and lose what was typed.
 - The color picker is a separate popup with `contentPadding: false`, `showArrow: false` and `showOverlay: false`. It has 10 color swatches in 2 rows of 5: `#ffeb3c`, `#ff9900`, `#f44437`, `#ea1e63`, `#9c26b0` / `#3f51b5`, empty string (no color), `#009788`, `#4baf4f`, `#7e5d4e`. Each swatch is a `div` with `data-value`. On desktop (`display: 'anchored'`, no buttons): clicking applies and closes immediately. On mobile: bottom-sheet with "Set"/"Cancel" — clicking only changes `selectedColor`, which starts as the current event color, and "Set" applies it. The active swatch is highlighted with the `mds-crud-color-value-selected` CSS class.
-- **Delete from popup:** call `calendar.removeEvent(editedEvent)`, close the popup, show a snackbar ("Event deleted") with "Undo" that calls `calendar.addEvent(editedEvent)`.
+- **Delete from popup:** keep the event in a variable of its own (`var deletedEvent = editedEvent`), call `calendar.removeEvent(deletedEvent)`, close the popup, show a snackbar ("Event deleted") with "Undo" that calls `calendar.addEvent(deletedEvent)`. `editedEvent` can be another event by then.
 - The snackbar is `mobiscroll.snackbar({ message, button })`.
 
 ## What this demo shows
