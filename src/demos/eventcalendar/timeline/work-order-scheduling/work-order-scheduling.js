@@ -312,7 +312,10 @@ export default {
 
             if (events) {
               for (var i = 0; i < events.length; ++i) {
-                costs += events[i].cost;
+                // Count an order with several resources only once
+                if (events.indexOf(events[i]) === i) {
+                  costs += events[i].cost;
+                }
               }
             }
 

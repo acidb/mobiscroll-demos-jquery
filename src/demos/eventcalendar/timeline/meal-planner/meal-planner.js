@@ -284,15 +284,15 @@ export default {
         tempMeal.resource = +ev.target.value;
       });
 
-      $name.on('change', function (ev) {
+      $name.on('input', function (ev) {
         tempMeal.title = ev.target.value;
       });
 
-      $calories.on('change', function (ev) {
+      $calories.on('input', function (ev) {
         tempMeal.calories = ev.target.value;
       });
 
-      $notes.on('change', function (ev) {
+      $notes.on('input', function (ev) {
         tempMeal.notes = ev.target.value;
       });
 
