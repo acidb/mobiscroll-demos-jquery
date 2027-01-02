@@ -101,10 +101,10 @@ export default {
         }
 
         myResources.sort(function (a, b) {
-          if (sortDirection === 'asc') {
+          if (sortDirection === 'asc' && a[sortColumn] !== b[sortColumn]) {
             return a[sortColumn] > b[sortColumn] ? 1 : -1;
           }
-          if (sortDirection === 'desc') {
+          if (sortDirection === 'desc' && a[sortColumn] !== b[sortColumn]) {
             return a[sortColumn] < b[sortColumn] ? 1 : -1;
           }
           return a.id - b.id;
@@ -203,8 +203,9 @@ export default {
           renderSidebarFooter: function () {
             return '<div class="mds-resource-details-footer mds-resource-details-total">$' + totalRevenue + '</div>';
           },
-          onPageLoading: function (args, inst) {
+          onPageLoaded: function (args, inst) {
             refreshData(inst);
+            sortResources();
           },
           onEventCreated: function (args, inst) {
             refreshData(inst);

@@ -183,6 +183,7 @@ export default {
       });
 
       $('.mds-reorder-cancel').on('click', function () {
+        tempResources = [];
         updateHeaderBtns(false);
         calInst.setOptions({
           resources: resources.slice(),
