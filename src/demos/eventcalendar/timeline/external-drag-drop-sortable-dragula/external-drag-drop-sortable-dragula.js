@@ -34,6 +34,12 @@ export default {
         (eventLength > 1 ? 's' : '') +
         '</div>';
       args.container.insertBefore(newItem, afterElement || null);
+      if (args.container.id === 'mds-event') {
+        $(newItem)
+          .attr('id', 'mds-event-' + dragData.id)
+          .mobiscroll()
+          .draggable({ dragData: dragData });
+      }
     }
 
     $(function () {
@@ -47,14 +53,19 @@ export default {
           externalResourceDrop: true,
 
           onEventCreated: function (args) {
-            if (draggedTask && args.action === 'externalDrop') {
-              draggedTask.remove();
-            }
+            var $task = $(draggedTask || '#mds-event-' + args.event.id);
+            args.event.list = $task.parent().attr('id');
+            $task.remove();
             mobiscroll.toast({
               // context,
               message: args.event.title + ' added',
             });
-            $('#mds-event-' + args.event.id).remove();
+          },
+          onEventDelete: function (args) {
+            // Only for the Delete key: a task dragged to a list is added when it's dropped
+            if (args.event.list && args.domEvent.type === 'keydown') {
+              addToExternalList({ container: document.getElementById(args.event.list), dragData: args.event });
+            }
           },
           onEventDeleted: function (args) {
             mobiscroll.toast({
