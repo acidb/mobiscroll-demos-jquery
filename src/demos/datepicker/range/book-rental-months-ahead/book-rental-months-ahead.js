@@ -11,7 +11,6 @@ export default {
     });
 
     $(function () {
-      var formatDate = mobiscroll.formatDate;
       var parseDate = mobiscroll.parseDate;
       var now = new Date();
       var monthColors = [
@@ -217,9 +216,10 @@ export default {
 
           for (var i = 0; i < prices.length; ++i) {
             var price = prices[i];
-            var priceDate = parseDate('YYYY-M-D', price.date);
+            // The end of the day, so that the hours of a booking don't matter
+            var priceDate = parseDate('YYYY-M-D HH:mm', price.date + ' 23:59');
             var booked = bookings.find(function (b) {
-              return formatDate('YYYY-M-D', new Date(b.checkIn)) === price.date;
+              return priceDate >= endDate && new Date(b.checkIn) <= priceDate && priceDate < new Date(b.checkOut);
             });
             if (booked) {
               var checkIn = new Date(booked.checkIn);
@@ -233,6 +233,7 @@ export default {
                 textColor: '#1e1e1ecc',
               });
               invalids.push({
+                allDay: true,
                 start: checkIn,
                 end: newCheckOut,
               });
