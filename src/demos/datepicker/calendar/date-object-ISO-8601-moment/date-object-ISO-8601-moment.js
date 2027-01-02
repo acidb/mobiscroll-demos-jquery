@@ -35,6 +35,7 @@ export default {
         .datepicker({
           controls: ['calendar'],
           returnFormat: 'moment',
+          moment: moment,
           onChange: function (event, inst) {
             updateValue('returnMoment', inst);
           },
@@ -60,7 +61,8 @@ export default {
       function updateValue(id, inst) {
         setTimeout(function () {
           if (id == 'returnMoment') {
-            document.getElementById(id).innerHTML = inst.getVal().format();
+            var value = inst.getVal();
+            document.getElementById(id).innerHTML = value ? value.format() : '';
           } else {
             document.getElementById(id).innerHTML = inst.getVal();
           }

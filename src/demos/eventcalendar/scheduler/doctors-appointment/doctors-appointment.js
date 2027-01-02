@@ -207,33 +207,8 @@ export default {
               // context,
               message: args.event.title + ' unscheduled',
             });
-          },
-          onEventDragEnter: function () {
-            myCalendar.setOptions({
-              colors: [
-                {
-                  background: '#f1fff24d',
-                  start: '08:00',
-                  end: '20:00',
-                  recurring: {
-                    repeat: 'daily',
-                  },
-                },
-              ],
-            });
-          },
-          onEventDragLeave: function () {
-            myCalendar.setOptions({
-              colors: [],
-            });
-          },
-        })
-        .mobiscroll('getInst');
 
-      $externalCont.mobiscroll().dropcontainer({
-        onItemDrop: function (args) {
-          if (args.data) {
-            var event = args.data;
+            var event = args.event;
             var eventLength = Math.abs(new Date(event.end) - new Date(event.start)) / (60 * 60 * 1000);
             var elm =
               '<div id="md-event-' +
@@ -261,7 +236,31 @@ export default {
               .draggable({
                 dragData: event,
               });
-          }
+          },
+          onEventDragEnter: function () {
+            myCalendar.setOptions({
+              colors: [
+                {
+                  background: '#f1fff24d',
+                  start: '08:00',
+                  end: '20:00',
+                  recurring: {
+                    repeat: 'daily',
+                  },
+                },
+              ],
+            });
+          },
+          onEventDragLeave: function () {
+            myCalendar.setOptions({
+              colors: [],
+            });
+          },
+        })
+        .mobiscroll('getInst');
+
+      $externalCont.mobiscroll().dropcontainer({
+        onItemDrop: function () {
           $externalCont.css('background', '');
         },
         onItemDragEnter: function (args) {

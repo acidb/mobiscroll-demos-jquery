@@ -23,7 +23,7 @@ export default {
 
       function toggleTravelTime(allDay) {
         if (allDay) {
-          $timeGroup.remove();
+          $timeGroup.detach();
         } else {
           $timeGroupParent.append($timeGroup);
         }
