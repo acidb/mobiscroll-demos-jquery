@@ -23,7 +23,7 @@ When passing dates to the component - eg. [invalids](https://demo.mobiscroll.com
 - Don't pass a date string to `new Date()`. Create the object with separate year, month, and day arguments, as above.
 - Get the instance of each picker with `.mobiscroll('getInst')`.
 - The click handler of each button calls `inst.setVal(value)` with the example range.
-- To show the returned value under the input, read it with `inst.getVal()`. It returns an array with the start and the end. For Moment.js objects, call `format()` on both. The end is `null` while only the start is selected, so call it only on a value that is there.
+- To show the returned value under the input, read it with `inst.getVal()`. It returns an array with the start and the end. It is `null` when the field is emptied. For Moment.js objects, call `format()` on both. The end is `null` while only the start is selected, so call it only on a value that is there.
 - `setVal` doesn't trigger `onChange`, so update that line in both places: in `onChange` and after `setVal`. After `setVal`, read the value in a `setTimeout`, because `getVal` still returns the old value right after the call.
 
 ## What this demo shows

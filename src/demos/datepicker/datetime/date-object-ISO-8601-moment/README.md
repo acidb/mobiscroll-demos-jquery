@@ -23,7 +23,7 @@ When passing dates to the component - eg. [invalids](https://demo.mobiscroll.com
 - The picker selects a date without a time. A value that is set by a button keeps its time (such as 10:45). A date that is picked by hand has no time of its own: a `Date` object is then at midnight. With `'iso8601'`, the string can come without a time or with it, such as `'2026-12-14'` or `'2026-12-14T00:00:00'`, depending on the value and the controls.
 - Get the instance of each picker with `.mobiscroll('getInst')`.
 - The click handler of each button calls `inst.setVal(value)` with the example date.
-- To show the returned value under the input, read it with `inst.getVal()`. For the Moment.js object, call `format()` on it.
+- To show the returned value under the input, read it with `inst.getVal()`. For the Moment.js object, call `format()` on it. It is `null` when the field is emptied, so call it only when there is a value.
 - `setVal` doesn't trigger `onChange`, so update that line in both places: in `onChange` and after `setVal`. After `setVal`, read the value in a `setTimeout`, because `getVal` still returns the old value right after the call.
 
 ## What this demo shows
