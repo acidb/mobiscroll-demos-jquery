@@ -379,7 +379,7 @@ export default {
         {
           id: 28,
           start: dyndatetime('y,m,d,15'),
-          end: dyndatetime('y,m,17,30'),
+          end: dyndatetime('y,m,d,17,30'),
           title: 'Operating crane for material transport',
           resource: 14,
         },
@@ -552,7 +552,7 @@ export default {
             var parent = args.parent;
             var oldParent = args.oldParent;
 
-            if (parent && oldParent) {
+            if (parent && oldParent && parent !== oldParent) {
               mobiscroll.toast({
                 //<hidden>
                 // theme,//</hidden>

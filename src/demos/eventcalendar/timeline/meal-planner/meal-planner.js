@@ -163,6 +163,22 @@ export default {
         popup.open();
       }
 
+      function showUndo(meal) {
+        mobiscroll.snackbar({
+          //<hidden>
+          // theme,//</hidden>
+          // context,
+          button: {
+            action: function () {
+              calendar.addEvent(meal);
+            },
+            text: 'Undo',
+          },
+          duration: 10000,
+          message: 'Meal deleted',
+        });
+      }
+
       var calendar = $('#demo-meal-planner')
         .mobiscroll()
         .eventcalendar({
@@ -197,6 +213,9 @@ export default {
             if (!popup.isVisible()) {
               editMealPopup(args);
             }
+          },
+          onEventDeleted: function (args) {
+            showUndo(args.event);
           },
           renderResource: function (resource) {
             return (
@@ -299,25 +318,10 @@ export default {
       $deleteButton.on('click', function () {
         // Delete current event on button click
         calendar.removeEvent(tempMeal);
-
-        // Save a local reference to the deleted event
-        var deletedMeal = tempMeal;
-
         popup.close();
 
-        mobiscroll.snackbar({
-          //<hidden>
-          // theme,//</hidden>
-          // context,
-          button: {
-            action: function () {
-              calendar.addEvent(deletedMeal);
-            },
-            text: 'Undo',
-          },
-          duration: 10000,
-          message: 'Meal deleted',
-        });
+        // Undo brings back the meal as it was saved
+        showUndo(oldMeal);
       });
     });
   },

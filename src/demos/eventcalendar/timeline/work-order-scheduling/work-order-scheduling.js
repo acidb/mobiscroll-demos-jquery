@@ -277,7 +277,7 @@ export default {
             };
           },
           onEventClick: function (args) {
-            oldEvent = $.extend({}, args.event);
+            oldEvent = $.extend(true, {}, args.event);
             tempEvent = args.event;
 
             if (!popup.isVisible()) {
@@ -553,8 +553,8 @@ export default {
         // Delete current event on button click
         calendar.removeEvent(tempEvent);
 
-        // Save a local reference to the deleted event
-        var deletedEvent = tempEvent;
+        // Undo brings back the event as it was saved
+        var deletedEvent = oldEvent;
 
         popup.close();
 
