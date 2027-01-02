@@ -43,7 +43,7 @@ export default {
                 <option value="hr">Croatian</option>
                 <option value="da">Dansk</option>
                 <option value="de">Deutsch</option>
-                <option value="en-UK">English (UK)</option>
+                <option value="en-GB">English (UK)</option>
                 <option value="es">Español</option>
                 <option value="fr">Français</option>
                 <option value="el">Greek</option>

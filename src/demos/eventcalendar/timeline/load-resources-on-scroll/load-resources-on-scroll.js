@@ -48,7 +48,6 @@ export default {
             },
           },
           resources: resources,
-          selectedDate: '2021-01-05',
           onVirtualLoading: function (args, inst) {
             var start = mobiscroll.formatDate('YYYY-MM-DD', args.viewStart);
             var end = mobiscroll.formatDate('YYYY-MM-DD', args.viewEnd);
