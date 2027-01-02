@@ -1318,7 +1318,7 @@ export default {
         return null;
       }
 
-      function findFirstSlot(draggedEvent) {
+      function fitIntoTimeWindow(draggedEvent) {
         now = new Date();
         var minStart = new Date(now.getTime() + 2 * 60 * 60 * 1000);
         var windowStart = new Date(draggedEvent.pickup[0]);
@@ -1371,8 +1371,8 @@ export default {
         };
       }
 
-      function moveToFirstAvailableSlot(draggedEvent, isEdit) {
-        var slot = findFirstSlot(draggedEvent);
+      function moveIntoTimeWindow(draggedEvent, isEdit) {
+        var slot = fitIntoTimeWindow(draggedEvent);
         if (slot) {
           draggedEvent.start = slot.start;
           draggedEvent.end = slot.end;
@@ -1590,7 +1590,7 @@ export default {
           },
           onEventCreateFailed: function (args) {
             var draggedEvent = args.event;
-            var moved = moveToFirstAvailableSlot(draggedEvent, false);
+            var moved = moveIntoTimeWindow(draggedEvent, false);
             if (moved) {
               if (args.action === 'externalDrop') {
                 scheduledJobIds.push(args.event.id);
@@ -1603,14 +1603,14 @@ export default {
                 //<hidden>
                 // theme,//</hidden>
                 // context,
-                message: draggedEvent.from + ' → ' + draggedEvent.to + ' added to first available slot',
+                message: draggedEvent.from + ' → ' + draggedEvent.to + ' added within its time window',
               });
             } else {
               mobiscroll.toast({
                 //<hidden>
                 // theme,//</hidden>
                 // context,
-                message: 'No available slot found for ' + args.event.from + ' → ' + args.event.to,
+                message: 'No room in the time window for ' + args.event.from + ' → ' + args.event.to,
               });
             }
           },
@@ -1621,7 +1621,7 @@ export default {
           },
           onEventUpdateFailed: function (args) {
             var draggedEvent = args.event;
-            var moved = moveToFirstAvailableSlot(draggedEvent, true);
+            var moved = moveIntoTimeWindow(draggedEvent, true);
             if (moved) {
               setTimeout(function () {
                 calendar.navigateToEvent({ start: draggedEvent.start, resource: draggedEvent.resource });
@@ -1630,7 +1630,7 @@ export default {
                 //<hidden>
                 // theme,//</hidden>
                 // context,
-                message: draggedEvent.from + ' → ' + draggedEvent.to + ' moved to first available slot',
+                message: draggedEvent.from + ' → ' + draggedEvent.to + ' moved within its time window',
               });
             } else {
               var originalEvent = args.oldEvent;
@@ -1641,14 +1641,14 @@ export default {
                 //<hidden>
                 // theme,//</hidden>
                 // context,
-                message: 'No available slot found for ' + args.event.from + ' → ' + args.event.to,
+                message: 'No room in the time window for ' + args.event.from + ' → ' + args.event.to,
               });
             }
           },
           onEventDragStart: function (args) {
             var resourceToNavigate = invalidateResources(args.event);
             if (!args.event.resource) {
-              if (resourceToNavigate && findFirstSlot(args.event)) {
+              if (resourceToNavigate && fitIntoTimeWindow(args.event)) {
                 calendar.navigateToEvent({ start: args.event.start, resource: resourceToNavigate });
               } else {
                 mobiscroll.toast({
