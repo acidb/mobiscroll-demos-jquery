@@ -1969,7 +1969,7 @@ export default {
         .mobiscroll('getInst');
 
       function addUpdateEvent(event, inst) {
-        var date = event.start.setHours(0);
+        var date = new Date(event.start).setHours(0);
         var events = inst.getEvents(date);
         var ev = events.find(function (e) {
           return new Date(e.start).setHours(0) === date && e.resource === event.resource && e.slot === event.slot;
